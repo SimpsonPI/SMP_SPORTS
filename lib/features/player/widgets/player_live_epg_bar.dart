@@ -106,12 +106,21 @@ class PlayerLiveEpgBar extends StatelessWidget {
                   Expanded(
                     child: Row(
                       children: [
-                        const Text(
-                          'A seguir:',
-                          style: TextStyle(
-                            color: Colors.deepOrange,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 6, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: accentColor,
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: const Text(
+                            'A SEGUIR',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 9,
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 0.6,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 6),
@@ -120,7 +129,6 @@ class PlayerLiveEpgBar extends StatelessWidget {
                             next?.title ?? '—',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.right,
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 12,

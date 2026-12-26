@@ -64,9 +64,6 @@ class _PlayerScreenState extends State<PlayerScreen> {
   int _currentIndex = 0;
   Map<String, String> _resolutionChoices = {};
   List<EpgProgramItem> _liveEpgPrograms = [];
-  bool _showEpgToast = false;
-  Timer? _epgToastTimer;
-  EpgProgramItem? _epgToastProgram;
   int _openToken = 0;
   Timer? _firstFrameTimer;
   int _reconnectAttempt = 0;
@@ -597,40 +594,38 @@ class _PlayerScreenState extends State<PlayerScreen> {
           .whereType<Map>()
           .map((e) => Map<String, dynamic>.from(e))
           .where((ch) {
-            final sid = ch['stream_id']?.toString() ?? '';
-            if (sid == _currentStreamId) return false; // nao mostra o canal atual
+        final sid = ch['stream_id']?.toString() ?? '';
+        if (sid == _currentStreamId) return false; // nao mostra o canal atual
 
-            final name = ch['name']?.toString() ?? '';
-            final nameLower = name.toLowerCase();
-            final catId = ch['category_id']?.toString() ?? '';
-            final catName = categoryNameById[catId] ??
-                ch['category_name']?.toString() ??
-                '';
+        final name = ch['name']?.toString() ?? '';
+        final nameLower = name.toLowerCase();
+        final catId = ch['category_id']?.toString() ?? '';
+        final catName =
+            categoryNameById[catId] ?? ch['category_name']?.toString() ?? '';
 
-            if (ChannelFilter.isBlocked(name, categoryName: catName)) {
-              return false;
-            }
+        if (ChannelFilter.isBlocked(name, categoryName: catName)) {
+          return false;
+        }
 
-            // 1) Se detectou uma marca valida (ex.: sony, telecine, hbo),
-            //    mantem canais que contenham essa marca no nome
-            if (brand.isNotEmpty && brand != 'de' && brand != 'do') {
-              if (nameLower.contains(brand)) return true;
-            }
+        // 1) Se detectou uma marca valida (ex.: sony, telecine, hbo),
+        //    mantem canais que contenham essa marca no nome
+        if (brand.isNotEmpty && brand != 'de' && brand != 'do') {
+          if (nameLower.contains(brand)) return true;
+        }
 
-            // 2) Senao, usa a categoria real do canal atual
-            if (currentCategoryId != null && currentCategoryId.isNotEmpty) {
-              return catId == currentCategoryId;
-            }
+        // 2) Senao, usa a categoria real do canal atual
+        if (currentCategoryId != null && currentCategoryId.isNotEmpty) {
+          return catId == currentCategoryId;
+        }
 
-            // 3) Fallback: categoria de filmes
-            final catNameLower = catName.toLowerCase();
-            return catNameLower.contains('filme') ||
-                catNameLower.contains('movie') ||
-                catNameLower.contains('cinema') ||
-                catNameLower.contains('series') ||
-                catNameLower.contains('série');
-          })
-          .toList();
+        // 3) Fallback: categoria de filmes
+        final catNameLower = catName.toLowerCase();
+        return catNameLower.contains('filme') ||
+            catNameLower.contains('movie') ||
+            catNameLower.contains('cinema') ||
+            catNameLower.contains('series') ||
+            catNameLower.contains('série');
+      }).toList();
 
       setState(() => _fallbackPlaylist = mapped);
     } catch (_) {}
@@ -664,23 +659,10 @@ class _PlayerScreenState extends State<PlayerScreen> {
     if (!mounted || streamId != _currentStreamId) return;
     setState(() => _liveEpgPrograms = programs);
     if (_liveEpgPrograms.isNotEmpty) {
-      _mostrarEpgToast(_liveEpgPrograms.first);
     }
   }
 
-  void _mostrarEpgToast(EpgProgramItem? p) {
-    if (p == null) return;
-    _epgToastTimer?.cancel();
-    setState(() {
-      _epgToastProgram = p;
-      _showEpgToast = true;
-    });
-    _epgToastTimer = Timer(const Duration(seconds: 5), () {
-      if (mounted) setState(() => _showEpgToast = false);
-    });
-  }
-
-// ignore: unused_element
+  // ignore: unused_element
   Future<Map<String, EpgProgramItem?>> _buildEpgMapForPlaylist() async {
     final playlist = _playlistMapsForGroups(_groupedPlaylist());
     if (playlist.isEmpty) return {};
@@ -859,7 +841,6 @@ class _PlayerScreenState extends State<PlayerScreen> {
     _reconnectTimer?.cancel();
     _feedbackTimer?.cancel();
     _autohideTimer?.cancel();
-    _epgToastTimer?.cancel();
     MediaSessionBridge.clear();
     unawaited(
       audioHandler.stop().catchError((Object error, StackTrace stackTrace) {
@@ -951,7 +932,8 @@ class _PlayerScreenState extends State<PlayerScreen> {
         playlist: filtered,
         currentIndex: _currentIndex,
         epgByStreamId: epgMap,
-        onChannelSelected: (index, ch) {
+        onResolutionSelected: (streamId) { _selectResolution(streamId); },
+              onChannelSelected: (index, ch) {
           setState(() {
             _currentIndex = index;
             final baseKey = ch['baseKey']?.toString() ?? '';
@@ -1117,65 +1099,6 @@ class _PlayerScreenState extends State<PlayerScreen> {
                   title: titulo,
                   onBack: () => Navigator.of(context).pop(),
                 ),
-                if (_showEpgToast && _epgToastProgram != null)
-                  Positioned(
-                    top: MediaQuery.of(context).padding.top +
-                        70, // statusbar + margem da top bar
-                    left: 20,
-                    right: 20,
-                    child: AnimatedOpacity(
-                      opacity: _showEpgToast ? 1 : 0,
-                      duration: const Duration(milliseconds: 300),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 10,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.75),
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            color: Colors.deepOrange.withValues(alpha: 0.5),
-                          ),
-                        ),
-                        child: Row(
-                          children: [
-                            const Icon(
-                              Icons.live_tv,
-                              color: Colors.deepOrange,
-                              size: 18,
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    _epgToastProgram!.title,
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 14,
-                                    ),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                  Text(
-                                    '${_epgToastProgram!.startFormatted} â€“ ${_epgToastProgram!.stop.hour.toString().padLeft(2, '0')}:${_epgToastProgram!.stop.minute.toString().padLeft(2, '0')}',
-                                    style: const TextStyle(
-                                      color: Colors.white70,
-                                      fontSize: 11,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
                 PlayerControls(
                   isLive: widget.isLive,
                   livePrograms: widget.isLive ? _liveEpgPrograms : const [],
