@@ -434,10 +434,6 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
     );
   }
 
-  void _filterChannels(String query) {
-    setState(() => _filteredGroups = _filterGroups(_groups, query));
-  }
-
   Future<void> _onResolutionChanged(
     ChannelGroup group,
     String streamId,
