@@ -2,8 +2,8 @@ class LeagueChannelTable {
   static const Map<String, List<String>> channelsByLeague = {
     'laliga': ['CazeTV', 'SportyNet'],
     'la liga': ['CazeTV', 'SportyNet'],
-    'premierleague': ['ESPN', 'Disney+'],
-    'premier league': ['ESPN', 'Disney+'],
+    'premierleague': ['CazeTV', 'Cazé TV', 'Caze', 'ESPN', 'Disney+'],
+    'premier league': ['CazeTV', 'Cazé TV', 'Caze', 'ESPN', 'Disney+'],
     'brasileirao': ['Premiere', 'Globo', 'SporTV'],
     'serieaitaliana': ['ESPN', 'Disney+'],
     'seriea': ['ESPN', 'Disney+'],

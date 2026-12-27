@@ -1,4 +1,4 @@
-﻿import 'dart:convert';
+import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:iptv_player/features/football/data/espn_service.dart';
 import 'package:iptv_player/features/football/data/football_models.dart';
@@ -85,7 +85,22 @@ class FootballRepository {
     }
 
     final byGroup = <String, List<FootballMatch>>{};
-    // Complementa os jogos da ESPN com transmissões do Bzzoiro.
+
+    // 1) Jogos do ESPN (hoje + próximos 7 dias)
+    for (var i = 0; i < results.length; i++) {
+      final date = dates[i];
+      final dateLabel = '${date.day.toString().padLeft(2, '0')}/'
+          '${date.month.toString().padLeft(2, '0')}';
+
+      for (final espn in results[i]) {
+        final match = _toFootballMatch(espn, iptvChannels);
+        final groupName =
+            i == 0 ? '${espn.league} • Hoje' : '${espn.league} • $dateLabel';
+        byGroup.putIfAbsent(groupName, () => []).add(match);
+      }
+    }
+
+    // 2) Complementa com transmissões do Bzzoiro (sem duplicar jogos já existentes)
     try {
       final broadcasts = await BzzoiroService.fetchBrazilBroadcasts();
 
@@ -109,7 +124,6 @@ class FootballRepository {
         if (duplicate) continue;
 
         final date = broadcast.eventDate;
-
         final time = '${date.hour.toString().padLeft(2, '0')}:'
             '${date.minute.toString().padLeft(2, '0')}';
 
@@ -117,7 +131,7 @@ class FootballRepository {
           title: '${broadcast.homeTeam} x ${broadcast.awayTeam}',
           time: time,
           channels: [],
-          groupName: broadcast.leagueName,
+          groupName: '${broadcast.leagueName} • Hoje',
           homeTeam: broadcast.homeTeam,
           awayTeam: broadcast.awayTeam,
           matchDate: date,
@@ -126,7 +140,7 @@ class FootballRepository {
           broadcasterNames: [broadcast.channelName],
         );
 
-        byGroup.putIfAbsent(broadcast.leagueName, () => []).add(match);
+        byGroup.putIfAbsent(match.groupName, () => []).add(match);
       }
 
       debugPrint('[BZZOIRO] Integração concluída.');
@@ -134,54 +148,7 @@ class FootballRepository {
       debugPrint('[BZZOIRO] Erro: $e');
     }
 
-    for (var i = 0; i < results.length; i++) {
-      final date = dates[i];
-
-      final dateLabel = '${date.day.toString().padLeft(2, '0')}/'
-          '${date.month.toString().padLeft(2, '0')}';
-
-      for (final espn in results[i]) {
-        final match = _toFootballMatch(espn, iptvChannels);
-
-        final groupName = i == 0 ? espn.league : '${espn.league} ($dateLabel)';
-
-        byGroup.putIfAbsent(groupName, () => []).add(match);
-      }
-    }
-
-    final broadcasts = await BzzoiroService.fetchBrazilBroadcasts();
-    for (final broadcast in broadcasts) {
-      final exists = byGroup.values.expand((list) => list).any((match) {
-        final sameTeams = match.homeTeam?.toLowerCase() ==
-                broadcast.homeTeam.toLowerCase() &&
-            match.awayTeam?.toLowerCase() == broadcast.awayTeam.toLowerCase();
-        final sameDate = match.matchDate != null &&
-            match.matchDate!.year == broadcast.eventDate.year &&
-            match.matchDate!.month == broadcast.eventDate.month &&
-            match.matchDate!.day == broadcast.eventDate.day;
-
-        return sameTeams && sameDate;
-      });
-      if (exists) continue;
-
-      final channels = ChannelMatcher.match(
-        iptvChannels: iptvChannels,
-        candidates: [broadcast.channelName],
-      ).matched;
-      final match = FootballMatch(
-        title: '${broadcast.homeTeam} x ${broadcast.awayTeam}',
-        time: _formatTime(broadcast.eventDate),
-        channels: ChannelRanker.rank(channels),
-        groupName: broadcast.leagueName,
-        homeTeam: broadcast.homeTeam,
-        awayTeam: broadcast.awayTeam,
-        broadcasterNames: [broadcast.channelName],
-        matchDate: broadcast.eventDate,
-      );
-
-      byGroup.putIfAbsent(broadcast.leagueName, () => []).add(match);
-    }
-
+    // Ordena jogos por data dentro de cada grupo
     for (final list in byGroup.values) {
       list.sort((a, b) {
         final da = a.matchDate ?? DateTime.now();

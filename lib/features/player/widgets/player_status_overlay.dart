@@ -34,7 +34,7 @@ class PlayerStatusOverlay extends StatelessWidget {
         decoration: BoxDecoration(
           color: const Color(0xEE211A15),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: const Color(0xFF2A211C)),
+          border: Border.all(color: const Color(0xFF262626)),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,

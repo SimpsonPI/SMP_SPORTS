@@ -49,6 +49,25 @@ class ChannelMatcher {
     final normalizedCandidates =
         candidates.map(_normalize).where((c) => c.isNotEmpty).toList();
 
+    const outrosEsportes = [
+      'nfl',
+      'futebol americano',
+      'basquete',
+      'nba',
+      'tenis',
+      'tênis',
+      'volei',
+      'vôlei',
+      'f1',
+      'formula 1',
+      'fórmula 1',
+      'ufc',
+      'mma',
+      'beisebol',
+      'hóquei',
+      'hoquei',
+    ];
+
     for (final channel in iptvChannels) {
       final streamId = channel['stream_id']?.toString().trim() ?? '';
       if (streamId.isEmpty) continue;
@@ -58,7 +77,41 @@ class ChannelMatcher {
         channelName: channel['name']?.toString(),
       );
       if (program == null) continue;
-
+      final progLower = program.title.toLowerCase();
+      if (outrosEsportes.any((e) => progLower.contains(e))) {
+        continue;
+      }
+      final channelNameLower =
+          (channel['name']?.toString() ?? '').toLowerCase();
+      const canaisEsporte = [
+        'espn',
+        'sportv',
+        'spor tv',
+        'caze',
+        'cazé',
+        'cazetv',
+        'disney+',
+        'disney plus',
+        'premiere',
+        'tnt',
+        'band sports',
+        'bandsports',
+        'dazn',
+        'fox sports',
+        'combate',
+        'gol tv',
+        'esporte interativo',
+        'ufc',
+        'nba',
+        'eurosport',
+        'bein',
+        'nosso futebol',
+        'sporty',
+        'sportynet',
+      ];
+      if (!canaisEsporte.any((e) => channelNameLower.contains(e))) {
+        continue;
+      }
       final programTitle = _normalize(program.title);
       if (programTitle.isEmpty) continue;
 

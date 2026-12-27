@@ -19,12 +19,15 @@ import 'package:iptv_player/main.dart' show audioHandler;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, TargetPlatform;
 import 'package:flutter/material.dart';
+import 'package:iptv_player/features/football/data/football_models.dart';
+import 'package:iptv_player/features/football/data/pitchapi_service.dart';
 import 'package:iptv_player/services/xtream_service.dart';
 import 'package:flutter/services.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 import 'package:screen_brightness/screen_brightness.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
+import 'package:iptv_player/core/widgets/tv_focusable.dart';
 
 class PlayerScreen extends StatefulWidget {
   final String channelName;
@@ -36,6 +39,7 @@ class PlayerScreen extends StatefulWidget {
   final bool isLive;
   final List<dynamic>? playlist;
   final int? initialIndex;
+  final List<FootballMatch>? liveMatches;
 
   const PlayerScreen({
     super.key,
@@ -47,6 +51,7 @@ class PlayerScreen extends StatefulWidget {
     this.directUrl,
     this.isLive = false,
     this.playlist,
+    this.liveMatches,
     this.initialIndex,
   });
 
@@ -74,7 +79,10 @@ class _PlayerScreenState extends State<PlayerScreen> {
   static const bool _preferHlsFirst = false;
 
   bool _controlsVisible = true;
+  bool _rightPanelOpen = false;
+  int _simultaneousIndex = 0;
   bool _isBuffering = false;
+  String _currentChannelDisplayName = '';
   bool _hasError = false;
   bool _fallbackPlaylistLoaded = false;
   List<Map<String, dynamic>> _fallbackPlaylist = [];
@@ -97,6 +105,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
     super.initState();
     _currentIndex = widget.initialIndex ?? 0;
     _currentStreamId = widget.streamId;
+    _currentChannelDisplayName = widget.channelName;
     _currentDirectUrl = widget.directUrl;
     _syncCurrentIndexToPlaylist();
     unawaited(_loadResolutionChoices());
@@ -270,7 +279,10 @@ class _PlayerScreenState extends State<PlayerScreen> {
   String _currentTitleForMediaSession() {
     final playlist = _playlistMapsForGroups(_groupedPlaylist());
     if (_currentIndex >= 0 && _currentIndex < playlist.length) {
-      return playlist[_currentIndex]['name']?.toString() ?? widget.channelName;
+      return _currentChannelDisplayName.isNotEmpty
+          ? _currentChannelDisplayName
+          : (playlist[_currentIndex]['name']?.toString() ?? widget.channelName)
+              .toString();
     }
     return widget.channelName;
   }
@@ -321,7 +333,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
             filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
             child: Container(
               decoration: BoxDecoration(
-                color: const Color(0xFF16110D).withValues(alpha: 0.55),
+                color: const Color(0xFF141414).withValues(alpha: 0.55),
                 border: Border.all(color: Colors.white12, width: 1),
                 borderRadius:
                     const BorderRadius.vertical(top: Radius.circular(20)),
@@ -536,7 +548,10 @@ class _PlayerScreenState extends State<PlayerScreen> {
   String _currentChannelName() {
     final playlist = _playlistMapsForGroups(_groupedPlaylist());
     if (_currentIndex >= 0 && _currentIndex < playlist.length) {
-      return playlist[_currentIndex]['name']?.toString() ?? widget.channelName;
+      return _currentChannelDisplayName.isNotEmpty
+          ? _currentChannelDisplayName
+          : (playlist[_currentIndex]['name']?.toString() ?? widget.channelName)
+              .toString();
     }
     return widget.channelName;
   }
@@ -576,6 +591,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
         final name = ch['name']?.toString() ?? '';
         if (sid == _currentStreamId ||
             name.toLowerCase() == widget.channelName.toLowerCase()) {
+          _currentChannelDisplayName = name;
           currentCategoryId = ch['category_id']?.toString();
           break;
         }
@@ -658,8 +674,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
     );
     if (!mounted || streamId != _currentStreamId) return;
     setState(() => _liveEpgPrograms = programs);
-    if (_liveEpgPrograms.isNotEmpty) {
-    }
+    if (_liveEpgPrograms.isNotEmpty) {}
   }
 
   // ignore: unused_element
@@ -711,6 +726,22 @@ class _PlayerScreenState extends State<PlayerScreen> {
       unawaited(_loadFallbackPlaylistIfNeeded());
     });
     final key = event.logicalKey;
+    if (widget.liveMatches != null) {
+      if (key == LogicalKeyboardKey.arrowRight) {
+        _switchSimultaneous(1);
+        return true;
+      }
+      if (key == LogicalKeyboardKey.arrowLeft) {
+        _switchSimultaneous(-1);
+        return true;
+      }
+      if (key == LogicalKeyboardKey.escape) {
+        if (_rightPanelOpen) {
+          setState(() => _rightPanelOpen = false);
+          return true;
+        }
+      }
+    }
     if (key == LogicalKeyboardKey.mediaPlayPause) {
       unawaited(player.playOrPause());
       return true;
@@ -803,6 +834,10 @@ class _PlayerScreenState extends State<PlayerScreen> {
     if (_currentIndex < playlist.length - 1) {
       setState(() {
         _currentIndex++;
+        _currentChannelDisplayName =
+            (playlist[_currentIndex]['name']?.toString() ??
+                    _currentChannelDisplayName)
+                .toString();
         _liveEpgPrograms = [];
       });
       final next = playlist[_currentIndex];
@@ -821,6 +856,10 @@ class _PlayerScreenState extends State<PlayerScreen> {
     if (_currentIndex > 0) {
       setState(() {
         _currentIndex--;
+        _currentChannelDisplayName =
+            (playlist[_currentIndex]['name']?.toString() ??
+                    _currentChannelDisplayName)
+                .toString();
         _liveEpgPrograms = [];
       });
       final prev = playlist[_currentIndex];
@@ -932,9 +971,14 @@ class _PlayerScreenState extends State<PlayerScreen> {
         playlist: filtered,
         currentIndex: _currentIndex,
         epgByStreamId: epgMap,
-        onResolutionSelected: (streamId) { _selectResolution(streamId); },
-              onChannelSelected: (index, ch) {
+        onResolutionSelected: (streamId) {
+          _selectResolution(streamId);
+        },
+        onChannelSelected: (index, ch) {
           setState(() {
+            _currentChannelDisplayName =
+                (ch['name']?.toString() ?? _currentChannelDisplayName)
+                    .toString();
             _currentIndex = index;
             final baseKey = ch['baseKey']?.toString() ?? '';
             if (baseKey.isNotEmpty) {
@@ -979,9 +1023,9 @@ class _PlayerScreenState extends State<PlayerScreen> {
             width: 250,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
             decoration: BoxDecoration(
-              color: const Color(0xFF211A15),
+              color: const Color(0xFF1A1A1A),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFF2A211C), width: 1),
+              border: Border.all(color: const Color(0xFF262626), width: 1),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -1033,6 +1077,331 @@ class _PlayerScreenState extends State<PlayerScreen> {
     );
   }
 
+  void _onHorizontalDragEnd(DragEndDetails details) {
+    final v = details.primaryVelocity ?? 0;
+    if (v < -200) {
+      setState(() => _rightPanelOpen = true);
+    } else if (v > 200) {
+      setState(() => _rightPanelOpen = false);
+    }
+  }
+
+  List<FootballMatch> _simultaneousMatches() {
+    final current = widget.channelName.toLowerCase();
+    return (widget.liveMatches ?? const <FootballMatch>[])
+        .where((m) {
+          final title = (m.title ?? '').toLowerCase();
+          final home = (m.homeTeam ?? '').toLowerCase();
+          final away = (m.awayTeam ?? '').toLowerCase();
+          if (title.isNotEmpty && current.contains(title)) return false;
+          if (home.isNotEmpty &&
+              away.isNotEmpty &&
+              current.contains(home) &&
+              current.contains(away)) {
+            return false;
+          }
+          return true;
+        })
+        .where((m) => m.channels.isNotEmpty)
+        .toList();
+  }
+
+  void _switchSimultaneous(int delta) {
+    final list = _simultaneousMatches();
+    if (list.isEmpty) return;
+    _simultaneousIndex = (_simultaneousIndex + delta) % list.length;
+    if (_simultaneousIndex < 0) _simultaneousIndex += list.length;
+    _switchToSimultaneousMatch(list[_simultaneousIndex]);
+  }
+
+  Future<void> _showStatisticsSheet() async {
+    final matches = widget.liveMatches ?? const <FootballMatch>[];
+    FootballMatch? current;
+    final currentName = widget.channelName.toLowerCase();
+    for (final m in matches) {
+      final title = (m.title ?? '').toLowerCase();
+      if (title.isNotEmpty && currentName.contains(title)) {
+        current = m;
+        break;
+      }
+    }
+    if (!mounted) return;
+    if (current == null) {
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        const SnackBar(
+            content: Text('Estatisticas indisponiveis para este jogo.')),
+      );
+      return;
+    }
+
+    Map<String, dynamic>? stats = current.statistics;
+    if (stats == null && (current.espnEventId ?? '').isNotEmpty) {
+      try {
+        stats = await PitchApiService.fetchMatchStats(
+          current.espnEventId!,
+          '',
+        );
+      } catch (_) {}
+    }
+
+    if (!mounted) return;
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: const Color(0xFF141414),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Estatisticas - ${current!.title}',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 12),
+              if (stats == null || stats.isEmpty)
+                const Text(
+                  'Estatisticas indisponiveis para este jogo.',
+                  style: TextStyle(color: Colors.white70),
+                )
+              else
+                for (final entry in stats.entries)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          entry.key,
+                          style: const TextStyle(
+                              color: Colors.white70, fontSize: 12),
+                        ),
+                        Text(
+                          entry.value.toString(),
+                          style: const TextStyle(
+                              color: Colors.white, fontSize: 12),
+                        ),
+                      ],
+                    ),
+                  ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLiveMatchesPanel(BuildContext context) {
+    final current = widget.channelName.toLowerCase();
+    final matches = (widget.liveMatches ?? const <FootballMatch>[]).where((m) {
+      final title = (m.title ?? '').toLowerCase();
+      final home = (m.homeTeam ?? '').toLowerCase();
+      final away = (m.awayTeam ?? '').toLowerCase();
+      if (title.isNotEmpty && current.contains(title)) return false;
+      if (home.isNotEmpty &&
+          away.isNotEmpty &&
+          current.contains(home) &&
+          current.contains(away)) {
+        return false;
+      }
+      return true;
+    }).toList();
+    return GestureDetector(
+      onHorizontalDragEnd: _onHorizontalDragEnd,
+      child: Container(
+        width: MediaQuery.sizeOf(context).width * 0.34,
+        decoration: BoxDecoration(
+          color: Colors.black.withValues(alpha: 0.55),
+          border: const Border(left: BorderSide(color: Colors.white12)),
+        ),
+        child: SafeArea(
+          child: ListView(
+            padding: const EdgeInsets.all(12),
+            children: [
+              const Row(
+                children: [
+                  Icon(Icons.sports_soccer, color: Color(0xFFFF6D1A), size: 18),
+                  SizedBox(width: 8),
+                  Text(
+                    'Jogos simultâneos',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              if (matches.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 24),
+                  child: Text(
+                    'Nenhum jogo simultâneo disponível.',
+                    style: TextStyle(color: Colors.white70, fontSize: 12),
+                  ),
+                ),
+              for (final m in matches) _buildSimultaneousMatchItem(m),
+              const SizedBox(height: 8),
+              TextButton.icon(
+                onPressed: _showStatisticsSheet,
+                icon: const Icon(Icons.bar_chart, color: Color(0xFFFF6D1A)),
+                label: const Text(
+                  'Estatísticas',
+                  style: TextStyle(color: Colors.white),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _switchToSimultaneousMatch(FootballMatch m) {
+    if (m.channels.isEmpty) return;
+    final ch = m.channels.first;
+    final streamId = ch['stream_id']?.toString() ?? '';
+    final name = ch['name']?.toString() ?? '';
+    if (streamId.isEmpty) return;
+
+    setState(() {
+      _rightPanelOpen = false;
+      _currentStreamId = streamId;
+      _currentDirectUrl = null;
+      _currentChannelDisplayName = '${m.title} - $name';
+      _liveEpgPrograms = [];
+    });
+    _resetReconnectState();
+    _candidateUrls = _buildCandidates();
+    _abrirCandidato(0);
+    unawaited(_loadLiveEpg());
+  }
+
+  Widget _buildSimultaneousMatchItem(FootballMatch m) {
+    final score = (m.score != null && m.score!.isNotEmpty) ? m.score! : 'VS';
+    final hasChannel = m.channels.isNotEmpty;
+
+    return TvFocusable(
+      onTap: () {
+        if (hasChannel) _switchToSimultaneousMatch(m);
+      },
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        decoration: BoxDecoration(
+          color: const Color(0xFF141414).withValues(alpha: 0.85),
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: hasChannel ? Color(0xFFFF6D1A) : Colors.white12,
+            width: 1,
+          ),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    m.groupName.contains('•')
+                        ? m.groupName.split('•').first.trim()
+                        : m.groupName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: Colors.white60, fontSize: 10),
+                  ),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      if ((m.homeLogo ?? '').isNotEmpty)
+                        Image.network(m.homeLogo!,
+                            width: 22,
+                            height: 22,
+                            errorBuilder: (_, __, ___) =>
+                                const SizedBox.shrink()),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          m.homeTeam ?? '',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                              color: Colors.white, fontSize: 11),
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        score,
+                        style: TextStyle(
+                          color:
+                              m.isLive ? const Color(0xFFFF6D1A) : Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          m.awayTeam ?? '',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.right,
+                          style: const TextStyle(
+                              color: Colors.white, fontSize: 11),
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      if ((m.awayLogo ?? '').isNotEmpty)
+                        Image.network(m.awayLogo!,
+                            width: 22,
+                            height: 22,
+                            errorBuilder: (_, __, ___) =>
+                                const SizedBox.shrink()),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      Text(
+                        m.time,
+                        style: const TextStyle(
+                            color: Colors.white70, fontSize: 10),
+                      ),
+                      const SizedBox(width: 8),
+                      if (m.isLive)
+                        const Text(
+                          'AO VIVO',
+                          style: TextStyle(
+                            color: Color(0xFFE53935),
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      if (hasChannel) ...[
+                        const Spacer(),
+                        const Icon(Icons.play_arrow,
+                            color: Color(0xFFFF6D1A), size: 14),
+                      ],
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     String titulo = widget.channelName;
@@ -1054,7 +1423,9 @@ class _PlayerScreenState extends State<PlayerScreen> {
         backgroundColor: Colors.black,
         body: GestureDetector(
           onSecondaryTap: () {
-            if (widget.isLive) {
+            if (widget.liveMatches != null) {
+              setState(() => _rightPanelOpen = !_rightPanelOpen);
+            } else if (widget.isLive) {
               unawaited(_showPlaylistBottomSheet());
             }
           },
@@ -1079,6 +1450,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
           onDoubleTap: _handleDoubleTap,
           onVerticalDragUpdate: _onVerticalDragUpdate,
           onVerticalDragEnd: _onVerticalDragEnd,
+          onHorizontalDragEnd: _onHorizontalDragEnd,
           child: Stack(
             children: [
               const PlayerBackground(),
@@ -1096,7 +1468,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
               // 4. CONTROLES
               if (_controlsVisible) ...[
                 PlayerTopBar(
-                  title: titulo,
+                  title: _currentChannelName(),
                   onBack: () => Navigator.of(context).pop(),
                 ),
                 PlayerControls(
@@ -1148,6 +1520,17 @@ class _PlayerScreenState extends State<PlayerScreen> {
                         ],
                       ],
                     ),
+                  ),
+                ),
+              // Painel lateral direito de jogos simultaneos
+              if (widget.isLive)
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: AnimatedSlide(
+                    offset: _rightPanelOpen ? Offset.zero : const Offset(1, 0),
+                    duration: const Duration(milliseconds: 220),
+                    curve: Curves.easeOut,
+                    child: _buildLiveMatchesPanel(context),
                   ),
                 ),
             ],

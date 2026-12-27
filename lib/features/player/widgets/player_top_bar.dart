@@ -32,7 +32,7 @@ class PlayerTopBar extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: const Color(0xDD16110D),
                     borderRadius: BorderRadius.circular(30),
-                    border: Border.all(color: const Color(0xFF2A211C)),
+                    border: Border.all(color: const Color(0xFF262626)),
                   ),
                   child: TvFocusable(
                     onTap: onBack,

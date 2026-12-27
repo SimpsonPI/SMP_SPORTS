@@ -41,6 +41,9 @@ class EspnMatch {
     'Ligue 1': 'fra.1',
     'Bundesliga': 'ger.1',
     'Serie A': 'ita.1',
+    'AFC Champions League': 'afc.champions', // <-- adicione
+    'Copa Libertadores': 'conmebol.libertadores', // opcional
+    'Copa do Brasil': 'bra.copa_do_brasil', // opcional
   };
 }
 

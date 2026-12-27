@@ -34,9 +34,9 @@ class _PlayerVolumeDialogState extends State<PlayerVolumeDialog> {
         width: 250,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
         decoration: BoxDecoration(
-          color: const Color(0xFF211A15),
+          color: const Color(0xFF1A1A1A),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFF2A211C), width: 1),
+          border: Border.all(color: const Color(0xFF262626), width: 1),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,

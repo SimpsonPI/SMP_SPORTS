@@ -1,4 +1,3 @@
-import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 import 'package:iptv_player/core/widgets/tv_focusable.dart';
 import 'package:iptv_player/features/epg/data/epg_xml_repository.dart';
@@ -48,107 +47,96 @@ class _PlayerPlaylistSheetState extends State<PlayerPlaylistSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-        child: Material(
-          type: MaterialType.transparency,
-          child: Container(
-            decoration: BoxDecoration(
-              color: const Color(0xFF16110D).withValues(alpha: 0.55),
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-              border: const Border(
-                top: BorderSide(color: Colors.white12),
+    return Container(
+      decoration: const BoxDecoration(
+        color: Color(0xFF141414),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        border: Border(
+          top: BorderSide(color: Color(0xFF262626)),
+        ),
+      ),
+      child: DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.6,
+        minChildSize: 0.3,
+        maxChildSize: 0.9,
+        builder: (_, controller) {
+          _scrollController = controller;
+          return Column(
+            children: [
+              const Padding(
+                padding: EdgeInsets.all(16),
+                child: Text(
+                  'Canais da Categoria',
+                  style: TextStyle(
+                    color: Color(0xFFF5F1EA),
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
               ),
-            ),
-            child: DraggableScrollableSheet(
-              expand: false,
-              initialChildSize: 0.6,
-              minChildSize: 0.3,
-              maxChildSize: 0.9,
-              builder: (_, controller) {
-                _scrollController = controller;
-                return Material(
-                  type: MaterialType.transparency,
-                  child: Column(
-                    children: [
-                      const Padding(
-                        padding: EdgeInsets.all(16),
-                        child: Text(
-                          'Canais da Categoria',
+              Expanded(
+                child: ListView.builder(
+                  controller: _scrollController,
+                  itemCount: widget.playlist.length,
+                  itemBuilder: (context, index) {
+                    final ch = widget.playlist[index] as Map<String, dynamic>;
+                    final streamId = ch['stream_id']?.toString() ?? '';
+                    final program = widget.epgByStreamId[streamId];
+                    final isCurrent = index == widget.currentIndex;
+
+                    return TvFocusable(
+                      onTap: () {
+                        Navigator.pop(context);
+                        widget.onChannelSelected(index, ch);
+                      },
+                      child: ListTile(
+                        leading: Image.network(
+                          ch['stream_icon'] ?? '',
+                          width: 40,
+                          errorBuilder: (_, __, ___) =>
+                              const Icon(Icons.tv, color: Color(0xFF7C6E61)),
+                        ),
+                        title: Text(
+                          ch['name'] ?? '',
                           style: TextStyle(
-                            color: Color(0xFFF5F1EA),
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
+                            color: isCurrent
+                                ? const Color(0xFFFF8A00)
+                                : const Color(0xFFF5F1EA),
                           ),
                         ),
-                      ),
-                      Expanded(
-                        child: ListView.builder(
-                          controller: _scrollController,
-                          itemCount: widget.playlist.length,
-                          itemBuilder: (context, index) {
-                            final ch = widget.playlist[index] as Map<String, dynamic>;
-                            final streamId = ch['stream_id']?.toString() ?? '';
-                            final program = widget.epgByStreamId[streamId];
-                            final isCurrent = index == widget.currentIndex;
-                            return TvFocusable(
-                              onTap: () {
-                                Navigator.pop(context);
-                                widget.onChannelSelected(index, ch);
-                              },
-                              child: ListTile(
-                                leading: Image.network(
-                                  ch['stream_icon'] ?? '',
-                                  width: 40,
-                                  errorBuilder: (_, __, ___) =>
-                                      const Icon(Icons.tv, color: Color(0xFF7C6E61)),
-                                ),
-                                title: Text(
-                                  ch['name'] ?? '',
-                                  style: TextStyle(
-                                    color: isCurrent
-                                        ? const Color(0xFFFF8A00)
-                                        : const Color(0xFFF5F1EA),
+                        isThreeLine: program != null,
+                        subtitle: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (program != null) ...[
+                              Row(
+                                children: [
+                                  const Icon(Icons.live_tv,
+                                      size: 12, color: Colors.deepOrange),
+                                  const SizedBox(width: 4),
+                                  Expanded(
+                                    child: Text(
+                                      program.title,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                          color: Colors.white70, fontSize: 12),
+                                    ),
                                   ),
-                                ),
-                                isThreeLine: program != null,
-                                subtitle: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    if (program != null) ...[
-                                      Row(
-                                        children: [
-                                          const Icon(Icons.live_tv,
-                                              size: 12, color: Colors.deepOrange),
-                                          const SizedBox(width: 4),
-                                          Expanded(
-                                            child: Text(
-                                              program.title,
-                                              overflow: TextOverflow.ellipsis,
-                                              style: const TextStyle(
-                                                  color: Colors.white70, fontSize: 12),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  ],
-                                ),
+                                ],
                               ),
-                            );
-                          },
+                            ],
+                          ],
                         ),
                       ),
-                    ],
-                  ),
-                );
-              },
-            ),
-          ),
-        ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

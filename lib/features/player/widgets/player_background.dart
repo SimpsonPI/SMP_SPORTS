@@ -10,7 +10,7 @@ class PlayerBackground extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           // Base preto quente
-          Container(color: const Color(0xFF070503)),
+          Container(color: const Color(0xFF000000)),
 
           // Glow radial âmbar no centro
           DecoratedBox(
