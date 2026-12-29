@@ -67,9 +67,14 @@ class _FutebolHojeScreenState extends State<FutebolHojeScreen> {
       for (final entry in results.entries) {
         final byKey = <String, FootballMatch>{};
         for (final m in entry.value) {
-          final key = '${m.homeTeam ?? ''}|${m.awayTeam ?? ''}|${m.time}'
+          String normTeam(String v) => v
               .toLowerCase()
-              .replaceAll(RegExp(r'[^a-z0-9]+'), ' ');
+              .replaceAll(
+                  RegExp(r'\b(cs|fc|cd|c\.d\.|cf|sc|ac|club|sporting|de|do|da)\b'), '')
+              .replaceAll(RegExp(r'[^a-z0-9]+'), ' ')
+              .trim();
+          final key =
+              '${normTeam(m.homeTeam ?? '')}|${normTeam(m.awayTeam ?? '')}';
           final existing = byKey[key];
           if (existing == null) {
             byKey[key] = m;
@@ -108,13 +113,31 @@ class _FutebolHojeScreenState extends State<FutebolHojeScreen> {
 
   List<MapEntry<String, List<FootballMatch>>> get _visibleGroups {
     final entries = _matchesByGroup.entries.toList();
+    final now = DateTime.now();
+
+    bool isToday(FootballMatch m) {
+      final d = m.matchDate;
+      if (d == null) return false;
+      return d.year == now.year && d.month == now.month && d.day == now.day;
+    }
+
     if (_selectedLeague == null) return entries;
+
     if (_selectedLeague == '__today__') {
-      return entries.where((e) => e.key.contains('• Hoje')).toList();
+      return entries
+          .map((e) => MapEntry(e.key, e.value.where(isToday).toList()))
+          .where((e) => e.value.isNotEmpty)
+          .toList();
     }
+
     if (_selectedLeague == '__future__') {
-      return entries.where((e) => !e.key.contains('• Hoje')).toList();
+      return entries
+          .map((e) =>
+              MapEntry(e.key, e.value.where((m) => !isToday(m)).toList()))
+          .where((e) => e.value.isNotEmpty)
+          .toList();
     }
+
     return entries.where((e) => e.key == _selectedLeague).toList();
   }
 
@@ -349,9 +372,9 @@ class _FutebolHojeScreenState extends State<FutebolHojeScreen> {
                 ),
               ),
               Expanded(
-                flex: 3,
-                child: _teamRow(m.homeTeam ?? '', m.homeLogo, reverse: true),
-              ),
+                  flex: 3,
+                  child: _teamRow(m.homeTeam ?? '', m.homeLogo,
+                      reverse: true, date: m.matchDate)),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: Column(
@@ -384,9 +407,9 @@ class _FutebolHojeScreenState extends State<FutebolHojeScreen> {
                 ),
               ),
               Expanded(
-                flex: 3,
-                child: _teamRow(m.awayTeam ?? '', m.awayLogo),
-              ),
+                  flex: 3,
+                  child: _teamRow(m.awayTeam ?? '', m.awayLogo,
+                      date: m.matchDate)),
               if (m.channels.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(left: 8),
@@ -415,9 +438,10 @@ class _FutebolHojeScreenState extends State<FutebolHojeScreen> {
     );
   }
 
-  Widget _teamRow(String name, String? logo, {bool reverse = false}) {
+  Widget _teamRow(String name, String? logo,
+      {bool reverse = false, DateTime? date, String? league}) {
     final children = [
-      _teamLogo(name, logo),
+      _teamLogo(name, logo, date: date, league: league),
       const SizedBox(width: 8),
       Flexible(
         child: Text(
@@ -440,7 +464,8 @@ class _FutebolHojeScreenState extends State<FutebolHojeScreen> {
     );
   }
 
-  Widget _teamLogo(String name, String? logo) {
+  Widget _teamLogo(String name, String? logo,
+      {DateTime? date, String? league}) {
     if (logo != null && logo.isNotEmpty) {
       return Image.network(
         logo,
@@ -451,7 +476,7 @@ class _FutebolHojeScreenState extends State<FutebolHojeScreen> {
       );
     }
     return FutureBuilder<String?>(
-      future: _logoFromEspn(name),
+      future: _logoFromEspn(name, date ?? DateTime.now(), league),
       builder: (_, snap) {
         final url = snap.data;
         if (url != null && url.isNotEmpty) {
@@ -469,18 +494,64 @@ class _FutebolHojeScreenState extends State<FutebolHojeScreen> {
   }
 
   static final Map<String, String> _espnLogoCache = {};
-  Future<String?> _logoFromEspn(String teamName) async {
+  static final Set<String> _espnLeaguesTried = {};
+
+  Future<String?> _logoFromEspn(
+      String teamName, DateTime date, String? league) async {
     final key = teamName.toLowerCase().trim();
     if (_espnLogoCache.containsKey(key)) return _espnLogoCache[key];
+
+    String norm(String s) => s
+        .toLowerCase()
+        .replaceAll(
+            RegExp(r'\b(fc|cf|sc|ac|club|de|do|da|city|united|utd|hotspur)\b'),
+            '')
+        .replaceAll(RegExp(r'[^a-z0-9]+'), ' ')
+        .trim();
+
+    final target = norm(teamName);
+
+    Future<String?> fromStandings(String leagueName) async {
+      try {
+        final standings = await EspnService.fetchStandings(leagueName);
+        for (final row in standings) {
+          final name = norm(row['team']?.toString() ?? '');
+          final logo = row['logo']?.toString() ?? '';
+          if (name == target && logo.isNotEmpty) {
+            _espnLogoCache[key] = logo;
+            return logo;
+          }
+        }
+      } catch (_) {}
+      return null;
+    }
+
     try {
-      final matches = await EspnService.fetchMatchesForDate(DateTime.now());
+      // 1) Standings da liga do jogo
+      if (league != null && league.isNotEmpty) {
+        final leagueName =
+            league.contains('•') ? league.split('•').first.trim() : league;
+        final found = await fromStandings(leagueName);
+        if (found != null) return found;
+      }
+
+      // 2) Standings das demais ligas (uma vez por liga)
+      for (final leagueName in EspnMatch.leagueSlugs.keys) {
+        if (_espnLeaguesTried.contains(leagueName)) continue;
+        _espnLeaguesTried.add(leagueName);
+        final found = await fromStandings(leagueName);
+        if (found != null) return found;
+      }
+
+      // 3) Fallback: jogos da data
+      final matches = await EspnService.fetchMatchesForDate(date);
       for (final em in matches) {
-        if ((em.homeTeam ?? '').toLowerCase().trim() == key &&
+        if (norm(em.homeTeam ?? '') == target &&
             (em.homeLogo ?? '').isNotEmpty) {
           _espnLogoCache[key] = em.homeLogo!;
           return em.homeLogo;
         }
-        if ((em.awayTeam ?? '').toLowerCase().trim() == key &&
+        if (norm(em.awayTeam ?? '') == target &&
             (em.awayLogo ?? '').isNotEmpty) {
           _espnLogoCache[key] = em.awayLogo!;
           return em.awayLogo;

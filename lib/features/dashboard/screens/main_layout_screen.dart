@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:iptv_player/features/live_tv/screens/live_tv_screen.dart';
 import 'package:iptv_player/features/movies/screens/movies_screen.dart';
 import 'package:iptv_player/features/series/screens/series_screen.dart';
@@ -54,10 +54,10 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
 
   Widget _buildTvSidebar() {
     const items = <({IconData icon, String label})>[
-      (icon: Icons.home, label: 'Início'),
+      (icon: Icons.home, label: 'InÃ­cio'),
       (icon: Icons.live_tv, label: 'Ao Vivo'),
       (icon: Icons.movie, label: 'Filmes'),
-      (icon: Icons.video_library, label: 'Séries'),
+      (icon: Icons.video_library, label: 'SÃ©ries'),
       (icon: Icons.sports_soccer, label: 'Futebol'),
       (icon: Icons.calendar_today, label: 'Guia'),
       (icon: Icons.settings, label: 'Ajustes'),
@@ -126,46 +126,64 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final stack = IndexedStack(
-      index: _currentIndex,
-      children: [
-        HomeScreen(
+    final Widget stack;
+    switch (_currentIndex) {
+      case 0:
+        stack = HomeScreen(
           server: widget.server,
           username: widget.username,
           password: widget.password,
-        ),
-        LiveTvScreen(
+        );
+        break;
+      case 1:
+        stack = LiveTvScreen(
           server: widget.server,
           username: widget.username,
           password: widget.password,
-        ),
-        MoviesScreen(
+        );
+        break;
+      case 2:
+        stack = MoviesScreen(
           server: widget.server,
           username: widget.username,
           password: widget.password,
-        ),
-        SeriesScreen(
+        );
+        break;
+      case 3:
+        stack = SeriesScreen(
           server: widget.server,
           username: widget.username,
           password: widget.password,
-        ),
-        FutebolHojeScreen(
+        );
+        break;
+      case 4:
+        stack = FutebolHojeScreen(
           server: widget.server,
           username: widget.username,
           password: widget.password,
-        ),
-        EpgScreen(
+        );
+        break;
+      case 5:
+        stack = EpgScreen(
           server: widget.server,
           username: widget.username,
           password: widget.password,
-        ),
-        SettingsScreen(
+        );
+        break;
+      case 6:
+        stack = SettingsScreen(
           server: widget.server,
           username: widget.username,
           password: widget.password,
-        ),
-      ],
-    );
+        );
+        break;
+      default:
+        stack = HomeScreen(
+          server: widget.server,
+          username: widget.username,
+          password: widget.password,
+        );
+    }
 
     final content = TvDetector.isTv ? OverscanPadding(child: stack) : stack;
 
@@ -217,13 +235,13 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                 },
                 items: const [
                   BottomNavigationBarItem(
-                      icon: Icon(Icons.home), label: 'Início'),
+                      icon: Icon(Icons.home), label: 'InÃ­cio'),
                   BottomNavigationBarItem(
                       icon: Icon(Icons.live_tv), label: 'Ao Vivo'),
                   BottomNavigationBarItem(
                       icon: Icon(Icons.movie), label: 'Filmes'),
                   BottomNavigationBarItem(
-                      icon: Icon(Icons.video_library), label: 'Séries'),
+                      icon: Icon(Icons.video_library), label: 'SÃ©ries'),
                   BottomNavigationBarItem(
                       icon: Icon(Icons.sports_soccer), label: 'Futebol'),
                   BottomNavigationBarItem(
@@ -236,3 +254,4 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     );
   }
 }
+

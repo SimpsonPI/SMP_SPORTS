@@ -15,6 +15,7 @@ class FootballMatch {
   final String? minute;
   final String? round;
   final String? leagueSlug;
+  final String? eventId;
   final Map<String, dynamic>? statistics;
   final String? espnEventId;
 
@@ -35,6 +36,7 @@ class FootballMatch {
     this.minute,
     this.round,
     this.leagueSlug,
+    this.eventId,
     this.statistics,
     this.espnEventId,
   });

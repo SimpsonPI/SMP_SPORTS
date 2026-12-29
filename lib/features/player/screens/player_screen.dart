@@ -1,4 +1,4 @@
-import 'dart:ui' show ImageFilter;
+﻿import 'dart:ui' show ImageFilter;
 import 'dart:async';
 
 import 'package:iptv_player/features/epg/data/epg_xml_repository.dart';
@@ -19,8 +19,6 @@ import 'package:iptv_player/main.dart' show audioHandler;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, TargetPlatform;
 import 'package:flutter/material.dart';
-import 'package:iptv_player/features/football/data/football_models.dart';
-import 'package:iptv_player/features/football/data/pitchapi_service.dart';
 import 'package:iptv_player/services/xtream_service.dart';
 import 'package:flutter/services.dart';
 import 'package:media_kit/media_kit.dart';
@@ -28,6 +26,8 @@ import 'package:media_kit_video/media_kit_video.dart';
 import 'package:screen_brightness/screen_brightness.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:iptv_player/core/widgets/tv_focusable.dart';
+import 'package:iptv_player/features/football/data/football_models.dart';
+import 'package:iptv_player/features/football/data/espn_service.dart';
 
 class PlayerScreen extends StatefulWidget {
   final String channelName;
@@ -76,7 +76,8 @@ class _PlayerScreenState extends State<PlayerScreen> {
   static const int _maxReconnectAttempts = 3;
   List<String> _candidateUrls = [];
   int _currentCandidateIndex = 0;
-  static const bool _preferHlsFirst = false;
+  static bool get _preferHlsFirst =>
+      defaultTargetPlatform == TargetPlatform.android;
 
   bool _controlsVisible = true;
   bool _rightPanelOpen = false;
@@ -333,7 +334,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
             filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
             child: Container(
               decoration: BoxDecoration(
-                color: const Color(0xFF141414).withValues(alpha: 0.55),
+                color: const Color(0xFF16110D).withValues(alpha: 0.55),
                 border: Border.all(color: Colors.white12, width: 1),
                 borderRadius:
                     const BorderRadius.vertical(top: Radius.circular(20)),
@@ -1023,9 +1024,9 @@ class _PlayerScreenState extends State<PlayerScreen> {
             width: 250,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
             decoration: BoxDecoration(
-              color: const Color(0xFF1A1A1A),
+              color: const Color(0xFF211A15),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFF262626), width: 1),
+              border: Border.all(color: const Color(0xFF2A211C), width: 1),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -1120,33 +1121,67 @@ class _PlayerScreenState extends State<PlayerScreen> {
     final currentName = widget.channelName.toLowerCase();
     for (final m in matches) {
       final title = (m.title ?? '').toLowerCase();
-      if (title.isNotEmpty && currentName.contains(title)) {
+      final home = (m.homeTeam ?? '').toLowerCase();
+      final away = (m.awayTeam ?? '').toLowerCase();
+      if ((title.isNotEmpty && currentName.contains(title)) ||
+          (home.isNotEmpty &&
+              away.isNotEmpty &&
+              currentName.contains(home) &&
+              currentName.contains(away))) {
         current = m;
         break;
       }
     }
-    if (!mounted) return;
-    if (current == null) {
-      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        const SnackBar(
-            content: Text('Estatisticas indisponiveis para este jogo.')),
-      );
-      return;
-    }
-
-    Map<String, dynamic>? stats = current.statistics;
-    if (stats == null && (current.espnEventId ?? '').isNotEmpty) {
-      try {
-        stats = await PitchApiService.fetchMatchStats(
-          current.espnEventId!,
-          '',
-        );
-      } catch (_) {}
-    }
 
     if (!mounted) return;
-    showModalBottomSheet(
+
+    Map<String, dynamic>? stats = current?.statistics;
+    List<Map<String, dynamic>> standings = [];
+    String? leagueName;
+
+    if (current != null) {
+      final eventId = current.espnEventId;
+      if ((stats == null || stats.isEmpty) &&
+          eventId != null &&
+          eventId.isNotEmpty) {
+        final summary = await EspnService.fetchMatchSummary(eventId);
+        if (summary != null) {
+          try {
+            final header = summary['header'] as Map<String, dynamic>?;
+            final competitions = header?['competitions'] as List?;
+            final comp = competitions != null && competitions.isNotEmpty
+                ? competitions.first as Map<String, dynamic>
+                : null;
+            final competitors = comp?['competitors'] as List?;
+            if (competitors != null) {
+              final extracted = <String, dynamic>{};
+              for (final c in competitors) {
+                final team = (c['team']?['displayName'] ?? '').toString();
+                final score = (c['score'] ?? '').toString();
+                if (team.isNotEmpty) extracted[team] = score;
+              }
+              if (extracted.isNotEmpty) stats = extracted;
+            }
+          } catch (_) {}
+        }
+      }
+
+      leagueName = current.groupName.contains('•')
+          ? current.groupName.split('•').first.trim()
+          : current.groupName;
+      final slug = EspnService.leagueSlugFor(leagueName);
+      if (slug != null && slug.isNotEmpty) {
+        try {
+          standings = await EspnService.fetchStandings(slug);
+        } catch (_) {}
+      }
+    }
+
+    if (!mounted) return;
+
+    await showModalBottomSheet(
       context: context,
+      useRootNavigator: true,
       backgroundColor: const Color(0xFF141414),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -1154,45 +1189,103 @@ class _PlayerScreenState extends State<PlayerScreen> {
       builder: (ctx) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Estatisticas - ${current!.title}',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  current != null
+                      ? 'Estatísticas - ${current.title}'
+                      : 'Estatísticas',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 12),
-              if (stats == null || stats.isEmpty)
-                const Text(
-                  'Estatisticas indisponiveis para este jogo.',
-                  style: TextStyle(color: Colors.white70),
-                )
-              else
-                for (final entry in stats.entries)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          entry.key,
-                          style: const TextStyle(
-                              color: Colors.white70, fontSize: 12),
-                        ),
-                        Text(
-                          entry.value.toString(),
-                          style: const TextStyle(
-                              color: Colors.white, fontSize: 12),
-                        ),
-                      ],
+                const SizedBox(height: 12),
+                if (stats == null || stats.isEmpty)
+                  const Text(
+                    'Estatísticas indisponíveis para este jogo.',
+                    style: TextStyle(color: Colors.white70),
+                  )
+                else
+                  for (final entry in stats.entries)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            entry.key,
+                            style: const TextStyle(
+                                color: Colors.white70, fontSize: 12),
+                          ),
+                          Text(
+                            entry.value.toString(),
+                            style: const TextStyle(
+                                color: Colors.white, fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
+                if (standings.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  Text(
+                    'Classificação - ${leagueName ?? ''}',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
-            ],
+                  const SizedBox(height: 8),
+                  for (var i = 0; i < standings.length; i++)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 2),
+                      child: Row(
+                        children: [
+                          SizedBox(
+                            width: 22,
+                            child: Text(
+                              '${i + 1}',
+                              style: const TextStyle(
+                                  color: Colors.white70, fontSize: 11),
+                            ),
+                          ),
+                          Expanded(
+                            child: Text(
+                              standings[i]['team']?.toString() ?? '',
+                              style: const TextStyle(
+                                  color: Colors.white, fontSize: 11),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          Text(
+                            '${standings[i]['points'] ?? ''} pts',
+                            style: const TextStyle(
+                                color: Colors.white, fontSize: 11),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            '${standings[i]['played'] ?? ''}J',
+                            style: const TextStyle(
+                                color: Colors.white70, fontSize: 10),
+                          ),
+                        ],
+                      ),
+                    ),
+                ] else if (current != null)
+                  const Padding(
+                    padding: EdgeInsets.only(top: 16),
+                    child: Text(
+                      'Classificação indisponível para esta liga.',
+                      style: TextStyle(color: Colors.white70, fontSize: 12),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),
@@ -1217,7 +1310,9 @@ class _PlayerScreenState extends State<PlayerScreen> {
     return GestureDetector(
       onHorizontalDragEnd: _onHorizontalDragEnd,
       child: Container(
-        width: MediaQuery.sizeOf(context).width * 0.34,
+        width: MediaQuery.sizeOf(context).width < 700
+            ? MediaQuery.sizeOf(context).width * 0.72
+            : MediaQuery.sizeOf(context).width * 0.34,
         decoration: BoxDecoration(
           color: Colors.black.withValues(alpha: 0.55),
           border: const Border(left: BorderSide(color: Colors.white12)),
@@ -1298,7 +1393,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(
-          color: const Color(0xFF141414).withValues(alpha: 0.85),
+          color: const Color(0xFF16110D).withValues(alpha: 0.85),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: hasChannel ? Color(0xFFFF6D1A) : Colors.white12,
@@ -1371,10 +1466,14 @@ class _PlayerScreenState extends State<PlayerScreen> {
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      Text(
-                        m.time,
-                        style: const TextStyle(
-                            color: Colors.white70, fontSize: 10),
+                      Flexible(
+                        child: Text(
+                          m.time,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                              color: Colors.white70, fontSize: 10),
+                        ),
                       ),
                       const SizedBox(width: 8),
                       if (m.isLive)
@@ -1540,3 +1639,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
     );
   }
 }
+
+
+
+

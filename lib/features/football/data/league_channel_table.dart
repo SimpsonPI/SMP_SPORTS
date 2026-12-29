@@ -15,6 +15,9 @@ class LeagueChannelTable {
     'sulamericana': ['ESPN', 'Paramount+'],
     'copadobrasil': ['Globo', 'SporTV', 'Premiere'],
     'saudiproleague': ['Canal GOAT'],
+    'ligaportugalbetclic': ['ESPN', 'Disney+'],
+    'liga portugal betclic': ['ESPN', 'Disney+'],
+    'ligaportugal': ['ESPN', 'Disney+'],
   };
 
   static const Map<String, List<String>> channelsByTeam = {

@@ -111,9 +111,15 @@ class FootballRepository {
         final duplicate = byGroup.values.expand((list) => list).any((match) {
           if (match.matchDate == null) return false;
 
-          final sameTeams = normalize(match.homeTeam ?? '') ==
-                  normalize(broadcast.homeTeam) &&
-              normalize(match.awayTeam ?? '') == normalize(broadcast.awayTeam);
+          String normTeam(String v) => v
+              .toLowerCase()
+              .replaceAll(
+                  RegExp(r'\b(cs|fc|cd|c\.d\.|cf|sc|ac|club|sporting|de|do|da)\b'), '')
+              .replaceAll(RegExp(r'[^a-z0-9]+'), ' ')
+              .trim();
+          final sameTeams = normTeam(match.homeTeam ?? '') ==
+                  normTeam(broadcast.homeTeam) &&
+              normTeam(match.awayTeam ?? '') == normTeam(broadcast.awayTeam);
 
           final difference =
               match.matchDate!.difference(broadcast.eventDate).inMinutes.abs();
@@ -192,7 +198,7 @@ class FootballRepository {
       final match = ChannelMatcher.match(
         iptvChannels: iptvChannels,
         candidates: candidates,
-        exactOnly: true,
+        exactOnly: false,
       );
       channels = match.matched;
     }
@@ -217,6 +223,7 @@ class FootballRepository {
       minute: espn.displayClock,
       round: espn.round,
       leagueSlug: espn.leagueSlug,
+      eventId: espn.eventId,
     );
   }
 

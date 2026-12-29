@@ -15,6 +15,7 @@ class EspnMatch {
   final String? awayLogo;
   final String? displayClock;
   final String? round;
+  final String? eventId;
 
   EspnMatch({
     required this.homeTeam,
@@ -29,11 +30,18 @@ class EspnMatch {
     this.awayLogo,
     this.displayClock,
     this.round,
+    this.eventId,
   });
 
   bool get isLive => status == 'in';
 
   static const Map<String, String> leagueSlugs = {
+    'League Two': 'eng.4',
+    'League One': 'eng.3',
+    'National League': 'eng.5',
+    'Liga Portugal Betclic': 'por.1',
+    'Championship': 'eng.2',
+    'Scottish Premiership': 'sco.1',
     'Brasileirão Série A': 'bra.1',
     'Premier League': 'eng.1',
     'La Liga': 'esp.1',
@@ -132,6 +140,7 @@ class EspnService {
                 awayLogo: away['team']?['logo']?.toString(),
                 displayClock:
                     competition['status']?['displayClock']?.toString(),
+                eventId: eventId,
               ),
             );
           }
@@ -207,5 +216,34 @@ class EspnService {
       });
     }
     return result;
+  }
+
+  static String? leagueSlugFor(String leagueName) {
+    final target = leagueName
+        .toLowerCase()
+        .replaceAll(RegExp(r'[^a-z0-9]+'), ' ')
+        .trim();
+    for (final entry in EspnMatch.leagueSlugs.entries) {
+      final k = entry.key
+          .toLowerCase()
+          .replaceAll(RegExp(r'[^a-z0-9]+'), ' ')
+          .trim();
+      if (k == target || k.contains(target) || target.contains(k)) {
+        return entry.value;
+      }
+    }
+    return null;
+  }
+
+  static Future<Map<String, dynamic>?> fetchMatchSummary(String eventId) async {
+    try {
+      final url = Uri.parse(
+          'https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=$eventId');
+      final response = await http.get(url).timeout(const Duration(seconds: 10));
+      if (response.statusCode != 200) return null;
+      return json.decode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+    } catch (_) {
+      return null;
+    }
   }
 }

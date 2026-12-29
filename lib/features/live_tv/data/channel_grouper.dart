@@ -1,4 +1,4 @@
-class ChannelGroup {
+﻿class ChannelGroup {
   final String baseKey;
   final String displayName;
   final String? icon;
@@ -22,7 +22,7 @@ class ChannelGroup {
 class ChannelGrouper {
   static String _normalize(String text) {
     var value = text.toLowerCase();
-    const withDia = 'àáâãäåòóôõöøèéêëçìíîïùúûüÿñ';
+    const withDia = 'Ã Ã¡Ã¢Ã£Ã¤Ã¥Ã²Ã³Ã´ÃµÃ¶Ã¸Ã¨Ã©ÃªÃ«Ã§Ã¬Ã­Ã®Ã¯Ã¹ÃºÃ»Ã¼Ã¿Ã±';
     const withoutDia = 'aaaaaaooooooeeeeciiiiuuuuyn';
     for (var i = 0; i < withDia.length; i++) {
       value = value.replaceAll(withDia[i], withoutDia[i]);
@@ -143,3 +143,5 @@ class ChannelGrouper {
         .trim();
   }
 }
+
+
