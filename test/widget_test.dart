@@ -1,4 +1,4 @@
-// This is a basic Flutter widget test.
+﻿// This is a basic Flutter widget test.
 //
 // To perform an interaction with a widget in your test, use the WidgetTester
 // utility in the flutter_test package. For example, you can send tap and scroll
@@ -7,7 +7,7 @@
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:iptv_player/main.dart';
+import 'package:iptv_player_sports/main.dart';
 
 void main() {
   testWidgets('IPTV login screen renders', (WidgetTester tester) async {
@@ -15,8 +15,9 @@ void main() {
 
     expect(find.text('IPTV Player'), findsOneWidget);
     expect(find.text('Servidor'), findsOneWidget);
-    expect(find.text('Usuário'), findsOneWidget);
+    expect(find.text('UsuÃ¡rio'), findsOneWidget);
     expect(find.text('Senha'), findsOneWidget);
     expect(find.text('CONECTAR'), findsOneWidget);
   });
 }
+

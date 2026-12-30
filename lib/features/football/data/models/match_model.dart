@@ -1,4 +1,4 @@
-class MatchModel {
+﻿class MatchModel {
   final String title;
   final String time;
   final List<Map<String, dynamic>> channels;
@@ -9,3 +9,4 @@ class MatchModel {
     required this.channels,
   });
 }
+

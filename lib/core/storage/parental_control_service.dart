@@ -1,4 +1,4 @@
-import 'package:shared_preferences/shared_preferences.dart';
+﻿import 'package:shared_preferences/shared_preferences.dart';
 
 class ParentalControlService {
   static const String _keyPin = 'parental_pin';
@@ -71,3 +71,4 @@ class ParentalControlService {
     return _keyBlockedLive;
   }
 }
+

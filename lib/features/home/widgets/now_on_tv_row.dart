@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../core/widgets/auto_scroll_row.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../epg/data/epg_models.dart';
@@ -51,10 +51,10 @@ class NowOnTvItem {
 
 enum _NowOnTvCategory {
   todos('Todos'),
-  noticias('Notícias'),
+  noticias('NotÃ­cias'),
   filmes('Filmes'),
   esportes('Esportes'),
-  documentarios('Documentário'),
+  documentarios('DocumentÃ¡rio'),
   infantis('Infantil');
 
   final String label;
@@ -134,12 +134,12 @@ class _NowOnTvRowState extends State<NowOnTvRow> {
 
   String _normalize(String input) {
     const accents = {
-      'á': 'a', 'à': 'a', 'â': 'a', 'ã': 'a', 'ä': 'a',
-      'é': 'e', 'ê': 'e', 'ë': 'e',
-      'í': 'i', 'î': 'i', 'ï': 'i',
-      'ó': 'o', 'ô': 'o', 'õ': 'o', 'ö': 'o',
-      'ú': 'u', 'û': 'u', 'ü': 'u',
-      'ç': 'c',
+      'Ã¡': 'a', 'Ã ': 'a', 'Ã¢': 'a', 'Ã£': 'a', 'Ã¤': 'a',
+      'Ã©': 'e', 'Ãª': 'e', 'Ã«': 'e',
+      'Ã­': 'i', 'Ã®': 'i', 'Ã¯': 'i',
+      'Ã³': 'o', 'Ã´': 'o', 'Ãµ': 'o', 'Ã¶': 'o',
+      'Ãº': 'u', 'Ã»': 'u', 'Ã¼': 'u',
+      'Ã§': 'c',
     };
     final lower = input.toLowerCase().trim();
     final buffer = StringBuffer();
@@ -444,7 +444,7 @@ class _NowOnTvCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10),
               child: Text(
-                hasProgram ? program.title : 'Programação indisponível',
+                hasProgram ? program.title : 'ProgramaÃ§Ã£o indisponÃ­vel',
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(fontSize: 12, color: Colors.white70),

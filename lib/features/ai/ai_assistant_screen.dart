@@ -1,4 +1,4 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
@@ -15,7 +15,7 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
     {
       'role': 'model',
       'text':
-          'Olá! Sou o Assistente SMP. Posso te ajudar a encontrar jogos, filmes ou canais. O que você procura hoje?'
+          'OlÃ¡! Sou o Assistente SMP. Posso te ajudar a encontrar jogos, filmes ou canais. O que vocÃª procura hoje?'
     }
   ];
   bool _isLoading = false;
@@ -28,12 +28,12 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
       final url = Uri.parse(
           'https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=$dataFormatada');
       final res = await http.get(url);
-      if (res.statusCode != 200) return 'Não foi possível buscar os jogos.';
+      if (res.statusCode != 200) return 'NÃ£o foi possÃ­vel buscar os jogos.';
 
       final dataJson = json.decode(res.body);
       final events = dataJson['events'] as List? ?? [];
       if (events.isEmpty)
-        return 'Não há jogos de futebol para ${dataAlvo.day}/${dataAlvo.month}.';
+        return 'NÃ£o hÃ¡ jogos de futebol para ${dataAlvo.day}/${dataAlvo.month}.';
 
       final buffer = StringBuffer();
       for (var e in events) {
@@ -59,7 +59,7 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
             ? ' (${comp['competitors'][0]['score']} x ${comp['competitors'][1]['score']})'
             : '';
         buffer.writeln(
-            '- $name$score [$statusTxt] — Canal: ${canais.isNotEmpty ? canais.join(', ') : 'não informado'}');
+            '- $name$score [$statusTxt] â€” Canal: ${canais.isNotEmpty ? canais.join(', ') : 'nÃ£o informado'}');
       }
       return buffer.toString().trim();
     } catch (_) {
@@ -75,7 +75,7 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
     if (apiKey == null || apiKey.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-            content: Text('Chave da API não configurada no .env'),
+            content: Text('Chave da API nÃ£o configurada no .env'),
             backgroundColor: Colors.red),
       );
       return;
@@ -90,7 +90,7 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
     try {
       DateTime dataBusca = DateTime.now();
       final lower = userText.toLowerCase();
-      if (lower.contains('amanhã') || lower.contains('amanha')) {
+      if (lower.contains('amanhÃ£') || lower.contains('amanha')) {
         dataBusca = DateTime.now().add(const Duration(days: 1));
       } else if (lower.contains('ontem')) {
         dataBusca = DateTime.now().subtract(const Duration(days: 1));
@@ -101,19 +101,19 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
           '${dataBusca.day.toString().padLeft(2, '0')}/${dataBusca.month.toString().padLeft(2, '0')}/${dataBusca.year}';
 
       final promptFinal = '''
-Você é o Assistente do SMP IPTV. Data consultada: $dataFormatada.
-Pergunta do usuário: "$userText".
+VocÃª Ã© o Assistente do SMP SPORTS. Data consultada: $dataFormatada.
+Pergunta do usuÃ¡rio: "$userText".
 Jogos encontrados na ESPN para essa data:
 $jogosDoDia
 
-Responda em português do Brasil, direto e organizado.
-Regras obrigatórias:
+Responda em portuguÃªs do Brasil, direto e organizado.
+Regras obrigatÃ³rias:
 1. Use apenas os jogos listados acima.
-2. NÃO use markdown (** ou ##).
+2. NÃƒO use markdown (** ou ##).
 3. Liste cada jogo em uma linha no formato:
-   Time A x Time B — Canal: Nome do canal
-   Se estiver AO VIVO, acrescente "(AO VIVO)" após os times.
-4. Se o jogo perguntado não estiver na lista, diga em uma frase.
+   Time A x Time B â€” Canal: Nome do canal
+   Se estiver AO VIVO, acrescente "(AO VIVO)" apÃ³s os times.
+4. Se o jogo perguntado nÃ£o estiver na lista, diga em uma frase.
 5. Seja curto.
 ''';
 
@@ -163,7 +163,7 @@ Regras obrigatórias:
     for (final raw in lines) {
       var line = raw.trim();
       if (line.isEmpty) continue;
-      if (line.startsWith('- ') || line.startsWith('• ')) {
+      if (line.startsWith('- ') || line.startsWith('â€¢ ')) {
         line = line.substring(2).trim();
       }
 
@@ -172,7 +172,7 @@ Regras obrigatórias:
       if (hasMatch) {
         String matchPart = line;
         String channelPart = '';
-        final sepIndex = line.indexOf(' — ');
+        final sepIndex = line.indexOf(' â€” ');
         if (sepIndex >= 0) {
           matchPart = line.substring(0, sepIndex).trim();
           channelPart = line.substring(sepIndex + 3).trim();
@@ -185,11 +185,11 @@ Regras obrigatórias:
         }
         channelPart = channelPart
             .replaceAll('Canal:', '')
-            .replaceAll('Transmissão:', '')
+            .replaceAll('TransmissÃ£o:', '')
             .trim();
 
         final isMissing = channelPart.isEmpty ||
-            channelPart.toLowerCase().contains('não informado') ||
+            channelPart.toLowerCase().contains('nÃ£o informado') ||
             channelPart.toLowerCase().contains('nao informado');
 
         children.add(Container(
@@ -219,7 +219,7 @@ Regras obrigatórias:
                   const SizedBox(width: 4),
                   Expanded(
                     child: Text(
-                      isMissing ? 'Canal não informado' : channelPart,
+                      isMissing ? 'Canal nÃ£o informado' : channelPart,
                       style: TextStyle(
                           color: isMissing
                               ? const Color(0xFF7C6E61)
@@ -366,3 +366,5 @@ Regras obrigatórias:
     );
   }
 }
+
+

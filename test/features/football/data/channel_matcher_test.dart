@@ -1,18 +1,18 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:iptv_player/features/football/data/channel_matcher.dart';
+﻿import 'package:flutter_test/flutter_test.dart';
+import 'package:iptv_player_sports/features/football/data/channel_matcher.dart';
 
 void main() {
   test('matches channel variants and deduplicates by stream id', () {
     final result = ChannelMatcher.match(
       iptvChannels: [
-        {'stream_id': 'caze-hd', 'name': 'Cazé TV HD'},
+        {'stream_id': 'caze-hd', 'name': 'CazÃ© TV HD'},
         {'stream_id': 'caze-fhd', 'name': 'CazeTV FHD'},
-        {'stream_id': 'caze-one', 'name': 'CazéTV 1'},
+        {'stream_id': 'caze-one', 'name': 'CazÃ©TV 1'},
         {'stream_id': 'sportynet', 'name': 'SportyNet HD'},
         {'stream_id': 'duplicate', 'name': 'ESPN HD'},
         {'stream_id': 'duplicate', 'name': 'ESPN FHD'},
       ],
-      candidates: ['CazéTV', 'SportyNet', 'ESPN', 'Paramount+'],
+      candidates: ['CazÃ©TV', 'SportyNet', 'ESPN', 'Paramount+'],
     );
 
     expect(result.matched.map((channel) => channel['stream_id']), [
@@ -49,3 +49,4 @@ void main() {
     expect(result.unmatched, ['ESPN']);
   });
 }
+

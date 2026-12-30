@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+﻿import 'package:flutter/foundation.dart';
 
 class MediaSessionBridge {
   static VoidCallback? onPlay;
@@ -17,3 +17,4 @@ class MediaSessionBridge {
     onStop = null;
   }
 }
+

@@ -1,15 +1,15 @@
 ﻿import 'package:flutter/material.dart';
-import 'package:iptv_player/features/live_tv/screens/live_tv_screen.dart';
-import 'package:iptv_player/features/movies/screens/movies_screen.dart';
-import 'package:iptv_player/features/series/screens/series_screen.dart';
-import 'package:iptv_player/features/epg/screens/epg_screen.dart';
-import 'package:iptv_player/features/settings/screens/settings_screen.dart';
-import 'package:iptv_player/features/football/screens/football_today_screen.dart';
-import 'package:iptv_player/features/home/screens/home_screen.dart';
-import 'package:iptv_player/features/ai/ai_assistant_screen.dart';
-import 'package:iptv_player/core/widgets/overscan_padding.dart';
-import 'package:iptv_player/core/utils/tv_detector.dart';
-import 'package:iptv_player/core/widgets/tv_focusable.dart';
+import 'package:iptv_player_sports/features/live_tv/screens/live_tv_screen.dart';
+import 'package:iptv_player_sports/features/movies/screens/movies_screen.dart';
+import 'package:iptv_player_sports/features/series/screens/series_screen.dart';
+import 'package:iptv_player_sports/features/epg/screens/epg_screen.dart';
+import 'package:iptv_player_sports/features/settings/screens/settings_screen.dart';
+import 'package:iptv_player_sports/features/football/screens/football_today_screen.dart';
+import 'package:iptv_player_sports/features/home/screens/home_screen.dart';
+import 'package:iptv_player_sports/features/ai/ai_assistant_screen.dart';
+import 'package:iptv_player_sports/core/widgets/overscan_padding.dart';
+import 'package:iptv_player_sports/core/utils/tv_detector.dart';
+import 'package:iptv_player_sports/core/widgets/tv_focusable.dart';
 
 class MainLayoutScreen extends StatefulWidget {
   static final ValueNotifier<int> tabIndex = ValueNotifier<int>(0);
@@ -56,8 +56,6 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     const items = <({IconData icon, String label})>[
       (icon: Icons.home, label: 'InÃ­cio'),
       (icon: Icons.live_tv, label: 'Ao Vivo'),
-      (icon: Icons.movie, label: 'Filmes'),
-      (icon: Icons.video_library, label: 'SÃ©ries'),
       (icon: Icons.sports_soccer, label: 'Futebol'),
       (icon: Icons.calendar_today, label: 'Guia'),
       (icon: Icons.settings, label: 'Ajustes'),
@@ -143,34 +141,20 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
         );
         break;
       case 2:
-        stack = MoviesScreen(
-          server: widget.server,
-          username: widget.username,
-          password: widget.password,
-        );
-        break;
-      case 3:
-        stack = SeriesScreen(
-          server: widget.server,
-          username: widget.username,
-          password: widget.password,
-        );
-        break;
-      case 4:
         stack = FutebolHojeScreen(
           server: widget.server,
           username: widget.username,
           password: widget.password,
         );
         break;
-      case 5:
+      case 3:
         stack = EpgScreen(
           server: widget.server,
           username: widget.username,
           password: widget.password,
         );
         break;
-      case 6:
+      case 4:
         stack = SettingsScreen(
           server: widget.server,
           username: widget.username,
@@ -239,10 +223,6 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                   BottomNavigationBarItem(
                       icon: Icon(Icons.live_tv), label: 'Ao Vivo'),
                   BottomNavigationBarItem(
-                      icon: Icon(Icons.movie), label: 'Filmes'),
-                  BottomNavigationBarItem(
-                      icon: Icon(Icons.video_library), label: 'SÃ©ries'),
-                  BottomNavigationBarItem(
                       icon: Icon(Icons.sports_soccer), label: 'Futebol'),
                   BottomNavigationBarItem(
                       icon: Icon(Icons.calendar_today), label: 'Guia'),
@@ -254,4 +234,9 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     );
   }
 }
+
+
+
+
+
 

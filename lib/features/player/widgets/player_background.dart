@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 class PlayerBackground extends StatelessWidget {
   const PlayerBackground({super.key});
@@ -12,7 +12,7 @@ class PlayerBackground extends StatelessWidget {
           // Base preto quente
           Container(color: const Color(0xFF000000)),
 
-          // Glow radial âmbar no centro
+          // Glow radial Ã¢mbar no centro
           DecoratedBox(
             decoration: BoxDecoration(
               gradient: RadialGradient(
@@ -70,3 +70,4 @@ class _TechGridPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
+

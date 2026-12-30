@@ -1,4 +1,4 @@
-class Category {
+﻿class Category {
   final String id;
   final String name;
 
@@ -11,3 +11,4 @@ class Category {
     );
   }
 }
+

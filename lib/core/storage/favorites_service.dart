@@ -1,4 +1,4 @@
-import 'package:shared_preferences/shared_preferences.dart';
+﻿import 'package:shared_preferences/shared_preferences.dart';
 
 class FavoritesService {
   static const String _keyLive = 'fav_live';
@@ -28,3 +28,4 @@ class FavoritesService {
     await prefs.setStringList(key, favs);
   }
 }
+

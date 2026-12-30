@@ -1,9 +1,9 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
-import 'package:iptv_player/features/epg/data/epg_models.dart';
-import 'package:iptv_player/features/epg/data/epg_time_parser.dart';
+import 'package:iptv_player_sports/features/epg/data/epg_models.dart';
+import 'package:iptv_player_sports/features/epg/data/epg_time_parser.dart';
 
 Future<List<EpgProgramItem>> fetchShortEpg({
   required String server,
@@ -76,3 +76,4 @@ Future<List<EpgProgramItem>> fetchShortEpg({
     return [];
   }
 }
+

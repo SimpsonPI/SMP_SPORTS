@@ -1,5 +1,5 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:iptv_player/features/football/data/league_channel_table.dart';
+﻿import 'package:flutter_test/flutter_test.dart';
+import 'package:iptv_player_sports/features/football/data/league_channel_table.dart';
 
 void main() {
   test('returns league and known-team fallback candidates', () {
@@ -9,11 +9,11 @@ void main() {
         homeTeam: 'FC Barcelona',
         awayTeam: 'Real Madrid',
       ),
-      ['CazéTV', 'SportyNet'],
+      ['CazÃ©TV', 'SportyNet'],
     );
     expect(
       LeagueChannelTable.fallbackFor(
-        league: 'Brasileirão',
+        league: 'BrasileirÃ£o',
         homeTeam: 'Flamengo',
         awayTeam: 'Palmeiras',
       ),
@@ -32,3 +32,4 @@ void main() {
     );
   });
 }
+

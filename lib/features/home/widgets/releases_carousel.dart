@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../core/widgets/focusable_card.dart';
 import '../../../core/widgets/section_header.dart';
 import '../models/home_item.dart';
@@ -19,7 +19,7 @@ class ReleasesCarousel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionHeader(title: 'Lançamentos'),
+        const SectionHeader(title: 'LanÃ§amentos'),
         SizedBox(
           height: 260,
           child: ListView.separated(
@@ -51,3 +51,4 @@ class ReleasesCarousel extends StatelessWidget {
     );
   }
 }
+

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../core/storage/parental_control_service.dart';
 import '../../movies/data/movies_repository.dart';
 import '../../series/data/series_repository.dart';
@@ -44,7 +44,7 @@ class _ParentalControlScreenState extends State<ParentalControlScreen> {
     final res = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Definir PIN de 4 dígitos'),
+        title: const Text('Definir PIN de 4 dÃ­gitos'),
         content: TextField(
           controller: controller,
           keyboardType: TextInputType.number,
@@ -109,7 +109,7 @@ class _ParentalControlScreenState extends State<ParentalControlScreen> {
               ),
               const SizedBox(width: 10),
               ChoiceChip(
-                label: const Text('Séries'),
+                label: const Text('SÃ©ries'),
                 selected: type == 'series',
                 onSelected: (v) {
                   setState(() {
@@ -148,3 +148,4 @@ class _ParentalControlScreenState extends State<ParentalControlScreen> {
     );
   }
 }
+

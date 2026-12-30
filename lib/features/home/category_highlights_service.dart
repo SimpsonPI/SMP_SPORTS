@@ -1,8 +1,8 @@
-enum HomeHighlightCategory {
-  noticias('Notícias', 'NOTÍCIAS'),
+﻿enum HomeHighlightCategory {
+  noticias('NotÃ­cias', 'NOTÃCIAS'),
   filmes('Filmes', 'FILMES'),
   esportes('Esportes', 'ESPORTES'),
-  documentarios('Documentário', 'DOCUMENTÁRIO'),
+  documentarios('DocumentÃ¡rio', 'DOCUMENTÃRIO'),
   infantis('Infantil', 'INFANTIL');
 
   final String label;
@@ -79,25 +79,25 @@ class CategoryHighlightsService {
 
   static String _normalize(String input) {
     const accents = {
-      'á': 'a',
-      'à': 'a',
-      'â': 'a',
-      'ã': 'a',
-      'ä': 'a',
-      'é': 'e',
-      'ê': 'e',
-      'ë': 'e',
-      'í': 'i',
-      'î': 'i',
-      'ï': 'i',
-      'ó': 'o',
-      'ô': 'o',
-      'õ': 'o',
-      'ö': 'o',
-      'ú': 'u',
-      'û': 'u',
-      'ü': 'u',
-      'ç': 'c',
+      'Ã¡': 'a',
+      'Ã ': 'a',
+      'Ã¢': 'a',
+      'Ã£': 'a',
+      'Ã¤': 'a',
+      'Ã©': 'e',
+      'Ãª': 'e',
+      'Ã«': 'e',
+      'Ã­': 'i',
+      'Ã®': 'i',
+      'Ã¯': 'i',
+      'Ã³': 'o',
+      'Ã´': 'o',
+      'Ãµ': 'o',
+      'Ã¶': 'o',
+      'Ãº': 'u',
+      'Ã»': 'u',
+      'Ã¼': 'u',
+      'Ã§': 'c',
     };
     final lower = input.toLowerCase().trim();
     final buffer = StringBuffer();
@@ -108,7 +108,7 @@ class CategoryHighlightsService {
     return buffer.toString();
   }
 
-  /// Recebe a lista já deduplicada e filtrada (sem adulto/rádio).
+  /// Recebe a lista jÃ¡ deduplicada e filtrada (sem adulto/rÃ¡dio).
   static Map<HomeHighlightCategory, List<dynamic>> groupChannels(
     List<dynamic> channels, {
     int maxPerCategory = 15,
@@ -151,3 +151,4 @@ class CategoryHighlightsService {
     if (list.length < max) list.add(item);
   }
 }
+

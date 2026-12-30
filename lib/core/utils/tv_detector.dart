@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 
 class TvDetector {
@@ -23,3 +23,4 @@ class TvDetector {
 
   static bool get isTv => _cached ?? false;
 }
+

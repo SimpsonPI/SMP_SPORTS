@@ -1,9 +1,9 @@
-import 'adult_filter.dart';
+﻿import 'adult_filter.dart';
 
 class ChannelFilter {
   static const List<String> radioKeywords = [
     'radio',
-    'rádio',
+    'rÃ¡dio',
     'radios',
     'web radio',
     'webradio',
@@ -19,11 +19,11 @@ class ChannelFilter {
     'adult',
     'xxx',
     'erotic',
-    'erótico',
-    'rádio',
+    'erÃ³tico',
+    'rÃ¡dio',
     'radio',
     'radios',
-    'música',
+    'mÃºsica',
     'musica',
     'music',
   ];
@@ -41,11 +41,11 @@ class ChannelFilter {
       'dazn',
       'futebol',
     ],
-    'Notícias': [
+    'NotÃ­cias': [
       'noticia',
-      'notícia',
+      'notÃ­cia',
       'noticias',
-      'notícias',
+      'notÃ­cias',
       'news',
       'cnn',
       'globo news',
@@ -72,7 +72,7 @@ class ChannelFilter {
     ],
   };
 
-  /// Canais de filmes para o carrossel "Filmes em exibição agora".
+  /// Canais de filmes para o carrossel "Filmes em exibiÃ§Ã£o agora".
   /// Telecine e HBO primeiro; depois os demais.
   static const List<String> movieChannelKeywords = [
     'telecine',
@@ -146,13 +146,13 @@ class ChannelFilter {
     return result;
   }
 
-  /// Retorna true se o nome é de um canal de filmes.
+  /// Retorna true se o nome Ã© de um canal de filmes.
   static bool isMovieChannel(String name) {
     final lower = name.toLowerCase();
     return movieChannelKeywords.any((k) => lower.contains(k));
   }
 
-  /// Prioridade: 0 = Telecine, 1 = HBO, 2 = outros canais de filmes, 99 = não é filme.
+  /// Prioridade: 0 = Telecine, 1 = HBO, 2 = outros canais de filmes, 99 = nÃ£o Ã© filme.
   static int moviePriority(String name) {
     final lower = name.toLowerCase();
     if (lower.contains('telecine')) return 0;
@@ -160,4 +160,24 @@ class ChannelFilter {
     if (isMovieChannel(name)) return 2;
     return 99;
   }
+  /// Palavras-chave de esporte (nome do canal ou categoria).
+  static const List<String> sportKeywords = [
+    'esporte', 'esportes', 'sport', 'sports', 'espn', 'fox sports',
+    'premiere', 'combate', 'band sports', 'dazn', 'futebol', 'football',
+    'basquete', 'basquetebol', 'basketball', 'nba', 'nfl', 'nhl', 'mlb',
+    'ufc', 'boxe', 'boxing', 'hoquei', 'hóquei', 'hockey', 'volei', 'vôlei',
+    'volleyball', 'tenis', 'tênis', 'tennis', 'golfe', 'golf', 'f1',
+    'formula 1', 'fórmula 1', 'motogp', 'automobilismo', 'sporTV', 'sportv',
+    'tnt sports', 'discovery+', 'eurosport', 'canal go', 'goat',
+  ];
+
+  static bool isSportChannel(String name, {String? categoryName}) {
+    final lowerName = name.toLowerCase();
+    final lowerCat = (categoryName ?? '').toLowerCase();
+    return sportKeywords.any((k) => lowerCat.contains(k) || lowerName.contains(k));
+  }
+
+
 }
+
+

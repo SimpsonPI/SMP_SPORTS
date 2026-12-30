@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:iptv_player/core/widgets/tv_focusable.dart';
-import 'package:iptv_player/features/live_tv/data/channel_grouper.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:iptv_player_sports/core/widgets/tv_focusable.dart';
+import 'package:iptv_player_sports/features/live_tv/data/channel_grouper.dart';
 
 class ChannelCard extends StatelessWidget {
   final ChannelGroup group;
@@ -51,7 +51,7 @@ class ChannelCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            // Logo à esquerda
+            // Logo Ã  esquerda
             ClipRRect(
               borderRadius: const BorderRadius.horizontal(
                 left: Radius.circular(12),
@@ -104,7 +104,7 @@ class ChannelCard extends StatelessWidget {
                 ),
               ),
             ),
-            // Info à direita
+            // Info Ã  direita
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(8, 6, 6, 6),
@@ -199,3 +199,4 @@ class ChannelCard extends StatelessWidget {
     );
   }
 }
+

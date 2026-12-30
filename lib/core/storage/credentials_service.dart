@@ -1,6 +1,6 @@
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:iptv_player/features/live_tv/screens/live_tv_screen.dart';
-import 'package:iptv_player/features/epg/data/epg_xml_repository.dart';
+﻿import 'package:shared_preferences/shared_preferences.dart';
+import 'package:iptv_player_sports/features/live_tv/screens/live_tv_screen.dart';
+import 'package:iptv_player_sports/features/epg/data/epg_xml_repository.dart';
 
 class CredentialsService {
   static const _keys = [
@@ -22,3 +22,4 @@ class CredentialsService {
     EpgXmlRepository.clearCache();
   }
 }
+

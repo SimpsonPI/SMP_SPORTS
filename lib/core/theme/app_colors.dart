@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
-/// Cores centralizadas do SMP IPTV.
+/// Cores centralizadas do SMP SPORTS.
 /// Alterar aqui reflete em todo o app.
 class AppColors {
   static const Color primary = Color(0xFFFF6D1A);
@@ -9,3 +9,5 @@ class AppColors {
   static const Color panelLight = Color(0xFF662E00);
   static const Color surface = Color(0xFF16110D);
 }
+
+

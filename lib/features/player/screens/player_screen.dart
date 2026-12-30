@@ -1,33 +1,33 @@
 ﻿import 'dart:ui' show ImageFilter;
 import 'dart:async';
 
-import 'package:iptv_player/features/epg/data/epg_xml_repository.dart';
-import 'package:iptv_player/features/epg/data/epg_short_service.dart';
-import 'package:iptv_player/features/player/widgets/player_controls.dart';
-import 'package:iptv_player/features/player/widgets/player_playlist_sheet.dart';
-import 'package:iptv_player/features/player/widgets/player_volume_dialog.dart';
-import 'package:iptv_player/features/player/widgets/player_top_bar.dart';
-import 'package:iptv_player/features/player/widgets/player_status_overlay.dart';
-import 'package:iptv_player/features/player/widgets/player_background.dart';
-import 'package:iptv_player/core/utils/tv_detector.dart';
-import 'package:iptv_player/core/utils/channel_filter.dart';
-import 'package:iptv_player/core/storage/channel_resolution_service.dart';
-import 'package:iptv_player/features/live_tv/data/channel_grouper.dart';
-import 'package:iptv_player/core/media/media_session_bridge.dart';
-import 'package:iptv_player/core/media/media_session_handler.dart';
-import 'package:iptv_player/main.dart' show audioHandler;
+import 'package:iptv_player_sports/features/epg/data/epg_xml_repository.dart';
+import 'package:iptv_player_sports/features/epg/data/epg_short_service.dart';
+import 'package:iptv_player_sports/features/player/widgets/player_controls.dart';
+import 'package:iptv_player_sports/features/player/widgets/player_playlist_sheet.dart';
+import 'package:iptv_player_sports/features/player/widgets/player_volume_dialog.dart';
+import 'package:iptv_player_sports/features/player/widgets/player_top_bar.dart';
+import 'package:iptv_player_sports/features/player/widgets/player_status_overlay.dart';
+import 'package:iptv_player_sports/features/player/widgets/player_background.dart';
+import 'package:iptv_player_sports/core/utils/tv_detector.dart';
+import 'package:iptv_player_sports/core/utils/channel_filter.dart';
+import 'package:iptv_player_sports/core/storage/channel_resolution_service.dart';
+import 'package:iptv_player_sports/features/live_tv/data/channel_grouper.dart';
+import 'package:iptv_player_sports/core/media/media_session_bridge.dart';
+import 'package:iptv_player_sports/core/media/media_session_handler.dart';
+import 'package:iptv_player_sports/main.dart' show audioHandler;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, TargetPlatform;
 import 'package:flutter/material.dart';
-import 'package:iptv_player/services/xtream_service.dart';
+import 'package:iptv_player_sports/services/xtream_service.dart';
 import 'package:flutter/services.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 import 'package:screen_brightness/screen_brightness.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
-import 'package:iptv_player/core/widgets/tv_focusable.dart';
-import 'package:iptv_player/features/football/data/football_models.dart';
-import 'package:iptv_player/features/football/data/espn_service.dart';
+import 'package:iptv_player_sports/core/widgets/tv_focusable.dart';
+import 'package:iptv_player_sports/features/football/data/football_models.dart';
+import 'package:iptv_player_sports/features/football/data/espn_service.dart';
 
 class PlayerScreen extends StatefulWidget {
   final String channelName;
@@ -1639,6 +1639,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
     );
   }
 }
+
 
 
 

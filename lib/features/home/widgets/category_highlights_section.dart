@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../category_highlights_service.dart';
 class CategoryHighlightsSection extends StatefulWidget {
   final Map<HomeHighlightCategory, List<dynamic>> groupedChannels;

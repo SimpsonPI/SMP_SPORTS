@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
-import 'package:iptv_player/core/storage/parental_control_service.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:iptv_player_sports/core/storage/parental_control_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:iptv_player/core/storage/credentials_service.dart';
-import 'package:iptv_player/features/settings/screens/parental_control_screen.dart';
-import 'package:iptv_player/features/dashboard/screens/main_layout_screen.dart';
-import 'package:iptv_player/core/widgets/tv_focusable.dart';
+import 'package:iptv_player_sports/core/storage/credentials_service.dart';
+import 'package:iptv_player_sports/features/settings/screens/parental_control_screen.dart';
+import 'package:iptv_player_sports/features/dashboard/screens/main_layout_screen.dart';
+import 'package:iptv_player_sports/core/widgets/tv_focusable.dart';
 
 class SettingsScreen extends StatefulWidget {
   final String server;
@@ -125,7 +125,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     setState(() => _isLoading = false);
 
     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('Configurações salvas!'), backgroundColor: Colors.green));
+        content: Text('ConfiguraÃ§Ãµes salvas!'), backgroundColor: Colors.green));
 
     Navigator.pushAndRemoveUntil(
         context,
@@ -145,7 +145,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         title: const Text('Trocar de conta',
             style: TextStyle(color: Colors.white)),
         content: const Text(
-          'Tem certeza? As credenciais atuais serão apagadas. Você precisará digitar as novas credenciais de IPTV.',
+          'Tem certeza? As credenciais atuais serÃ£o apagadas. VocÃª precisarÃ¡ digitar as novas credenciais de IPTV.',
           style: TextStyle(color: Colors.white70),
         ),
         actions: [
@@ -269,7 +269,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               TextField(
                   controller: userController,
                   style: const TextStyle(color: Color(0xFFF5F1EA)),
-                  decoration: _inputDeco('Usuário', '')),
+                  decoration: _inputDeco('UsuÃ¡rio', '')),
               const SizedBox(height: 12),
               TextField(
                   controller: passwordController,
@@ -367,3 +367,4 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 }
+

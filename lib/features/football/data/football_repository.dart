@@ -1,11 +1,11 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:iptv_player/features/football/data/espn_service.dart';
-import 'package:iptv_player/features/football/data/football_models.dart';
-import 'package:iptv_player/features/football/data/channel_matcher.dart';
-import 'package:iptv_player/features/football/data/channel_ranker.dart';
-import 'package:iptv_player/features/football/data/league_channel_table.dart';
-import 'package:iptv_player/features/epg/data/epg_xml_repository.dart';
+import 'package:iptv_player_sports/features/football/data/espn_service.dart';
+import 'package:iptv_player_sports/features/football/data/football_models.dart';
+import 'package:iptv_player_sports/features/football/data/channel_matcher.dart';
+import 'package:iptv_player_sports/features/football/data/channel_ranker.dart';
+import 'package:iptv_player_sports/features/football/data/league_channel_table.dart';
+import 'package:iptv_player_sports/features/epg/data/epg_xml_repository.dart';
 import 'package:flutter/foundation.dart';
 import 'bzzoiro_service.dart';
 
@@ -22,7 +22,7 @@ class FootballRepository {
   });
 
   static const List<String> _priorityLeagues = [
-    'Brasileirão Série A',
+    'BrasileirÃ£o SÃ©rie A',
     'Premier League',
     'Champions League',
     'La Liga',
@@ -57,12 +57,12 @@ class FootballRepository {
     try {
       await _epgRepository.loadEpg(forceRefresh: false);
     } catch (e) {
-      debugPrint('EPG indisponível: $e');
+      debugPrint('EPG indisponÃ­vel: $e');
     }
 
     final today = DateTime.now();
 
-    // Consulta hoje e os próximos 7 dias.
+    // Consulta hoje e os prÃ³ximos 7 dias.
     final dates = List.generate(
       8,
       (index) => DateTime(
@@ -81,12 +81,12 @@ class FootballRepository {
     try {
       iptvChannels = await _loadLiveChannels();
     } catch (e) {
-      debugPrint('Canais IPTV indisponíveis: $e');
+      debugPrint('Canais IPTV indisponÃ­veis: $e');
     }
 
     final byGroup = <String, List<FootballMatch>>{};
 
-    // 1) Jogos do ESPN (hoje + próximos 7 dias)
+    // 1) Jogos do ESPN (hoje + prÃ³ximos 7 dias)
     for (var i = 0; i < results.length; i++) {
       final date = dates[i];
       final dateLabel = '${date.day.toString().padLeft(2, '0')}/'
@@ -95,12 +95,12 @@ class FootballRepository {
       for (final espn in results[i]) {
         final match = _toFootballMatch(espn, iptvChannels);
         final groupName =
-            i == 0 ? '${espn.league} • Hoje' : '${espn.league} • $dateLabel';
+            i == 0 ? '${espn.league} â€¢ Hoje' : '${espn.league} â€¢ $dateLabel';
         byGroup.putIfAbsent(groupName, () => []).add(match);
       }
     }
 
-    // 2) Complementa com transmissões do Bzzoiro (sem duplicar jogos já existentes)
+    // 2) Complementa com transmissÃµes do Bzzoiro (sem duplicar jogos jÃ¡ existentes)
     try {
       final broadcasts = await BzzoiroService.fetchBrazilBroadcasts();
 
@@ -137,7 +137,7 @@ class FootballRepository {
           title: '${broadcast.homeTeam} x ${broadcast.awayTeam}',
           time: time,
           channels: [],
-          groupName: '${broadcast.leagueName} • Hoje',
+          groupName: '${broadcast.leagueName} â€¢ Hoje',
           homeTeam: broadcast.homeTeam,
           awayTeam: broadcast.awayTeam,
           matchDate: date,
@@ -149,7 +149,7 @@ class FootballRepository {
         byGroup.putIfAbsent(match.groupName, () => []).add(match);
       }
 
-      debugPrint('[BZZOIRO] Integração concluída.');
+      debugPrint('[BZZOIRO] IntegraÃ§Ã£o concluÃ­da.');
     } catch (e) {
       debugPrint('[BZZOIRO] Erro: $e');
     }
@@ -179,7 +179,7 @@ class FootballRepository {
     EspnMatch espn,
     List<Map<String, dynamic>> iptvChannels,
   ) {
-    // 1) Tenta por EPG (programa atual contém o nome do time)
+    // 1) Tenta por EPG (programa atual contÃ©m o nome do time)
     var channels = ChannelMatcher.matchByEpg(
       iptvChannels: iptvChannels,
       candidates: [espn.homeTeam, espn.awayTeam],
@@ -233,3 +233,4 @@ class FootballRepository {
     return '$h:$m';
   }
 }
+

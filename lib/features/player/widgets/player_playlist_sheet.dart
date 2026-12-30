@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:iptv_player/core/widgets/tv_focusable.dart';
-import 'package:iptv_player/features/epg/data/epg_xml_repository.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:iptv_player_sports/core/widgets/tv_focusable.dart';
+import 'package:iptv_player_sports/features/epg/data/epg_xml_repository.dart';
 
 class PlayerPlaylistSheet extends StatefulWidget {
   final List<dynamic> playlist;

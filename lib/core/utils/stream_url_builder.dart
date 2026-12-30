@@ -1,4 +1,4 @@
-import 'package:shared_preferences/shared_preferences.dart';
+﻿import 'package:shared_preferences/shared_preferences.dart';
 
 class StreamUrlBuilder {
   static Future<String> buildLiveUrl(String streamId,
@@ -16,3 +16,4 @@ class StreamUrlBuilder {
     return '$server/live/$username/$password/$streamId.$extension';
   }
 }
+

@@ -1,4 +1,4 @@
-class FootballMatch {
+﻿class FootballMatch {
   final String title;
   final String time;
   List<Map<String, dynamic>> channels;
@@ -41,3 +41,4 @@ class FootballMatch {
     this.espnEventId,
   });
 }
+

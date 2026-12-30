@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:iptv_player/features/live_tv/data/channel_grouper.dart';
-import 'package:iptv_player/features/live_tv/widgets/channel_list.dart';
+import 'package:iptv_player_sports/features/live_tv/data/channel_grouper.dart';
+import 'package:iptv_player_sports/features/live_tv/widgets/channel_list.dart';
 
 void main() {
   testWidgets('resolution picker reports the selected stream', (tester) async {
@@ -39,7 +39,7 @@ void main() {
       ),
     );
 
-    await tester.tap(find.byTooltip('Escolher resolução'));
+    await tester.tap(find.byTooltip('Escolher resoluÃ§Ã£o'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('AMC HD'));
     await tester.pumpAndSettle();
@@ -47,3 +47,4 @@ void main() {
     expect(selectedStreamId, 'hd-id');
   });
 }
+

@@ -1,26 +1,26 @@
-import 'dart:async';
-import 'package:iptv_player/features/live_tv/widgets/category_drawer.dart';
-import 'package:iptv_player/features/live_tv/widgets/category_sidebar.dart';
+﻿import 'dart:async';
+import 'package:iptv_player_sports/features/live_tv/widgets/category_drawer.dart';
+import 'package:iptv_player_sports/features/live_tv/widgets/category_sidebar.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
-import 'package:iptv_player/features/player/screens/player_screen.dart';
-import 'package:iptv_player/core/storage/parental_control_service.dart';
-import 'package:iptv_player/core/storage/favorites_service.dart';
-import 'package:iptv_player/core/storage/channel_resolution_service.dart';
-import 'package:iptv_player/core/utils/channel_filter.dart';
-import 'package:iptv_player/core/utils/adult_filter.dart';
-import 'package:iptv_player/features/epg/data/epg_xml_repository.dart';
-import 'package:iptv_player/features/epg/data/epg_short_service.dart';
-import 'package:iptv_player/features/epg/data/epg_time_parser.dart';
-import 'package:iptv_player/features/live_tv/data/channel_grouper.dart';
-import 'package:iptv_player/core/widgets/overscan_padding.dart';
-import 'package:iptv_player/core/utils/tv_detector.dart';
-import 'package:iptv_player/features/live_tv/widgets/open_channels_row.dart';
-import 'package:iptv_player/features/live_tv/widgets/movies_carousel.dart';
-import 'package:iptv_player/core/api/tmdb_service.dart';
-import 'package:iptv_player/features/live_tv/widgets/channel_card.dart';
-import 'package:iptv_player/core/utils/search_normalizer.dart';
+import 'package:iptv_player_sports/features/player/screens/player_screen.dart';
+import 'package:iptv_player_sports/core/storage/parental_control_service.dart';
+import 'package:iptv_player_sports/core/storage/favorites_service.dart';
+import 'package:iptv_player_sports/core/storage/channel_resolution_service.dart';
+import 'package:iptv_player_sports/core/utils/channel_filter.dart';
+import 'package:iptv_player_sports/core/utils/adult_filter.dart';
+import 'package:iptv_player_sports/features/epg/data/epg_xml_repository.dart';
+import 'package:iptv_player_sports/features/epg/data/epg_short_service.dart';
+import 'package:iptv_player_sports/features/epg/data/epg_time_parser.dart';
+import 'package:iptv_player_sports/features/live_tv/data/channel_grouper.dart';
+import 'package:iptv_player_sports/core/widgets/overscan_padding.dart';
+import 'package:iptv_player_sports/core/utils/tv_detector.dart';
+import 'package:iptv_player_sports/features/live_tv/widgets/open_channels_row.dart';
+import 'package:iptv_player_sports/features/live_tv/widgets/movies_carousel.dart';
+import 'package:iptv_player_sports/core/api/tmdb_service.dart';
+import 'package:iptv_player_sports/features/live_tv/widgets/channel_card.dart';
+import 'package:iptv_player_sports/core/utils/search_normalizer.dart';
 
 class LiveTvScreen extends StatefulWidget {
   final String server;
@@ -107,7 +107,12 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
               (category['category_name'] ?? '').toString(),
       };
       List<dynamic> safeCats = data
-          .where((cat) => !AdultFilter.isAdult(cat['category_name'].toString()))
+          .where((cat) =>
+              !AdultFilter.isAdult(cat['category_name'].toString()) &&
+              ChannelFilter.isSportChannel(
+                '',
+                categoryName: cat['category_name'].toString(),
+              ))
           .toList();
 
       setState(() {
@@ -115,7 +120,6 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
           {'category_id': 'all', 'category_name': 'Todos'},
           {'category_id': 'favorites', 'category_name': 'Favoritos'},
           ...safeCats,
-          {'category_id': 'adultos', 'category_name': 'Adultos'}
         ];
         loadingCategories = false;
       });
@@ -160,7 +164,12 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
         listToShow = data
             .where((c) =>
                 c['is_adult']?.toString() != '1' &&
-                !AdultFilter.isAdult(c['name'].toString()))
+                !AdultFilter.isAdult(c['name'].toString()) &&
+                ChannelFilter.isSportChannel(
+                  c['name'].toString(),
+                  categoryName:
+                      _categoryNameById[(c['category_id'] ?? '').toString()],
+                ))
             .toList();
       }
 
@@ -189,7 +198,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
 
       if (!mounted || selectedCategoryId != catId) return;
 
-      // NÃO exige EPG para o grid; só filtra adulto/rádio
+      // NÃƒO exige EPG para o grid; sÃ³ filtra adulto/rÃ¡dio
       final filteredChannels = _filterBlocked(channelsWithEpg);
       filteredChannels.sort((a, b) => a['name']
           .toString()
@@ -255,7 +264,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
     return channel;
   }
 
-  /// Filtra apenas adulto/rádio (NÃO exige EPG).
+  /// Filtra apenas adulto/rÃ¡dio (NÃƒO exige EPG).
   List<Map<String, dynamic>> _filterBlocked(
     List<Map<String, dynamic>> candidates,
   ) {
@@ -318,7 +327,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
       builder: (ctx) => AlertDialog(
         backgroundColor: const Color(0xFF070503),
         title:
-            const Text('Área Restrita', style: TextStyle(color: Colors.white)),
+            const Text('Ãrea Restrita', style: TextStyle(color: Colors.white)),
         content: TextField(
           controller: controller,
           keyboardType: TextInputType.number,
@@ -449,7 +458,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
 
     final selectedName = group.selectedVersion['name']?.toString() ?? '';
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Resolução alterada para $selectedName')),
+      SnackBar(content: Text('ResoluÃ§Ã£o alterada para $selectedName')),
     );
   }
 
@@ -578,7 +587,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
     );
   }
 
-  /// Corpo com rolagem única: busca no topo → carrosséis → grid.
+  /// Corpo com rolagem Ãºnica: busca no topo â†’ carrossÃ©is â†’ grid.
   Widget _buildScrollBody() {
     return CustomScrollView(
       slivers: [
@@ -730,3 +739,10 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
     );
   }
 }
+
+
+
+
+
+
+

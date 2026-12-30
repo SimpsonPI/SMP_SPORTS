@@ -1,10 +1,10 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:audioplayers/audioplayers.dart';
-import 'package:iptv_player/features/dashboard/screens/main_layout_screen.dart';
-import 'package:iptv_player/features/settings/screens/settings_screen.dart';
+import 'package:iptv_player_sports/features/dashboard/screens/main_layout_screen.dart';
+import 'package:iptv_player_sports/features/settings/screens/settings_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -249,3 +249,4 @@ class _HexagonClipper extends CustomClipper<Path> {
   @override
   bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
 }
+

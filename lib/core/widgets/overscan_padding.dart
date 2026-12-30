@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:iptv_player/core/utils/tv_detector.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:iptv_player_sports/core/utils/tv_detector.dart';
 
 class OverscanPadding extends StatelessWidget {
   final Widget child;
@@ -13,3 +13,4 @@ class OverscanPadding extends StatelessWidget {
     );
   }
 }
+

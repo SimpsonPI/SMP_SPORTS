@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:iptv_player/core/widgets/tv_focusable.dart';
-import 'package:iptv_player/features/epg/data/epg_xml_repository.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:iptv_player_sports/core/widgets/tv_focusable.dart';
+import 'package:iptv_player_sports/features/epg/data/epg_xml_repository.dart';
 
 import 'player_live_epg_bar.dart';
 
@@ -55,7 +55,7 @@ class PlayerControls extends StatelessWidget {
               ListTile(
                 leading:
                     const Icon(Icons.hd_outlined, color: Color(0xFFFF6D1A)),
-                title: const Text('Resolução (FHD/HD)',
+                title: const Text('ResoluÃ§Ã£o (FHD/HD)',
                     style: TextStyle(color: Color(0xFFF5F1EA))),
                 onTap: () {
                   Navigator.pop(context);
@@ -230,7 +230,7 @@ class PlayerControls extends StatelessWidget {
                         child: IconButton(
                           icon: const Icon(Icons.hd_outlined,
                               color: Colors.white),
-                          tooltip: 'Resolução',
+                          tooltip: 'ResoluÃ§Ã£o',
                           onPressed: onResolutionTap,
                         ),
                       ),
@@ -252,3 +252,4 @@ class PlayerControls extends StatelessWidget {
     );
   }
 }
+

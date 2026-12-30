@@ -1,9 +1,9 @@
-class LeagueChannelTable {
+﻿class LeagueChannelTable {
   static const Map<String, List<String>> channelsByLeague = {
     'laliga': ['CazeTV', 'SportyNet'],
     'la liga': ['CazeTV', 'SportyNet'],
-    'premierleague': ['CazeTV', 'Cazé TV', 'Caze', 'ESPN', 'Disney+'],
-    'premier league': ['CazeTV', 'Cazé TV', 'Caze', 'ESPN', 'Disney+'],
+    'premierleague': ['CazeTV', 'CazÃ© TV', 'Caze', 'ESPN', 'Disney+'],
+    'premier league': ['CazeTV', 'CazÃ© TV', 'Caze', 'ESPN', 'Disney+'],
     'brasileirao': ['Premiere', 'Globo', 'SporTV'],
     'serieaitaliana': ['ESPN', 'Disney+'],
     'seriea': ['ESPN', 'Disney+'],
@@ -65,11 +65,13 @@ class LeagueChannelTable {
 
   static String _normalize(String value) {
     var normalized = value.toLowerCase();
-    const withDia = 'áàâãäéèêëíìîïóòôõöúùûüçñ';
+    const withDia = 'Ã¡Ã Ã¢Ã£Ã¤Ã©Ã¨ÃªÃ«Ã­Ã¬Ã®Ã¯Ã³Ã²Ã´ÃµÃ¶ÃºÃ¹Ã»Ã¼Ã§Ã±';
     const withoutDia = 'aaaaaeeeeiiiiooooouuuucn';
-    for (var i = 0; i < withDia.length; i++) {
+    for (var i = 0; i < withDia.length && i < withoutDia.length; i++) {
       normalized = normalized.replaceAll(withDia[i], withoutDia[i]);
     }
     return normalized.replaceAll(RegExp(r'[^a-z0-9]'), '');
   }
 }
+
+

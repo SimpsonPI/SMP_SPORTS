@@ -24,7 +24,7 @@ class ChannelGrouper {
     var value = text.toLowerCase();
     const withDia = 'Ã Ã¡Ã¢Ã£Ã¤Ã¥Ã²Ã³Ã´ÃµÃ¶Ã¸Ã¨Ã©ÃªÃ«Ã§Ã¬Ã­Ã®Ã¯Ã¹ÃºÃ»Ã¼Ã¿Ã±';
     const withoutDia = 'aaaaaaooooooeeeeciiiiuuuuyn';
-    for (var i = 0; i < withDia.length; i++) {
+    for (var i = 0; i < withDia.length && i < withoutDia.length; i++) {
       value = value.replaceAll(withDia[i], withoutDia[i]);
     }
     return value;
@@ -143,5 +143,8 @@ class ChannelGrouper {
         .trim();
   }
 }
+
+
+
 
 

@@ -1,4 +1,4 @@
-import 'package:iptv_player/features/epg/data/epg_xml_repository.dart';
+﻿import 'package:iptv_player_sports/features/epg/data/epg_xml_repository.dart';
 
 class ChannelMatcher {
   static ({
@@ -39,7 +39,7 @@ class ChannelMatcher {
   }
 
   /// Cruza o EPG atual de cada canal com os times do jogo.
-  /// Só retorna canais cujo programa atual contém um dos times.
+  /// SÃ³ retorna canais cujo programa atual contÃ©m um dos times.
   static List<Map<String, dynamic>> matchByEpg({
     required List<Map<String, dynamic>> iptvChannels,
     required List<String> candidates,
@@ -55,16 +55,16 @@ class ChannelMatcher {
       'basquete',
       'nba',
       'tenis',
-      'tênis',
+      'tÃªnis',
       'volei',
-      'vôlei',
+      'vÃ´lei',
       'f1',
       'formula 1',
-      'fórmula 1',
+      'fÃ³rmula 1',
       'ufc',
       'mma',
       'beisebol',
-      'hóquei',
+      'hÃ³quei',
       'hoquei',
     ];
 
@@ -88,7 +88,7 @@ class ChannelMatcher {
         'sportv',
         'spor tv',
         'caze',
-        'cazé',
+        'cazÃ©',
         'cazetv',
         'disney+',
         'disney plus',
@@ -128,9 +128,9 @@ class ChannelMatcher {
 
   static String _normalize(String value) {
     var normalized = value.toLowerCase();
-    const withDia = 'áàâãäéèêëíìîïóòôõöúùûüçñ';
+    const withDia = 'Ã¡Ã Ã¢Ã£Ã¤Ã©Ã¨ÃªÃ«Ã­Ã¬Ã®Ã¯Ã³Ã²Ã´ÃµÃ¶ÃºÃ¹Ã»Ã¼Ã§Ã±';
     const withoutDia = 'aaaaaeeeeiiiiooooouuuucn';
-    for (var i = 0; i < withDia.length; i++) {
+    for (var i = 0; i < withDia.length && i < withoutDia.length; i++) {
       normalized = normalized.replaceAll(withDia[i], withoutDia[i]);
     }
     return normalized
@@ -170,3 +170,5 @@ class ChannelMatcher {
     return previous.last;
   }
 }
+
+

@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'package:flutter/material.dart';
 
 class AutoScrollRow extends StatefulWidget {
@@ -83,3 +83,4 @@ class _AutoScrollRowState extends State<AutoScrollRow> {
     );
   }
 }
+

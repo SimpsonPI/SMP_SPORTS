@@ -1,4 +1,4 @@
-class MatchModel {
+﻿class MatchModel {
   final String id;
   final String league;
   final String homeTeam;
@@ -7,7 +7,7 @@ class MatchModel {
   final String status; // scheduled, live, finished
   final String? homeScore;
   final String? awayScore;
-  final String? broadcastChannel; // Preenchido após cruzar com o EPG
+  final String? broadcastChannel; // Preenchido apÃ³s cruzar com o EPG
 
   MatchModel({
     required this.id,
@@ -41,3 +41,4 @@ class MatchModel {
     );
   }
 }
+

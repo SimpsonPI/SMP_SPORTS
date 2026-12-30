@@ -1,8 +1,8 @@
-/// Converte datas do formato XMLTV (UTC) para o horário local do aparelho.
-/// É o único lugar que deve saber como o XMLTV representa tempo.
+﻿/// Converte datas do formato XMLTV (UTC) para o horÃ¡rio local do aparelho.
+/// Ã‰ o Ãºnico lugar que deve saber como o XMLTV representa tempo.
 ///
 /// Formato: "20241213173000 +0000"
-/// - 14 dígitos: YYYYMMDDHHMMSS
+/// - 14 dÃ­gitos: YYYYMMDDHHMMSS
 /// - opcionalmente, fuso (ex: +0000)
 class EpgTimeParser {
   static DateTime parse(String dateStr) {
@@ -31,8 +31,9 @@ class EpgTimeParser {
     return DateTime.now();
   }
 
-  /// Formata "HH:mm" com zero à esquerda.
+  /// Formata "HH:mm" com zero Ã  esquerda.
   static String formatHour(DateTime dt) {
     return '${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}';
   }
 }
+

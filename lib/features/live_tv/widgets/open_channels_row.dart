@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../core/widgets/auto_scroll_row.dart';
-import 'package:iptv_player/core/utils/channel_filter.dart';
-import 'package:iptv_player/core/widgets/focusable_card.dart';
-import 'package:iptv_player/core/widgets/section_header.dart';
-import 'package:iptv_player/features/live_tv/data/channel_grouper.dart';
+import 'package:iptv_player_sports/core/utils/channel_filter.dart';
+import 'package:iptv_player_sports/core/widgets/focusable_card.dart';
+import 'package:iptv_player_sports/core/widgets/section_header.dart';
+import 'package:iptv_player_sports/features/live_tv/data/channel_grouper.dart';
 
 class OpenChannelsRow extends StatelessWidget {
   final String title;
@@ -19,7 +19,7 @@ class OpenChannelsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Filtra: não bloqueado (adulto/rádio) + tem EPG + deduplicado
+    // Filtra: nÃ£o bloqueado (adulto/rÃ¡dio) + tem EPG + deduplicado
     final filtered = channels.where((g) {
       final name = g.displayName;
       if (ChannelFilter.isBlocked(name)) return false;
@@ -79,3 +79,4 @@ class OpenChannelsRow extends StatelessWidget {
     );
   }
 }
+

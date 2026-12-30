@@ -23,3 +23,4 @@ class AdultFilter {
     return keywords.any((k) => lower.contains(k));
   }
 }
+

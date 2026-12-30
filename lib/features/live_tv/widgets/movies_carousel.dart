@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:iptv_player/core/widgets/focusable_card.dart';
-import 'package:iptv_player/core/widgets/section_header.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:iptv_player_sports/core/widgets/focusable_card.dart';
+import 'package:iptv_player_sports/core/widgets/section_header.dart';
 
 class MoviesCarousel extends StatelessWidget {
   /// Cada item: { 'channelName', 'programTitle', 'programImage', 'progress', 'streamId', 'channelLogo' }
@@ -20,7 +20,7 @@ class MoviesCarousel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionHeader(title: 'Filmes em exibição agora'),
+        const SectionHeader(title: 'Filmes em exibiÃ§Ã£o agora'),
         SizedBox(
           height: 210,
           child: ListView.separated(
@@ -144,3 +144,4 @@ class MoviesCarousel extends StatelessWidget {
     );
   }
 }
+

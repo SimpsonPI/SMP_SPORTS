@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
-import 'package:iptv_player/core/utils/adult_filter.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:iptv_player_sports/core/utils/adult_filter.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
-import 'package:iptv_player/core/storage/favorites_service.dart';
-import 'package:iptv_player/core/widgets/overscan_padding.dart';
-import 'package:iptv_player/core/widgets/tv_focusable.dart';
-import 'package:iptv_player/features/movies/widgets/movie_detail_sheet.dart';
-import 'package:iptv_player/features/movies/widgets/highlight_carousel.dart';
+import 'package:iptv_player_sports/core/storage/favorites_service.dart';
+import 'package:iptv_player_sports/core/widgets/overscan_padding.dart';
+import 'package:iptv_player_sports/core/widgets/tv_focusable.dart';
+import 'package:iptv_player_sports/features/movies/widgets/movie_detail_sheet.dart';
+import 'package:iptv_player_sports/features/movies/widgets/highlight_carousel.dart';
 
 class MoviesScreen extends StatefulWidget {
   final String server;
@@ -404,3 +404,4 @@ class _MoviesScreenState extends State<MoviesScreen> {
     );
   }
 }
+

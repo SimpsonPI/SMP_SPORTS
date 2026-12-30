@@ -1,4 +1,4 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class XtreamService {
@@ -139,7 +139,7 @@ class XtreamService {
     return jsonDecode(response.body);
   }
 
-  // 4. EPG (Grade de Programação)
+  // 4. EPG (Grade de ProgramaÃ§Ã£o)
   static Future<List<dynamic>> getEpg({
     required String server,
     required String username,
@@ -250,3 +250,4 @@ class XtreamService {
     return matches;
   }
 }
+

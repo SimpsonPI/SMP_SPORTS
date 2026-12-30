@@ -1,16 +1,18 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:iptv_player_sports/core/utils/channel_filter.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
-import 'package:iptv_player/core/utils/adult_filter.dart';
-import 'package:iptv_player/core/utils/tv_detector.dart';
-import 'package:iptv_player/core/storage/channel_resolution_service.dart';
-import 'package:iptv_player/features/epg/data/epg_xml_repository.dart';
-import 'package:iptv_player/features/epg/data/epg_time_parser.dart';
-import 'package:iptv_player/features/live_tv/data/channel_grouper.dart';
-import 'package:iptv_player/features/player/screens/player_screen.dart';
-import 'package:iptv_player/core/widgets/overscan_padding.dart';
-import 'package:iptv_player/core/widgets/tv_focusable.dart';
+import 'package:iptv_player_sports/core/utils/adult_filter.dart';
+import 'package:iptv_player_sports/core/utils/tv_detector.dart';
+import 'package:iptv_player_sports/core/storage/channel_resolution_service.dart';
+import 'package:iptv_player_sports/features/epg/data/epg_xml_repository.dart';
+import 'package:iptv_player_sports/features/epg/data/epg_time_parser.dart';
+import 'package:iptv_player_sports/features/live_tv/data/channel_grouper.dart';
+import 'package:iptv_player_sports/features/player/screens/player_screen.dart';
+import 'package:iptv_player_sports/core/widgets/overscan_padding.dart';
+import 'package:iptv_player_sports/core/widgets/tv_focusable.dart';
+import 'package:iptv_player_sports/core/utils/channel_filter.dart';
 
 class EpgScreen extends StatefulWidget {
   final String server;
@@ -54,7 +56,7 @@ class _EpgScreenState extends State<EpgScreen> {
 
   static const _radioKeywords = [
     'radio',
-    'rádio',
+    'rÃ¡dio',
     ' fm',
     ' am',
     'chedam',
@@ -203,7 +205,7 @@ class _EpgScreenState extends State<EpgScreen> {
         final id = cat['category_id'].toString();
         final name = cat['category_name'].toString();
         _catMap[id] = name;
-        if (!_isBlocked(name, name)) {
+        if (!_isBlocked(name, name) && ChannelFilter.isSportChannel('', categoryName: name)) {
           safeCats.add(cat);
         }
       }
@@ -231,7 +233,7 @@ class _EpgScreenState extends State<EpgScreen> {
     final res = await http.get(Uri.parse(urlStr));
     if (res.statusCode == 200) {
       final data = json.decode(res.body) as List;
-      final safeChannels = data.where((c) {
+            final safeChannels = data.where((c) {
         final chName = c['name']?.toString() ?? '';
         final catName = _catMap[c['category_id']?.toString() ?? ''] ?? '';
         if (c['is_adult']?.toString() == '1') return false;
@@ -406,7 +408,7 @@ class _EpgScreenState extends State<EpgScreen> {
             TvFocusable(
               onTap: () => _showChannelVersions(context, channel),
               child: IconButton(
-                tooltip: 'Escolher resolução',
+                tooltip: 'Escolher resoluÃ§Ã£o',
                 constraints: const BoxConstraints.tightFor(
                   width: 32,
                   height: 32,
@@ -651,7 +653,7 @@ class _EpgScreenState extends State<EpgScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Horário local: ${_formatHour(start)} - ${_formatHour(stop)}',
+              'HorÃ¡rio local: ${_formatHour(start)} - ${_formatHour(stop)}',
               style: const TextStyle(color: Color(0xFFF5F1EA)),
             ),
           ],
@@ -840,3 +842,10 @@ class _EpgScreenState extends State<EpgScreen> {
     );
   }
 }
+
+
+
+
+
+
+

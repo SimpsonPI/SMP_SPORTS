@@ -54,3 +54,5 @@ _backup_*/
 *.dart.bak
 # Logs de execucao
 run_log.txt
+
+.env

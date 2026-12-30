@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:iptv_player/core/storage/channel_resolution_service.dart';
-import 'package:iptv_player/features/player/widgets/player_playlist_sheet.dart';
+import 'package:iptv_player_sports/core/storage/channel_resolution_service.dart';
+import 'package:iptv_player_sports/features/player/widgets/player_playlist_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -91,7 +91,7 @@ void main() {
 
     await tester.tap(find.text('Open playlist'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Escolher resolução'));
+    await tester.tap(find.byTooltip('Escolher resoluÃ§Ã£o'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Channel FHD'));
     await tester.pumpAndSettle();
@@ -103,3 +103,4 @@ void main() {
     );
   });
 }
+

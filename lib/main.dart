@@ -1,14 +1,14 @@
-import 'package:audio_service/audio_service.dart';
+﻿import 'package:audio_service/audio_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kDebugMode, kIsWeb, TargetPlatform;
 import 'package:dpad/dpad.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:media_kit/media_kit.dart';
-import 'package:iptv_player/features/splash/splash_screen.dart';
-import 'package:iptv_player/features/epg/data/epg_xml_repository.dart';
-import 'package:iptv_player/core/utils/tv_detector.dart';
-import 'package:iptv_player/core/media/media_session_handler.dart';
+import 'package:iptv_player_sports/features/splash/splash_screen.dart';
+import 'package:iptv_player_sports/features/epg/data/epg_xml_repository.dart';
+import 'package:iptv_player_sports/core/utils/tv_detector.dart';
+import 'package:iptv_player_sports/core/media/media_session_handler.dart';
 
 late final AudioHandler audioHandler;
 
@@ -29,7 +29,7 @@ void main() async {
         builder: () => MediaSessionHandler(),
         config: const AudioServiceConfig(
           androidNotificationChannelId: 'com.smptv.iptv.audio',
-          androidNotificationChannelName: 'SMP IPTV',
+          androidNotificationChannelName: 'SMP SPORTS',
           androidNotificationOngoing: false,
           androidStopForegroundOnPause: false,
         ),
@@ -53,7 +53,7 @@ class IPTVPlayerApp extends StatelessWidget {
     return Dpad(
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        title: 'SMP IPTV',
+        title: 'SMP SPORTS',
         theme: ThemeData(
           useMaterial3: true,
           colorScheme: ColorScheme.fromSeed(
@@ -115,3 +115,6 @@ class IPTVPlayerApp extends StatelessWidget {
     );
   }
 }
+
+
+

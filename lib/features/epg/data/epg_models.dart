@@ -1,4 +1,4 @@
-import 'epg_time_parser.dart';
+﻿import 'epg_time_parser.dart';
 
 class EpgProgramItem {
   final String title;
@@ -33,3 +33,4 @@ class EpgProgramItem {
     return !now.isBefore(localStart) && now.isBefore(localStop);
   }
 }
+

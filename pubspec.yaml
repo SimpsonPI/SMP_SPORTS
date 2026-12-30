@@ -1,5 +1,5 @@
-﻿name: iptv_player
-description: A new Flutter project.
+﻿name: iptv_player_sports
+description: SMP SPORTS - Player de Esportes
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -50,3 +50,4 @@ flutter_launcher_icons:
     generate: true
     image_path: "assets/images/logo_s.png"
     icon_size: 256
+

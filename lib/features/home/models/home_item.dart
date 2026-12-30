@@ -1,4 +1,4 @@
-class HomeItem {
+﻿class HomeItem {
   final String id;
   final String title;
   final String? subtitle;
@@ -15,3 +15,4 @@ class HomeItem {
     this.streamUrl,
   });
 }
+

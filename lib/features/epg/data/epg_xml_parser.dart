@@ -1,4 +1,4 @@
-import 'package:xml/xml.dart';
+﻿import 'package:xml/xml.dart';
 
 import 'epg_models.dart';
 import 'epg_time_parser.dart';
@@ -31,7 +31,7 @@ class EpgXmlParser {
       final startStr = programme.getAttribute('start') ?? '';
       final stopStr = programme.getAttribute('stop') ?? '';
       final title = programme.findElements('title').firstOrNull?.innerText ??
-          'Sem título';
+          'Sem tÃ­tulo';
       final desc = programme.findElements('desc').firstOrNull?.innerText.trim();
       final icon = programme
           .findElements('icon')
@@ -69,3 +69,4 @@ class EpgXmlParser {
     );
   }
 }
+

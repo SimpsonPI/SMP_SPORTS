@@ -1,6 +1,6 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:iptv_player/core/storage/channel_resolution_service.dart';
-import 'package:iptv_player/features/live_tv/data/channel_grouper.dart';
+﻿import 'package:flutter_test/flutter_test.dart';
+import 'package:iptv_player_sports/core/storage/channel_resolution_service.dart';
+import 'package:iptv_player_sports/features/live_tv/data/channel_grouper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -52,3 +52,4 @@ void main() {
     expect(await ChannelResolutionService.loadChoices(), isEmpty);
   });
 }
+

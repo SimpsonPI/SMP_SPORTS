@@ -1,4 +1,4 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -6,7 +6,7 @@ class MoviesRepository {
   Future<Map<String, String>> _getCredentials() async {
     final prefs = await SharedPreferences.getInstance();
     return {
-      'url': prefs.getString('url') ?? '', // Ajuste se necessário
+      'url': prefs.getString('url') ?? '', // Ajuste se necessÃ¡rio
       'username': prefs.getString('username') ?? '',
       'password': prefs.getString('passwordS') ?? '',
     };
@@ -43,3 +43,4 @@ class MoviesRepository {
     return '${creds['url']}/movie/${creds['username']}/${creds['password']}/$streamId.$extension';
   }
 }
+

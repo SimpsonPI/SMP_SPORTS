@@ -1,4 +1,4 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:flutter/foundation.dart';
 
@@ -42,7 +42,7 @@ class EspnMatch {
     'Liga Portugal Betclic': 'por.1',
     'Championship': 'eng.2',
     'Scottish Premiership': 'sco.1',
-    'Brasileirão Série A': 'bra.1',
+    'BrasileirÃ£o SÃ©rie A': 'bra.1',
     'Premier League': 'eng.1',
     'La Liga': 'esp.1',
     'Champions League': 'uefa.champions',
@@ -72,7 +72,7 @@ class EspnService {
           'https://site.api.espn.com/apis/site/v2/sports/soccer/$leagueSlug/scoreboard?dates=$dateStr',
         );
 
-        final response = await http.get(url).timeout(
+        final response = await http.get(url, headers: {'User-Agent': 'Mozilla/5.0'}).timeout(
               const Duration(seconds: 15),
             );
 
@@ -159,7 +159,7 @@ class EspnService {
       String leagueSlug) async {
     final url = Uri.parse(
         'https://site.api.espn.com/apis/v2/sports/soccer/$leagueSlug/standings');
-    final response = await http.get(url);
+    final response = await http.get(url, headers: {'User-Agent': 'Mozilla/5.0'});
     if (response.statusCode != 200) return [];
 
     final data =
@@ -239,7 +239,7 @@ class EspnService {
     try {
       final url = Uri.parse(
           'https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=$eventId');
-      final response = await http.get(url).timeout(const Duration(seconds: 10));
+      final response = await http.get(url, headers: {'User-Agent': 'Mozilla/5.0'}).timeout(const Duration(seconds: 10));
       if (response.statusCode != 200) return null;
       return json.decode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
     } catch (_) {
@@ -247,3 +247,7 @@ class EspnService {
     }
   }
 }
+
+
+
+

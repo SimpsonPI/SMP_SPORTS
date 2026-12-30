@@ -1,4 +1,4 @@
-import 'package:http/http.dart' as http;
+﻿import 'package:http/http.dart' as http;
 
 class M3uService {
   static Future<List<Map<String, dynamic>>> parseM3u(String url) async {
@@ -52,3 +52,4 @@ class M3uService {
     }
   }
 }
+

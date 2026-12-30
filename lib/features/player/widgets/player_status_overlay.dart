@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
-/// Mostra o indicador de volume ou de brilho no centro do vídeo
-/// enquanto o usuário desliza o dedo. Se nenhum estiver ativo,
-/// devolve um widget vazio (não ocupa espaço no Stack).
+/// Mostra o indicador de volume ou de brilho no centro do vÃ­deo
+/// enquanto o usuÃ¡rio desliza o dedo. Se nenhum estiver ativo,
+/// devolve um widget vazio (nÃ£o ocupa espaÃ§o no Stack).
 class PlayerStatusOverlay extends StatelessWidget {
   final bool showVolume;
   final bool showBrightness;
@@ -50,3 +50,4 @@ class PlayerStatusOverlay extends StatelessWidget {
     );
   }
 }
+

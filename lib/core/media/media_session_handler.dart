@@ -1,4 +1,4 @@
-import 'package:audio_service/audio_service.dart';
+﻿import 'package:audio_service/audio_service.dart';
 import 'media_session_bridge.dart';
 
 class MediaSessionHandler extends BaseAudioHandler {
@@ -78,3 +78,4 @@ class MediaSessionHandler extends BaseAudioHandler {
     ));
   }
 }
+

@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:iptv_player/features/epg/data/epg_xml_repository.dart';
-import 'package:iptv_player/features/player/widgets/player_live_epg_bar.dart';
+import 'package:iptv_player_sports/features/epg/data/epg_xml_repository.dart';
+import 'package:iptv_player_sports/features/player/widgets/player_live_epg_bar.dart';
 
 void main() {
   testWidgets('renders nothing when there are no programs', (tester) async {
@@ -94,3 +94,4 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 }
+

@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
-import 'package:iptv_player/features/football/data/football_repository.dart';
-import 'package:iptv_player/features/football/data/football_models.dart';
-import 'package:iptv_player/features/football/data/espn_service.dart';
-import 'package:iptv_player/features/player/screens/player_screen.dart';
-import 'package:iptv_player/core/widgets/overscan_padding.dart';
-import 'package:iptv_player/core/widgets/tv_focusable.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:iptv_player_sports/features/football/data/football_repository.dart';
+import 'package:iptv_player_sports/features/football/data/football_models.dart';
+import 'package:iptv_player_sports/features/football/data/espn_service.dart';
+import 'package:iptv_player_sports/features/player/screens/player_screen.dart';
+import 'package:iptv_player_sports/core/widgets/overscan_padding.dart';
+import 'package:iptv_player_sports/core/widgets/tv_focusable.dart';
 import 'package:flutter/services.dart';
-import 'package:iptv_player/core/utils/stream_url_builder.dart';
+import 'package:iptv_player_sports/core/utils/stream_url_builder.dart';
 
 class FutebolHojeScreen extends StatefulWidget {
   final String server;
@@ -79,7 +79,7 @@ class _FutebolHojeScreenState extends State<FutebolHojeScreen> {
           if (existing == null) {
             byKey[key] = m;
           } else {
-            // Mantém a versão que tem os escudos preenchidos
+            // MantÃ©m a versÃ£o que tem os escudos preenchidos
             final existingHasLogos = (existing.homeLogo ?? '').isNotEmpty &&
                 (existing.awayLogo ?? '').isNotEmpty;
             final newHasLogos =
@@ -100,7 +100,9 @@ class _FutebolHojeScreenState extends State<FutebolHojeScreen> {
         _selectedLeague = null;
         _loading = false;
       });
-    } catch (e) {
+    } catch (e, stackTrace) {
+      debugPrint('ERRO FUTEBOL: $e');
+      debugPrint('STACK: $stackTrace');
       if (!mounted) return;
       setState(() => _loading = false);
       ScaffoldMessenger.of(context).showSnackBar(
@@ -218,16 +220,16 @@ class _FutebolHojeScreenState extends State<FutebolHojeScreen> {
 
   Widget _buildLeagueSidebar() {
     final todayGroups =
-        _matchesByGroup.keys.where((k) => k.contains('• Hoje')).toList();
+        _matchesByGroup.keys.where((k) => k.contains('â€¢ Hoje')).toList();
     final futureGroups =
-        _matchesByGroup.keys.where((k) => !k.contains('• Hoje')).toList();
+        _matchesByGroup.keys.where((k) => !k.contains('â€¢ Hoje')).toList();
 
     final items = <Map<String, String?>>[
       {'label': 'Todos os campeonatos', 'value': null},
       {'label': 'Hoje', 'value': '__today__'},
-      {'label': 'Próximos dias', 'value': '__future__'},
+      {'label': 'PrÃ³ximos dias', 'value': '__future__'},
       for (final g in todayGroups)
-        {'label': g.split('•').first.trim(), 'value': g},
+        {'label': g.split('â€¢').first.trim(), 'value': g},
     ];
 
     return Container(
@@ -304,8 +306,8 @@ class _FutebolHojeScreenState extends State<FutebolHojeScreen> {
       itemCount: groups.length,
       itemBuilder: (_, gi) {
         final entry = groups[gi];
-        final title = entry.key.contains('•')
-            ? entry.key.split('•').first.trim()
+        final title = entry.key.contains('â€¢')
+            ? entry.key.split('â€¢').first.trim()
             : entry.key;
         final matches = entry.value;
         return Column(
@@ -359,8 +361,8 @@ class _FutebolHojeScreenState extends State<FutebolHojeScreen> {
               Expanded(
                 flex: 2,
                 child: Text(
-                  m.groupName.contains('•')
-                      ? m.groupName.split('•').first.trim()
+                  m.groupName.contains('â€¢')
+                      ? m.groupName.split('â€¢').first.trim()
                       : m.groupName,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -530,7 +532,7 @@ class _FutebolHojeScreenState extends State<FutebolHojeScreen> {
       // 1) Standings da liga do jogo
       if (league != null && league.isNotEmpty) {
         final leagueName =
-            league.contains('•') ? league.split('•').first.trim() : league;
+            league.contains('â€¢') ? league.split('â€¢').first.trim() : league;
         final found = await fromStandings(leagueName);
         if (found != null) return found;
       }
@@ -683,7 +685,10 @@ class _FutebolHojeScreenState extends State<FutebolHojeScreen> {
   }
 
   String _weekday(DateTime d) {
-    const days = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+    const days = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'SÃ¡b', 'Dom'];
     return days[d.weekday - 1];
   }
 }
+
+
+

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:iptv_player/core/widgets/tv_focusable.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:iptv_player_sports/core/widgets/tv_focusable.dart';
 
 class CategorySidebar extends StatelessWidget {
   final List<dynamic> categories;
@@ -103,3 +103,4 @@ class CategorySidebar extends StatelessWidget {
     );
   }
 }
+

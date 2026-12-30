@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../core/widgets/focusable_card.dart';
 import '../../../core/widgets/section_header.dart';
 import '../models/home_item.dart';
@@ -51,3 +51,4 @@ class ContinueWatchingRow extends StatelessWidget {
     );
   }
 }
+

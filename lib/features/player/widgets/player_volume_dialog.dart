@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
-/// Pop-up compacto de volume (estilo player de vídeo).
-/// Gerencia seu próprio estado interno e avisa o pai via [onChanged].
+/// Pop-up compacto de volume (estilo player de vÃ­deo).
+/// Gerencia seu prÃ³prio estado interno e avisa o pai via [onChanged].
 class PlayerVolumeDialog extends StatefulWidget {
   final double initialVolume;
   final ValueChanged<double> onChanged;
@@ -76,3 +76,4 @@ class _PlayerVolumeDialogState extends State<PlayerVolumeDialog> {
     );
   }
 }
+

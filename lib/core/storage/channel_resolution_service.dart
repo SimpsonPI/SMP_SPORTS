@@ -1,4 +1,4 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -32,3 +32,4 @@ class ChannelResolutionService {
     await prefs.remove(_key);
   }
 }
+

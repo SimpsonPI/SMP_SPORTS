@@ -1,6 +1,6 @@
-class SearchNormalizer {
+﻿class SearchNormalizer {
   static String normalize(String text) {
-    const accented = 'áàâãäéèêëíìîïóòôõöúùûüçñ';
+    const accented = 'Ã¡Ã Ã¢Ã£Ã¤Ã©Ã¨ÃªÃ«Ã­Ã¬Ã®Ã¯Ã³Ã²Ã´ÃµÃ¶ÃºÃ¹Ã»Ã¼Ã§Ã±';
     const plain = 'aaaaaeeeeiiiiooooouuuucn';
 
     var result = text.toLowerCase().trim();
@@ -12,3 +12,4 @@ class SearchNormalizer {
     return result;
   }
 }
+

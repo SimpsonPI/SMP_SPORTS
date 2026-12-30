@@ -1,4 +1,4 @@
-import 'package:iptv_player/core/utils/adult_filter.dart';
+﻿import 'package:iptv_player_sports/core/utils/adult_filter.dart';
 
 class MatchDetector {
   static const List<String> _nonSoccerKeywords = [
@@ -105,7 +105,7 @@ class MatchDetector {
     'pirates',
     'reds',
     'nhl',
-    'hóquei',
+    'hÃ³quei',
     'hockey',
     'stanley cup',
     'boxe',
@@ -116,15 +116,15 @@ class MatchDetector {
     'wwe',
     'aew',
     'bellator',
-    'vôlei',
+    'vÃ´lei',
     'volei',
-    'tênis',
+    'tÃªnis',
     'tenis',
     'wimbledon',
     'roland garros',
     'atp',
     'wta',
-    'fórmula 1',
+    'fÃ³rmula 1',
     'formula 1',
     'f1',
     'automobilismo',
@@ -165,7 +165,7 @@ class MatchDetector {
     'ao vivo',
     'live',
     'hoje',
-    'amanhã',
+    'amanhÃ£',
     'agora',
   ];
 
@@ -179,7 +179,7 @@ class MatchDetector {
     return _replayKeywords.any((k) => lower.contains(k));
   }
 
-  /// Retorna "Time A x Time B" ou null se não for um jogo válido.
+  /// Retorna "Time A x Time B" ou null se nÃ£o for um jogo vÃ¡lido.
   static String? cleanTitle(String title) {
     final lower = title.toLowerCase();
     final xIdx = lower.indexOf(' x ');
@@ -196,14 +196,14 @@ class MatchDetector {
       part2 = title.substring(vsIdx + 4).trim();
     }
 
-    for (final sep in [': ', ' | ', ' - ', ' – ', '. ']) {
+    for (final sep in [': ', ' | ', ' - ', ' â€“ ', '. ']) {
       final sepIdx = part1.lastIndexOf(sep);
       if (sepIdx >= 0) {
         final candidate = part1.substring(sepIdx + sep.length).trim();
         if (candidate.isNotEmpty) part1 = candidate;
       }
     }
-    for (final sep in [' - ', ' – ', ' | ', ': ', ' (']) {
+    for (final sep in [' - ', ' â€“ ', ' | ', ': ', ' (']) {
       final sepIdx = part2.indexOf(sep);
       if (sepIdx >= 0) {
         final candidate = part2.substring(0, sepIdx).trim();
@@ -228,3 +228,4 @@ class MatchDetector {
     return cleanTitle(title) != null;
   }
 }
+

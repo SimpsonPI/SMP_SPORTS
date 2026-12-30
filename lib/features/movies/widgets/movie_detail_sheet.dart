@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:iptv_player/features/player/screens/player_screen.dart';
-import 'package:iptv_player/services/xtream_service.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:iptv_player_sports/features/player/screens/player_screen.dart';
+import 'package:iptv_player_sports/services/xtream_service.dart';
 
 class MovieDetailSheet extends StatelessWidget {
   final Map<String, dynamic> movie;
@@ -18,7 +18,7 @@ class MovieDetailSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final name = movie['name']?.toString() ?? 'Sem título';
+    final name = movie['name']?.toString() ?? 'Sem tÃ­tulo';
     final poster = movie['stream_icon']?.toString() ?? '';
     final rating = movie['rating']?.toString() ?? '';
     final year = movie['year']?.toString() ?? '';
@@ -96,7 +96,7 @@ class MovieDetailSheet extends StatelessWidget {
                                       color: Color(0xFFB9A995), fontSize: 12)),
                             if (genre.isNotEmpty) ...[
                               const SizedBox(height: 4),
-                              Text('Gênero: $genre',
+                              Text('GÃªnero: $genre',
                                   style: const TextStyle(
                                       color: Color(0xFFB9A995), fontSize: 12)),
                             ],
@@ -180,3 +180,4 @@ class MovieDetailSheet extends StatelessWidget {
     );
   }
 }
+

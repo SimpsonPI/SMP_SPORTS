@@ -1,5 +1,5 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:iptv_player/features/epg/data/epg_xml_parser.dart';
+﻿import 'package:flutter_test/flutter_test.dart';
+import 'package:iptv_player_sports/features/epg/data/epg_xml_parser.dart';
 
 String _xmlTime(DateTime dateTime) {
   final utc = dateTime.toUtc();
@@ -46,3 +46,4 @@ void main() {
     expect(current.endFormatted, isNotEmpty);
   });
 }
+

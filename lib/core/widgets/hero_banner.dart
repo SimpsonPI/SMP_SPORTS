@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../../features/home/models/home_item.dart';
@@ -147,7 +147,7 @@ class _HeroBannerState extends State<HeroBanner> {
       );
     }
 
-    // Desktop: capa à esquerda, info à direita
+    // Desktop: capa Ã  esquerda, info Ã  direita
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Container(
@@ -278,3 +278,4 @@ class _HeroBannerState extends State<HeroBanner> {
     );
   }
 }
+

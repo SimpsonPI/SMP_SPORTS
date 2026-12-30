@@ -1,6 +1,6 @@
-class ChannelRanker {
+﻿class ChannelRanker {
   /// Ordena os canais por qualidade (FHD > HD > SD > resto) e
-  /// devolve no máximo [max] itens. Regra de negócio única para
+  /// devolve no mÃ¡ximo [max] itens. Regra de negÃ³cio Ãºnica para
   /// "quais canais mostrar para um jogo".
   static List<Map<String, dynamic>> rank(
     List<Map<String, dynamic>> channels, {
@@ -22,3 +22,4 @@ class ChannelRanker {
     return 0;
   }
 }
+

@@ -1,6 +1,6 @@
-import 'dart:ui' as ui;
+﻿import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
-import 'package:iptv_player/features/epg/data/epg_xml_repository.dart';
+import 'package:iptv_player_sports/features/epg/data/epg_xml_repository.dart';
 
 class PlayerLiveEpgBar extends StatelessWidget {
   final List<EpgProgramItem> programs;
@@ -50,7 +50,7 @@ class PlayerLiveEpgBar extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Faixa "Você está assistindo / A seguir"
+              // Faixa "VocÃª estÃ¡ assistindo / A seguir"
               Row(
                 children: [
                   Expanded(
@@ -80,7 +80,7 @@ class PlayerLiveEpgBar extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               const Text(
-                                'Você está assistindo',
+                                'VocÃª estÃ¡ assistindo',
                                 style: TextStyle(
                                   color: Colors.white70,
                                   fontSize: 10,
@@ -126,7 +126,7 @@ class PlayerLiveEpgBar extends StatelessWidget {
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
-                            next?.title ?? '—',
+                            next?.title ?? 'â€”',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -142,7 +142,7 @@ class PlayerLiveEpgBar extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 8),
-              // Título + horário
+              // TÃ­tulo + horÃ¡rio
               Row(
                 children: [
                   Expanded(
@@ -159,7 +159,7 @@ class PlayerLiveEpgBar extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    '${fmt(current.start)} – ${fmt(current.stop)}',
+                    '${fmt(current.start)} â€“ ${fmt(current.stop)}',
                     style: const TextStyle(
                       color: Colors.deepOrange,
                       fontSize: 11,
@@ -178,7 +178,7 @@ class PlayerLiveEpgBar extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 10),
-              // Lista horizontal translúcida
+              // Lista horizontal translÃºcida
               SizedBox(
                 height: 78,
                 child: ListView.builder(
@@ -277,3 +277,4 @@ class PlayerLiveEpgBar extends StatelessWidget {
     );
   }
 }
+

@@ -1,4 +1,4 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class WatchProgress {
@@ -94,3 +94,4 @@ class WatchProgressService {
         _key, json.encode(all.map((e) => e.toJson()).toList()));
   }
 }
+

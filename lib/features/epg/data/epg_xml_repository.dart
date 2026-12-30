@@ -260,3 +260,4 @@ void epgBackgroundCallbackDispatcher() {
     return EpgXmlRepository.refreshEpg();
   });
 }
+
