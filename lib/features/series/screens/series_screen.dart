@@ -34,14 +34,14 @@ class _SeriesScreenState extends State<SeriesScreen> {
   String selectedCategoryId = 'all';
   final TextEditingController _searchController = TextEditingController();
 
-  static const Color orange = Color(0xFFFF6D1A);
-  static const Color bg = Color(0xFF070503);
-  static const Color panel = Color(0xFF16110D);
-  static const Color elevated = Color(0xFF211A15);
-  static const Color primaryText = Color(0xFFF5F1EA);
-  static const Color secondaryText = Color(0xFFB9A995);
-  static const Color disabledText = Color(0xFF7C6E61);
-  static const Color border = Color(0xFF2A211C);
+  static const Color orange = Color(0xFF9C6ADE);
+  static const Color bg = Color(0xFFF3EAFB);
+  static const Color panel = Color(0xFFFFFFFF);
+  static const Color elevated = Color(0xFFEDE4FA);
+  static const Color primaryText = Color(0xFF2D1B4E);
+  static const Color secondaryText = Color(0xFF5A4A7A);
+  static const Color disabledText = Color(0xFF8A7AAE);
+  static const Color border = Color(0xFFD8C7F0);
 
   @override
   void initState() {
@@ -172,7 +172,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
                         icon: Icon(
                           isFav ? Icons.star : Icons.star_border,
                           color:
-                              isFav ? const Color(0xFFFF8A00) : secondaryText,
+                              isFav ? const Color(0xFFB794F6) : secondaryText,
                           size: 26,
                         ),
                       ),
@@ -282,13 +282,13 @@ class _SeriesScreenState extends State<SeriesScreen> {
                       Container(
                         width: 4,
                         height: 22,
-                        color: Color(0xFFFF6D1A),
+                        color: Color(0xFF9C6ADE),
                       ),
                       const SizedBox(width: 8),
                       Text(
                         'SÉRIES',
                         style: const TextStyle(
-                          color: Color(0xFFFF6D1A),
+                          color: Color(0xFF9C6ADE),
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 0.8,
@@ -489,7 +489,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
                         child: Icon(
                           isFav ? Icons.star : Icons.star_border,
                           color:
-                              isFav ? const Color(0xFFFF8A00) : Colors.white70,
+                              isFav ? const Color(0xFFB794F6) : Color(0xFF5A4A7A),
                           size: 16,
                         ),
                       ),
@@ -518,4 +518,6 @@ class _SeriesScreenState extends State<SeriesScreen> {
     );
   }
 }
+
+
 

@@ -13,12 +13,12 @@ class HighlightCarousel extends StatelessWidget {
     this.title = 'Em alta',
   });
 
-  static const Color orange = Color(0xFFFF6D1A);
-  static const Color elevated = Color(0xFF211A15);
-  static const Color primaryText = Color(0xFFF5F1EA);
-  static const Color secondaryText = Color(0xFFB9A995);
-  static const Color disabledText = Color(0xFF7C6E61);
-  static const Color border = Color(0xFF2A211C);
+  static const Color orange = Color(0xFF9C6ADE);
+  static const Color elevated = Color(0xFFEDE4FA);
+  static const Color primaryText = Color(0xFF2D1B4E);
+  static const Color secondaryText = Color(0xFF5A4A7A);
+  static const Color disabledText = Color(0xFF8A7AAE);
+  static const Color border = Color(0xFFD8C7F0);
 
   @override
   Widget build(BuildContext context) {
@@ -116,11 +116,11 @@ class HighlightCarousel extends StatelessWidget {
                           children: [
                             if (rating.isNotEmpty) ...[
                               const Icon(Icons.star,
-                                  color: Color(0xFFFF8A00), size: 11),
+                                  color: Color(0xFFB794F6), size: 11),
                               const SizedBox(width: 2),
                               Text(rating,
                                   style: const TextStyle(
-                                      color: Color(0xFFFF8A00), fontSize: 9)),
+                                      color: Color(0xFFB794F6), fontSize: 9)),
                               const SizedBox(width: 6),
                             ],
                             if (year.isNotEmpty)
@@ -160,7 +160,7 @@ class HighlightCarousel extends StatelessWidget {
                                     style: TextStyle(fontSize: 9)),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: orange,
-                                  foregroundColor: Colors.white,
+                                  foregroundColor: Color(0xFF2D1B4E),
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 4, vertical: 2),
                                   minimumSize: const Size(0, 26),
@@ -181,4 +181,6 @@ class HighlightCarousel extends StatelessWidget {
     );
   }
 }
+
+
 

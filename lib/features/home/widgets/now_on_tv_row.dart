@@ -290,15 +290,15 @@ class _NowOnTvRowState extends State<NowOnTvRow> {
                 label: Text(cat.label),
                 selected: isSelected,
                 showCheckmark: false,
-                selectedColor: const Color(0xFFFF6D1A),
+                selectedColor: const Color(0xFF9C6ADE),
                 backgroundColor: const Color(0xFF1E1E22),
                 side: BorderSide(
                   color: isSelected
-                      ? const Color(0xFFFF6D1A)
+                      ? const Color(0xFF9C6ADE)
                       : Colors.white12,
                 ),
                 labelStyle: TextStyle(
-                  color: isSelected ? Colors.black : Colors.white70,
+                  color: isSelected ? Colors.black : Color(0xFF5A4A7A),
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                 ),
@@ -313,7 +313,7 @@ class _NowOnTvRowState extends State<NowOnTvRow> {
             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 24),
             child: Text(
               'Nenhum canal encontrado nesta categoria agora.',
-              style: TextStyle(color: Colors.white54, fontSize: 13),
+              style: TextStyle(color: Color(0xFF8A7AAE), fontSize: 13),
             ),
           )
         else
@@ -419,7 +419,7 @@ class _NowOnTvCard extends StatelessWidget {
                     child: const Text(
                       'AO VIVO',
                       style: TextStyle(
-                        color: Colors.white,
+                        color: Color(0xFF2D1B4E),
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
                       ),
@@ -437,7 +437,7 @@ class _NowOnTvCard extends StatelessWidget {
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 13,
-                  color: Colors.white,
+                  color: Color(0xFF2D1B4E),
                 ),
               ),
             ),
@@ -447,7 +447,7 @@ class _NowOnTvCard extends StatelessWidget {
                 hasProgram ? program.title : 'ProgramaÃ§Ã£o indisponÃ­vel',
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 12, color: Colors.white70),
+                style: const TextStyle(fontSize: 12, color: Color(0xFF5A4A7A)),
               ),
             ),
             const Spacer(),
@@ -457,7 +457,7 @@ class _NowOnTvCard extends StatelessWidget {
                 value: progress,
                 minHeight: 3,
                 backgroundColor: Colors.white12,
-                valueColor: const AlwaysStoppedAnimation(Color(0xFFFF6D1A)),
+                valueColor: const AlwaysStoppedAnimation(Color(0xFF9C6ADE)),
               ),
             ),
             Padding(
@@ -466,7 +466,7 @@ class _NowOnTvCard extends StatelessWidget {
                 hasProgram
                     ? '${program.startFormatted} - ${program.endFormatted}'
                     : '--:-- - --:--',
-                style: const TextStyle(fontSize: 10, color: Colors.white54),
+                style: const TextStyle(fontSize: 10, color: Color(0xFF8A7AAE)),
               ),
             ),
           ],
@@ -475,3 +475,5 @@ class _NowOnTvCard extends StatelessWidget {
     );
   }
 }
+
+

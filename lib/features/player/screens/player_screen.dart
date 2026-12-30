@@ -145,9 +145,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
       }
     });
     player.stream.position.listen((pos) {
-      if (mounted) {
-        setState(() => _currentPosition = pos.inMilliseconds.toDouble());
-      }
+      _currentPosition = pos.inMilliseconds.toDouble();
     });
     player.stream.duration.listen((dur) {
       if (mounted) {
@@ -334,7 +332,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
             filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
             child: Container(
               decoration: BoxDecoration(
-                color: const Color(0xFF16110D).withValues(alpha: 0.55),
+                color: const Color(0xFFFFFFFF).withValues(alpha: 0.55),
                 border: Border.all(color: Colors.white12, width: 1),
                 borderRadius:
                     const BorderRadius.vertical(top: Radius.circular(20)),
@@ -350,17 +348,17 @@ class _PlayerScreenState extends State<PlayerScreen> {
                             : Icons.radio_button_off,
                         color:
                             version['stream_id']?.toString() == _currentStreamId
-                                ? const Color(0xFFFF6D1A)
-                                : const Color(0xFF7C6E61),
+                                ? const Color(0xFF9C6ADE)
+                                : const Color(0xFF8A7AAE),
                       ),
                       title: Text(
                         version['name']?.toString() ?? '',
-                        style: const TextStyle(color: Color(0xFFF5F1EA)),
+                        style: const TextStyle(color: Color(0xFF2D1B4E)),
                       ),
                       selected:
                           version['stream_id']?.toString() == _currentStreamId,
                       selectedTileColor:
-                          const Color(0xFFFF8A00).withValues(alpha: 0.12),
+                          const Color(0xFFB794F6).withValues(alpha: 0.12),
                       onTap: () {
                         final streamId = version['stream_id'].toString();
                         Navigator.pop(sheetContext);
@@ -1024,21 +1022,21 @@ class _PlayerScreenState extends State<PlayerScreen> {
             width: 250,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
             decoration: BoxDecoration(
-              color: const Color(0xFF211A15),
+              color: const Color(0xFFEDE4FA),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFF2A211C), width: 1),
+              border: Border.all(color: const Color(0xFFD8C7F0), width: 1),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.brightness_6, color: Colors.white, size: 32),
+                const Icon(Icons.brightness_6, color: Color(0xFF2D1B4E), size: 32),
                 const SizedBox(height: 10),
                 SliderTheme(
                   data: SliderTheme.of(ctx).copyWith(
-                    activeTrackColor: const Color(0xFFFF6D1A),
-                    thumbColor: const Color(0xFFFF8A00),
+                    activeTrackColor: const Color(0xFF9C6ADE),
+                    thumbColor: const Color(0xFFB794F6),
                     overlayColor:
-                        const Color(0xFFFF8A00).withValues(alpha: 0.2),
+                        const Color(0xFFB794F6).withValues(alpha: 0.2),
                   ),
                   child: Slider(
                     value: _brightness.clamp(0.0, 1.0),
@@ -1065,7 +1063,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                 Text(
                   '${(_brightness * 100).toInt()}%',
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: Color(0xFF2D1B4E),
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
@@ -1199,7 +1197,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                       ? 'Estatísticas - ${current.title}'
                       : 'Estatísticas',
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: Color(0xFF2D1B4E),
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
@@ -1208,7 +1206,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                 if (stats == null || stats.isEmpty)
                   const Text(
                     'Estatísticas indisponíveis para este jogo.',
-                    style: TextStyle(color: Colors.white70),
+                    style: TextStyle(color: Color(0xFF5A4A7A)),
                   )
                 else
                   for (final entry in stats.entries)
@@ -1220,12 +1218,12 @@ class _PlayerScreenState extends State<PlayerScreen> {
                           Text(
                             entry.key,
                             style: const TextStyle(
-                                color: Colors.white70, fontSize: 12),
+                                color: Color(0xFF5A4A7A), fontSize: 12),
                           ),
                           Text(
                             entry.value.toString(),
                             style: const TextStyle(
-                                color: Colors.white, fontSize: 12),
+                                color: Color(0xFF2D1B4E), fontSize: 12),
                           ),
                         ],
                       ),
@@ -1235,7 +1233,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                   Text(
                     'Classificação - ${leagueName ?? ''}',
                     style: const TextStyle(
-                      color: Colors.white,
+                      color: Color(0xFF2D1B4E),
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
                     ),
@@ -1251,27 +1249,27 @@ class _PlayerScreenState extends State<PlayerScreen> {
                             child: Text(
                               '${i + 1}',
                               style: const TextStyle(
-                                  color: Colors.white70, fontSize: 11),
+                                  color: Color(0xFF5A4A7A), fontSize: 11),
                             ),
                           ),
                           Expanded(
                             child: Text(
                               standings[i]['team']?.toString() ?? '',
                               style: const TextStyle(
-                                  color: Colors.white, fontSize: 11),
+                                  color: Color(0xFF2D1B4E), fontSize: 11),
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
                           Text(
                             '${standings[i]['points'] ?? ''} pts',
                             style: const TextStyle(
-                                color: Colors.white, fontSize: 11),
+                                color: Color(0xFF2D1B4E), fontSize: 11),
                           ),
                           const SizedBox(width: 8),
                           Text(
                             '${standings[i]['played'] ?? ''}J',
                             style: const TextStyle(
-                                color: Colors.white70, fontSize: 10),
+                                color: Color(0xFF5A4A7A), fontSize: 10),
                           ),
                         ],
                       ),
@@ -1281,7 +1279,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                     padding: EdgeInsets.only(top: 16),
                     child: Text(
                       'Classificação indisponível para esta liga.',
-                      style: TextStyle(color: Colors.white70, fontSize: 12),
+                      style: TextStyle(color: Color(0xFF5A4A7A), fontSize: 12),
                     ),
                   ),
               ],
@@ -1323,12 +1321,12 @@ class _PlayerScreenState extends State<PlayerScreen> {
             children: [
               const Row(
                 children: [
-                  Icon(Icons.sports_soccer, color: Color(0xFFFF6D1A), size: 18),
+                  Icon(Icons.sports_soccer, color: Color(0xFF9C6ADE), size: 18),
                   SizedBox(width: 8),
                   Text(
                     'Jogos simultâneos',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: Color(0xFF2D1B4E),
                       fontWeight: FontWeight.bold,
                       fontSize: 14,
                     ),
@@ -1341,17 +1339,17 @@ class _PlayerScreenState extends State<PlayerScreen> {
                   padding: EdgeInsets.symmetric(vertical: 24),
                   child: Text(
                     'Nenhum jogo simultâneo disponível.',
-                    style: TextStyle(color: Colors.white70, fontSize: 12),
+                    style: TextStyle(color: Color(0xFF5A4A7A), fontSize: 12),
                   ),
                 ),
               for (final m in matches) _buildSimultaneousMatchItem(m),
               const SizedBox(height: 8),
               TextButton.icon(
                 onPressed: _showStatisticsSheet,
-                icon: const Icon(Icons.bar_chart, color: Color(0xFFFF6D1A)),
+                icon: const Icon(Icons.bar_chart, color: Color(0xFF9C6ADE)),
                 label: const Text(
                   'Estatísticas',
-                  style: TextStyle(color: Colors.white),
+                  style: TextStyle(color: Color(0xFF2D1B4E)),
                 ),
               ),
             ],
@@ -1393,10 +1391,10 @@ class _PlayerScreenState extends State<PlayerScreen> {
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(
-          color: const Color(0xFF16110D).withValues(alpha: 0.85),
+          color: const Color(0xFFFFFFFF).withValues(alpha: 0.85),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: hasChannel ? Color(0xFFFF6D1A) : Colors.white12,
+            color: hasChannel ? Color(0xFF9C6ADE) : Colors.white12,
             width: 1,
           ),
         ),
@@ -1430,7 +1428,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                              color: Colors.white, fontSize: 11),
+                              color: Color(0xFF2D1B4E), fontSize: 11),
                         ),
                       ),
                       const SizedBox(width: 4),
@@ -1438,7 +1436,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                         score,
                         style: TextStyle(
                           color:
-                              m.isLive ? const Color(0xFFFF6D1A) : Colors.white,
+                              m.isLive ? const Color(0xFF9C6ADE) : Color(0xFF2D1B4E),
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
                         ),
@@ -1451,7 +1449,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                           overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.right,
                           style: const TextStyle(
-                              color: Colors.white, fontSize: 11),
+                              color: Color(0xFF2D1B4E), fontSize: 11),
                         ),
                       ),
                       const SizedBox(width: 4),
@@ -1472,7 +1470,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                              color: Colors.white70, fontSize: 10),
+                              color: Color(0xFF5A4A7A), fontSize: 10),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -1488,7 +1486,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                       if (hasChannel) ...[
                         const Spacer(),
                         const Icon(Icons.play_arrow,
-                            color: Color(0xFFFF6D1A), size: 14),
+                            color: Color(0xFF9C6ADE), size: 14),
                       ],
                     ],
                   ),
@@ -1603,7 +1601,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                       children: [
                         Icon(
                           _seekFeedbackIcon ?? Icons.play_arrow,
-                          color: Colors.white,
+                          color: Color(0xFF2D1B4E),
                           size: 40,
                         ),
                         if (_seekFeedbackText != null) ...[
@@ -1611,7 +1609,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                           Text(
                             _seekFeedbackText!,
                             style: const TextStyle(
-                              color: Colors.white,
+                              color: Color(0xFF2D1B4E),
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                             ),
@@ -1639,6 +1637,8 @@ class _PlayerScreenState extends State<PlayerScreen> {
     );
   }
 }
+
+
 
 
 

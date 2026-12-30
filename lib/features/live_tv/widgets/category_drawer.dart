@@ -15,7 +15,7 @@ class CategoryDrawer extends StatelessWidget {
   });
 
   static const _palette = [
-    Color(0xFFFF6D1A),
+    Color(0xFF9C6ADE),
     Color(0xFFE91E63),
     Color(0xFF9C27B0),
     Color(0xFF3F51B5),
@@ -28,7 +28,7 @@ class CategoryDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Drawer(
-      backgroundColor: const Color(0xFF16110D),
+      backgroundColor: const Color(0xFFFFFFFF),
       child: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -37,12 +37,12 @@ class CategoryDrawer extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 20, 16, 12),
               child: const Row(
                 children: [
-                  Icon(Icons.live_tv, color: Color(0xFFFF6D1A), size: 22),
+                  Icon(Icons.live_tv, color: Color(0xFF9C6ADE), size: 22),
                   SizedBox(width: 8),
                   Text(
                     'Categorias',
                     style: TextStyle(
-                      color: Color(0xFFF5F1EA),
+                      color: Color(0xFF2D1B4E),
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
@@ -50,12 +50,12 @@ class CategoryDrawer extends StatelessWidget {
                 ],
               ),
             ),
-            const Divider(color: Color(0xFF2A211C), height: 1),
+            const Divider(color: Color(0xFFD8C7F0), height: 1),
             Expanded(
               child: loading
                   ? const Center(
                       child: CircularProgressIndicator(
-                        color: Color(0xFFFF6D1A),
+                        color: Color(0xFF9C6ADE),
                       ),
                     )
                   : ListView.builder(
@@ -74,7 +74,7 @@ class CategoryDrawer extends StatelessWidget {
                           child: Material(
                             color: isSel
                                 ? color.withValues(alpha: 0.18)
-                                : const Color(0xFF211A15),
+                                : const Color(0xFFEDE4FA),
                             borderRadius: BorderRadius.circular(10),
                             child: InkWell(
                               borderRadius: BorderRadius.circular(10),
@@ -91,7 +91,7 @@ class CategoryDrawer extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(10),
                                   border: Border.all(
                                     color:
-                                        isSel ? color : const Color(0xFF2A211C),
+                                        isSel ? color : const Color(0xFFD8C7F0),
                                     width: isSel ? 1.5 : 1,
                                   ),
                                 ),
@@ -113,8 +113,8 @@ class CategoryDrawer extends StatelessWidget {
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
                                           color: isSel
-                                              ? const Color(0xFFF5F1EA)
-                                              : const Color(0xFFB9A995),
+                                              ? const Color(0xFF2D1B4E)
+                                              : const Color(0xFF5A4A7A),
                                           fontSize: 13,
                                           fontWeight: isSel
                                               ? FontWeight.w600
@@ -137,4 +137,6 @@ class CategoryDrawer extends StatelessWidget {
     );
   }
 }
+
+
 

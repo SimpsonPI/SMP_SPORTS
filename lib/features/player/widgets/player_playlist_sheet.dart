@@ -69,7 +69,7 @@ class _PlayerPlaylistSheetState extends State<PlayerPlaylistSheet> {
                 child: Text(
                   'Canais da Categoria',
                   style: TextStyle(
-                    color: Color(0xFFF5F1EA),
+                    color: Color(0xFF2D1B4E),
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                   ),
@@ -95,14 +95,14 @@ class _PlayerPlaylistSheetState extends State<PlayerPlaylistSheet> {
                           ch['stream_icon'] ?? '',
                           width: 40,
                           errorBuilder: (_, __, ___) =>
-                              const Icon(Icons.tv, color: Color(0xFF7C6E61)),
+                              const Icon(Icons.tv, color: Color(0xFF8A7AAE)),
                         ),
                         title: Text(
                           ch['name'] ?? '',
                           style: TextStyle(
                             color: isCurrent
-                                ? const Color(0xFFFF8A00)
-                                : const Color(0xFFF5F1EA),
+                                ? const Color(0xFFB794F6)
+                                : const Color(0xFF2D1B4E),
                           ),
                         ),
                         isThreeLine: program != null,
@@ -121,7 +121,7 @@ class _PlayerPlaylistSheetState extends State<PlayerPlaylistSheet> {
                                       program.title,
                                       overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
-                                          color: Colors.white70, fontSize: 12),
+                                          color: Color(0xFF5A4A7A), fontSize: 12),
                                     ),
                                   ),
                                 ],
@@ -141,3 +141,5 @@ class _PlayerPlaylistSheetState extends State<PlayerPlaylistSheet> {
     );
   }
 }
+
+

@@ -40,9 +40,9 @@ class ContinueWatchingRow extends StatelessWidget {
                         item.imageUrl!,
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) => const Icon(Icons.movie,
-                            color: Colors.white54, size: 48),
+                            color: Color(0xFF8A7AAE), size: 48),
                       )
-                    : const Icon(Icons.movie, color: Colors.white54, size: 48),
+                    : const Icon(Icons.movie, color: Color(0xFF8A7AAE), size: 48),
               );
             },
           ),
@@ -51,4 +51,6 @@ class ContinueWatchingRow extends StatelessWidget {
     );
   }
 }
+
+
 

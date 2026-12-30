@@ -30,7 +30,7 @@ class _FocusableCardState extends State<FocusableCard> {
 
   @override
   Widget build(BuildContext context) {
-    const orange = Color(0xFFFF6D1A);
+    const orange = Color(0xFF9C6ADE);
     return Focus(
       onFocusChange: (f) => setState(() => _focused = f),
       child: GestureDetector(
@@ -84,7 +84,7 @@ class _FocusableCardState extends State<FocusableCard> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                color: Colors.white,
+                                color: Color(0xFF2D1B4E),
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -95,7 +95,7 @@ class _FocusableCardState extends State<FocusableCard> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                color: Colors.white70,
+                                color: Color(0xFF5A4A7A),
                                 fontSize: 10,
                               ),
                             ),
@@ -111,4 +111,6 @@ class _FocusableCardState extends State<FocusableCard> {
     );
   }
 }
+
+
 

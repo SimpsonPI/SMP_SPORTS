@@ -63,13 +63,13 @@ class OpenChannelsRow extends StatelessWidget {
                       fit: BoxFit.contain,
                       errorBuilder: (_, __, ___) => const Icon(
                         Icons.live_tv,
-                        color: Colors.white54,
+                        color: Color(0xFF8A7AAE),
                         size: 38,
                       ),
                     )
                   : const Icon(
                       Icons.live_tv,
-                      color: Colors.white54,
+                      color: Color(0xFF8A7AAE),
                       size: 38,
                     ),
             );
@@ -79,4 +79,6 @@ class OpenChannelsRow extends StatelessWidget {
     );
   }
 }
+
+
 

@@ -33,13 +33,14 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _loading = true;
 
   static const Map<String, String> _leagueLogos = {
-    'bra.1': 'https://a.espncdn.com/i/leaguelogos/soccer/500/85.png',
-    'eng.1': 'https://a.espncdn.com/i/leaguelogos/soccer/500/23.png',
-    'esp.1': 'https://a.espncdn.com/i/leaguelogos/soccer/500/15.png',
-    'ita.1': 'https://a.espncdn.com/i/leaguelogos/soccer/500/12.png',
-    'ger.1': 'https://a.espncdn.com/i/leaguelogos/soccer/500/10.png',
-    'fra.1': 'https://a.espncdn.com/i/leaguelogos/soccer/500/9.png',
-    'uefa.champions': 'https://a.espncdn.com/i/leaguelogos/soccer/500/2.png',
+    'Brasileirão Série A': 'assets/images/leagues/brasileirao.png',
+    'Bundesliga': 'assets/images/leagues/bundesliga.png',
+    'Champions League': 'assets/images/leagues/champions.png',
+    'Europa League': 'assets/images/leagues/europa.png',
+    'La Liga': 'assets/images/leagues/laliga.png',
+    'Ligue 1': 'assets/images/leagues/ligue1.png',
+    'Premier League': 'assets/images/leagues/premier.png',
+    'Serie A': 'assets/images/leagues/seriea.png',
   };
 
   @override
@@ -74,11 +75,11 @@ class _HomeScreenState extends State<HomeScreen> {
         _categories = liveCats;
         _loading = false;
       });
-      _loadHighlights();
+      // _loadHighlights(); // desligado (trava)
     } catch (_) {
       if (!mounted) return;
       setState(() => _loading = false);
-      _loadHighlights();
+      // _loadHighlights(); // desligado (trava)
     }
   }
 
@@ -91,20 +92,28 @@ class _HomeScreenState extends State<HomeScreen> {
       );
       final byGroup = await repo.fetchMatches();
       final highlights = <HomeItem>[];
+      final seen = <String>{};
       byGroup.forEach((group, matches) {
         if (matches.isEmpty) return;
         final m = matches.first;
+        final league = m.groupName
+            .replaceAll(RegExp(r'[^\w\sÀ-ÿ]'), ' ')
+            .replaceAll('Hoje', '')
+            .replaceAll('Próximos', '')
+            .trim();
+        if (league.isEmpty || seen.contains(league)) return;
+        seen.add(league);
         highlights.add(HomeItem(
-          id: group,
-          title: group,
+          id: league,
+          title: league,
           subtitle: m.isLive ? 'AO VIVO' : m.time,
-          imageUrl: _leagueLogos[m.leagueSlug] ?? '',
+          imageUrl: _leagueLogos[league] ?? '',
           type: 'championship',
           streamUrl: null,
         ));
       });
       if (!mounted) return;
-      setState(() => _championshipHighlights = highlights.take(8).toList());
+      setState(() => _championshipHighlights = highlights.take(4).toList());
     } catch (_) {}
   }
 
@@ -131,11 +140,11 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF070503),
+      backgroundColor: const Color(0xFFF3EAFB),
       body: SafeArea(
         child: _loading
             ? const Center(
-                child: CircularProgressIndicator(color: Color(0xFFFF6D1A)),
+                child: CircularProgressIndicator(color: Color(0xFF9C6ADE)),
               )
             : ListView(
                 padding: const EdgeInsets.only(bottom: 24),
@@ -162,3 +171,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
+
+
+
+

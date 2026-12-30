@@ -45,10 +45,10 @@ class _EpgScreenState extends State<EpgScreen> {
   final ScrollController _channelScrollController = ScrollController();
   final ScrollController _programScrollController = ScrollController();
   final ScrollController _timelineScrollController = ScrollController();
-  final Color bg = const Color(0xFF070503);
-  final Color panel = const Color(0xFF16110D);
-  final Color card = const Color(0xFF211A15);
-  final Color orange = const Color(0xFFFF6D1A);
+  final Color bg = const Color(0xFFF3EAFB);
+  final Color panel = const Color(0xFFFFFFFF);
+  final Color card = const Color(0xFFEDE4FA);
+  final Color orange = const Color(0xFF9C6ADE);
   late DateTime _now;
   late DateTime _timelineStart;
   Timer? _clockTimer;
@@ -283,7 +283,7 @@ class _EpgScreenState extends State<EpgScreen> {
     final baseKey = channel['baseKey']?.toString() ?? '';
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF16110D),
+      backgroundColor: const Color(0xFFFFFFFF),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -301,8 +301,8 @@ class _EpgScreenState extends State<EpgScreen> {
                         : Icons.radio_button_off,
                     color: version['stream_id']?.toString() ==
                             channel['stream_id']?.toString()
-                        ? const Color(0xFFFF6D1A)
-                        : const Color(0xFF7C6E61),
+                        ? const Color(0xFF9C6ADE)
+                        : const Color(0xFF8A7AAE),
                   ),
                   title: const Row(
             children: [
@@ -310,7 +310,7 @@ class _EpgScreenState extends State<EpgScreen> {
               Text(
                 'GUIA',
                 style: TextStyle(
-                  color: Color(0xFFFF6D1A),
+                  color: Color(0xFF9C6ADE),
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.8,
@@ -321,7 +321,7 @@ class _EpgScreenState extends State<EpgScreen> {
                   selected: version['stream_id']?.toString() ==
                       channel['stream_id']?.toString(),
                   selectedTileColor:
-                      const Color(0xFFFF8A00).withValues(alpha: 0.12),
+                      const Color(0xFFB794F6).withValues(alpha: 0.12),
                   onTap: () async {
                     final streamId = version['stream_id']?.toString() ?? '';
                     await ChannelResolutionService.saveChoice(
@@ -370,10 +370,10 @@ class _EpgScreenState extends State<EpgScreen> {
       width: columnWidth,
       padding: const EdgeInsets.symmetric(horizontal: 8),
       decoration: const BoxDecoration(
-        color: Color(0xFF16110D),
+        color: Color(0xFFFFFFFF),
         border: Border(
-          bottom: BorderSide(color: Color(0xFF2A211C)),
-          right: BorderSide(color: Color(0xFF2A211C)),
+          bottom: BorderSide(color: Color(0xFFD8C7F0)),
+          right: BorderSide(color: Color(0xFFD8C7F0)),
         ),
       ),
       child: Row(
@@ -386,7 +386,7 @@ class _EpgScreenState extends State<EpgScreen> {
               fit: BoxFit.contain,
               errorBuilder: (_, __, ___) => const Icon(
                 Icons.tv,
-                color: Color(0xFF7C6E61),
+                color: Color(0xFF8A7AAE),
               ),
             ),
           ),
@@ -397,7 +397,7 @@ class _EpgScreenState extends State<EpgScreen> {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                color: Color(0xFFF5F1EA),
+                color: Color(0xFF2D1B4E),
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
               ),
@@ -417,7 +417,7 @@ class _EpgScreenState extends State<EpgScreen> {
                 visualDensity: VisualDensity.compact,
                 icon: const Icon(
                   Icons.hd_outlined,
-                  color: Color(0xFFB9A995),
+                  color: Color(0xFF5A4A7A),
                   size: 20,
                 ),
                 onPressed: () => _showChannelVersions(context, channel),
@@ -439,16 +439,16 @@ class _EpgScreenState extends State<EpgScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 8),
             alignment: Alignment.centerLeft,
             decoration: const BoxDecoration(
-              color: Color(0xFF16110D),
+              color: Color(0xFFFFFFFF),
               border: Border(
-                bottom: BorderSide(color: Color(0xFF2A211C)),
-                right: BorderSide(color: Color(0xFF2A211C)),
+                bottom: BorderSide(color: Color(0xFFD8C7F0)),
+                right: BorderSide(color: Color(0xFFD8C7F0)),
               ),
             ),
             child: Text(
               _formatHour(hour),
               style: const TextStyle(
-                color: Color(0xFFB9A995),
+                color: Color(0xFF5A4A7A),
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
               ),
@@ -466,9 +466,9 @@ class _EpgScreenState extends State<EpgScreen> {
       height: _channelRowHeight,
       child: DecoratedBox(
         decoration: const BoxDecoration(
-          color: Color(0xFF070503),
+          color: Color(0xFFF3EAFB),
           border: Border(
-            bottom: BorderSide(color: Color(0xFF2A211C)),
+            bottom: BorderSide(color: Color(0xFFD8C7F0)),
           ),
         ),
         child: Stack(
@@ -484,7 +484,7 @@ class _EpgScreenState extends State<EpgScreen> {
                       alignment: Alignment.centerRight,
                       child: Container(
                         width: 1,
-                        color: const Color(0xFF2A211C),
+                        color: const Color(0xFFD8C7F0),
                       ),
                     ),
                   ),
@@ -524,11 +524,11 @@ class _EpgScreenState extends State<EpgScreen> {
       bottom: 4,
       width: durationWidth - inset * 2,
       child: Material(
-        color: isCurrent ? const Color(0xFF2A211C) : card,
+        color: isCurrent ? const Color(0xFFD8C7F0) : card,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(6),
           side: BorderSide(
-            color: isCurrent ? orange : const Color(0xFF2A211C),
+            color: isCurrent ? orange : const Color(0xFFD8C7F0),
           ),
         ),
         clipBehavior: Clip.antiAlias,
@@ -547,7 +547,7 @@ class _EpgScreenState extends State<EpgScreen> {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      color: Color(0xFFF5F1EA),
+                      color: Color(0xFF2D1B4E),
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
                     ),
@@ -558,7 +558,7 @@ class _EpgScreenState extends State<EpgScreen> {
                     maxLines: 1,
                     overflow: TextOverflow.clip,
                     style: const TextStyle(
-                      color: Color(0xFFB9A995),
+                      color: Color(0xFF5A4A7A),
                       fontSize: 10,
                     ),
                   ),
@@ -605,16 +605,16 @@ class _EpgScreenState extends State<EpgScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 8),
       alignment: Alignment.centerLeft,
       decoration: const BoxDecoration(
-        color: Color(0xFF16110D),
+        color: Color(0xFFFFFFFF),
         border: Border(
-          bottom: BorderSide(color: Color(0xFF2A211C)),
-          right: BorderSide(color: Color(0xFF2A211C)),
+          bottom: BorderSide(color: Color(0xFFD8C7F0)),
+          right: BorderSide(color: Color(0xFFD8C7F0)),
         ),
       ),
       child: const Text(
         'CANAIS',
         style: TextStyle(
-          color: Color(0xFFB9A995),
+          color: Color(0xFF5A4A7A),
           fontSize: 11,
           fontWeight: FontWeight.bold,
         ),
@@ -628,14 +628,14 @@ class _EpgScreenState extends State<EpgScreen> {
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF070503),
+        backgroundColor: const Color(0xFFF3EAFB),
         title: const Row(
             children: [
               SizedBox(width: 4),
               Text(
                 'GUIA',
                 style: TextStyle(
-                  color: Color(0xFFFF6D1A),
+                  color: Color(0xFF9C6ADE),
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.8,
@@ -649,12 +649,12 @@ class _EpgScreenState extends State<EpgScreen> {
           children: [
             Text(
               channel['name']?.toString() ?? '',
-              style: const TextStyle(color: Color(0xFFB9A995)),
+              style: const TextStyle(color: Color(0xFF5A4A7A)),
             ),
             const SizedBox(height: 8),
             Text(
               'HorÃ¡rio local: ${_formatHour(start)} - ${_formatHour(stop)}',
-              style: const TextStyle(color: Color(0xFFF5F1EA)),
+              style: const TextStyle(color: Color(0xFF2D1B4E)),
             ),
           ],
         ),
@@ -663,7 +663,7 @@ class _EpgScreenState extends State<EpgScreen> {
             onPressed: () => Navigator.pop(context),
             child: const Text(
               'Fechar',
-              style: TextStyle(color: Color(0xFFFF8A00)),
+              style: TextStyle(color: Color(0xFFB794F6)),
             ),
           ),
         ],
@@ -681,7 +681,7 @@ class _EpgScreenState extends State<EpgScreen> {
     return Scaffold(
       backgroundColor: bg,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF070503),
+        backgroundColor: const Color(0xFFF3EAFB),
         iconTheme: IconThemeData(color: orange),
         title: const Row(
           children: [
@@ -689,7 +689,7 @@ class _EpgScreenState extends State<EpgScreen> {
             Text(
               'GUIA',
               style: TextStyle(
-                color: Color(0xFFFF6D1A),
+                color: Color(0xFF9C6ADE),
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 0.8,
@@ -721,14 +721,14 @@ class _EpgScreenState extends State<EpgScreen> {
                           cat['category_name'] ?? '',
                           style: TextStyle(
                             color: isSelected
-                                ? const Color(0xFFF5F1EA)
-                                : const Color(0xFFB9A995),
+                                ? const Color(0xFF2D1B4E)
+                                : const Color(0xFF5A4A7A),
                             fontSize: 12,
                           ),
                         ),
                         selected: isSelected,
                         selectedColor: orange,
-                        backgroundColor: const Color(0xFF070503),
+                        backgroundColor: const Color(0xFFF3EAFB),
                         showCheckmark: false,
                         onSelected: (_) => selectCategory(),
                       ),
@@ -820,7 +820,7 @@ class _EpgScreenState extends State<EpgScreen> {
                                           child: const Text(
                                             'AGORA',
                                             style: TextStyle(
-                                              color: Colors.white,
+                                              color: Color(0xFF2D1B4E),
                                               fontSize: 9,
                                               fontWeight: FontWeight.bold,
                                             ),
@@ -842,6 +842,8 @@ class _EpgScreenState extends State<EpgScreen> {
     );
   }
 }
+
+
 
 
 

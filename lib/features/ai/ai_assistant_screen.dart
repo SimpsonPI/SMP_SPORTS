@@ -196,16 +196,16 @@ Regras obrigatÃ³rias:
           margin: const EdgeInsets.only(bottom: 6),
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: const Color(0xFF211A15),
+            color: const Color(0xFFEDE4FA),
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: const Color(0xFFFF8A00).withOpacity(0.4)),
+            border: Border.all(color: const Color(0xFFB794F6).withOpacity(0.4)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(matchPart,
                   style: const TextStyle(
-                      color: Color(0xFFF5F1EA),
+                      color: Color(0xFF2D1B4E),
                       fontWeight: FontWeight.bold,
                       fontSize: 14)),
               const SizedBox(height: 4),
@@ -214,16 +214,16 @@ Regras obrigatÃ³rias:
                   Icon(Icons.tv,
                       size: 14,
                       color: isMissing
-                          ? const Color(0xFF7C6E61)
-                          : const Color(0xFFFF8A00)),
+                          ? const Color(0xFF8A7AAE)
+                          : const Color(0xFFB794F6)),
                   const SizedBox(width: 4),
                   Expanded(
                     child: Text(
                       isMissing ? 'Canal nÃ£o informado' : channelPart,
                       style: TextStyle(
                           color: isMissing
-                              ? const Color(0xFF7C6E61)
-                              : const Color(0xFFFF8A00),
+                              ? const Color(0xFF8A7AAE)
+                              : const Color(0xFFB794F6),
                           fontSize: 12,
                           fontWeight: FontWeight.w600),
                     ),
@@ -237,14 +237,14 @@ Regras obrigatÃ³rias:
         children.add(Padding(
           padding: const EdgeInsets.only(bottom: 4),
           child: Text(line,
-              style: const TextStyle(color: Color(0xFFF5F1EA), fontSize: 14)),
+              style: const TextStyle(color: Color(0xFF2D1B4E), fontSize: 14)),
         ));
       }
     }
 
     if (children.isEmpty) {
       return Text(text,
-          style: const TextStyle(color: Color(0xFFF5F1EA), fontSize: 15));
+          style: const TextStyle(color: Color(0xFF2D1B4E), fontSize: 15));
     }
     return Column(
         crossAxisAlignment: CrossAxisAlignment.start, children: children);
@@ -252,9 +252,9 @@ Regras obrigatÃ³rias:
 
   @override
   Widget build(BuildContext context) {
-    final bg = const Color(0xFF070503);
-    final panel = const Color(0xFF16110D);
-    final orange = const Color(0xFFFF6D1A);
+    final bg = const Color(0xFFF3EAFB);
+    final panel = const Color(0xFFFFFFFF);
+    final orange = const Color(0xFF9C6ADE);
 
     return Scaffold(
       backgroundColor: bg,
@@ -263,9 +263,9 @@ Regras obrigatÃ³rias:
         iconTheme: IconThemeData(color: orange),
         title: const Row(
           children: [
-            Icon(Icons.auto_awesome, color: Color(0xFFFF8A00)),
+            Icon(Icons.auto_awesome, color: Color(0xFFB794F6)),
             SizedBox(width: 8),
-            Text('Assistente SMP', style: TextStyle(color: Color(0xFFF5F1EA))),
+            Text('Assistente SMP', style: TextStyle(color: Color(0xFF2D1B4E))),
           ],
         ),
       ),
@@ -302,7 +302,7 @@ Regras obrigatÃ³rias:
                           ? _buildAiContent(msg['text']!)
                           : Text(msg['text']!,
                               style: const TextStyle(
-                                  color: Color(0xFFF5F1EA), fontSize: 15)),
+                                  color: Color(0xFF2D1B4E), fontSize: 15)),
                     ),
                   ),
                 );
@@ -322,7 +322,7 @@ Regras obrigatÃ³rias:
                           color: orange, strokeWidth: 2)),
                   const SizedBox(width: 8),
                   const Text('Buscando jogos...',
-                      style: TextStyle(color: Color(0xFFB9A995))),
+                      style: TextStyle(color: Color(0xFF5A4A7A))),
                 ],
               ),
             ),
@@ -334,13 +334,13 @@ Regras obrigatÃ³rias:
                 Expanded(
                   child: TextField(
                     controller: _controller,
-                    style: const TextStyle(color: Color(0xFFF5F1EA)),
+                    style: const TextStyle(color: Color(0xFF2D1B4E)),
                     onSubmitted: (_) => _sendMessage(),
                     decoration: InputDecoration(
                       hintText: 'Ex: Onde passa o jogo do Flamengo?',
-                      hintStyle: const TextStyle(color: Color(0xFF7C6E61)),
+                      hintStyle: const TextStyle(color: Color(0xFF8A7AAE)),
                       filled: true,
-                      fillColor: const Color(0xFF211A15),
+                      fillColor: const Color(0xFFEDE4FA),
                       border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(30),
                           borderSide: BorderSide.none),
@@ -354,7 +354,7 @@ Regras obrigatÃ³rias:
                   backgroundColor: orange,
                   child: IconButton(
                     icon: const Icon(Icons.send,
-                        color: Color(0xFFF5F1EA), size: 20),
+                        color: Color(0xFF2D1B4E), size: 20),
                     onPressed: _isLoading ? null : _sendMessage,
                   ),
                 ),
@@ -366,5 +366,7 @@ Regras obrigatÃ³rias:
     );
   }
 }
+
+
 
 

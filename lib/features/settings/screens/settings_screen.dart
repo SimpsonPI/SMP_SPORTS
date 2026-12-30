@@ -26,7 +26,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   final m3uController = TextEditingController();
 
   String _loginType = 'xtream';
-  final Color orange = const Color(0xFFFF6D1A);
+  final Color orange = const Color(0xFF9C6ADE);
   bool _isLoading = false;
   bool _hasCredentials = false;
   bool _unlocked = false;
@@ -64,18 +64,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF16110D),
+        backgroundColor: const Color(0xFFFFFFFF),
         title: const Text('PIN do Controle dos Pais',
-            style: TextStyle(color: Colors.white)),
+            style: TextStyle(color: Color(0xFF2D1B4E))),
         content: TextField(
           controller: controller,
           obscureText: true,
           keyboardType: TextInputType.number,
           maxLength: 4,
-          style: const TextStyle(color: Colors.white),
+          style: const TextStyle(color: Color(0xFF2D1B4E)),
           decoration: const InputDecoration(
             labelText: 'Digite o PIN',
-            labelStyle: TextStyle(color: Colors.white70),
+            labelStyle: TextStyle(color: Color(0xFF5A4A7A)),
           ),
         ),
         actions: [
@@ -143,10 +143,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
       builder: (ctx) => AlertDialog(
         backgroundColor: const Color(0xFF552700),
         title: const Text('Trocar de conta',
-            style: TextStyle(color: Colors.white)),
+            style: TextStyle(color: Color(0xFF2D1B4E))),
         content: const Text(
           'Tem certeza? As credenciais atuais serÃ£o apagadas. VocÃª precisarÃ¡ digitar as novas credenciais de IPTV.',
-          style: TextStyle(color: Colors.white70),
+          style: TextStyle(color: Color(0xFF5A4A7A)),
         ),
         actions: [
           TextButton(
@@ -156,7 +156,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.redAccent,
-              foregroundColor: Colors.white,
+              foregroundColor: Color(0xFF2D1B4E),
             ),
             onPressed: () => Navigator.pop(ctx, true),
             child: const Text('Apagar e trocar'),
@@ -186,17 +186,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF070503),
+      backgroundColor: const Color(0xFFF3EAFB),
       appBar: AppBar(
-        backgroundColor: const Color(0xFF070503),
-        iconTheme: const IconThemeData(color: Color(0xFFFF8A00)),
+        backgroundColor: const Color(0xFFF3EAFB),
+        iconTheme: const IconThemeData(color: Color(0xFFB794F6)),
         title: const Row(
           children: [
             SizedBox(width: 4),
             Text(
               'AJUSTES',
               style: TextStyle(
-                color: Color(0xFFFF6D1A),
+                color: Color(0xFF9C6ADE),
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 0.8,
@@ -214,11 +214,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
               child: Column(
                 children: [
                   const Icon(Icons.lock_outline,
-                      size: 64, color: Color(0xFFFF6D1A)),
+                      size: 64, color: Color(0xFF9C6ADE)),
                   const SizedBox(height: 16),
                   const Text(
                     'Dados protegidos por PIN',
-                    style: TextStyle(color: Colors.white70, fontSize: 16),
+                    style: TextStyle(color: Color(0xFF5A4A7A), fontSize: 16),
                   ),
                   const SizedBox(height: 16),
                   ElevatedButton.icon(
@@ -262,24 +262,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
             if (_loginType == 'xtream') ...[
               TextField(
                   controller: serverController,
-                  style: const TextStyle(color: Color(0xFFF5F1EA)),
+                  style: const TextStyle(color: Color(0xFF2D1B4E)),
                   decoration:
                       _inputDeco('Servidor (URL)', 'http://servidor.com')),
               const SizedBox(height: 12),
               TextField(
                   controller: userController,
-                  style: const TextStyle(color: Color(0xFFF5F1EA)),
+                  style: const TextStyle(color: Color(0xFF2D1B4E)),
                   decoration: _inputDeco('UsuÃ¡rio', '')),
               const SizedBox(height: 12),
               TextField(
                   controller: passwordController,
                   obscureText: true,
-                  style: const TextStyle(color: Color(0xFFF5F1EA)),
+                  style: const TextStyle(color: Color(0xFF2D1B4E)),
                   decoration: _inputDeco('Senha', '')),
             ] else ...[
               TextField(
                   controller: m3uController,
-                  style: const TextStyle(color: Color(0xFFF5F1EA)),
+                  style: const TextStyle(color: Color(0xFF2D1B4E)),
                   decoration: _inputDeco(
                       'Link M3U', 'http://servidor.com/get.php?...')),
             ],
@@ -292,10 +292,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
                       backgroundColor: orange,
-                      foregroundColor: const Color(0xFFF5F1EA)),
+                      foregroundColor: const Color(0xFF2D1B4E)),
                   onPressed: _isLoading ? null : _salvar,
                   child: _isLoading
-                      ? const CircularProgressIndicator(color: Colors.white)
+                      ? const CircularProgressIndicator(color: Color(0xFF2D1B4E))
                       : const Text('SALVAR E CONECTAR',
                           style: TextStyle(fontWeight: FontWeight.bold)),
                 ),
@@ -325,10 +325,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ],
             const SizedBox(height: 32),
-            const Divider(color: Color(0xFF2A211C)),
+            const Divider(color: Color(0xFFD8C7F0)),
             const SizedBox(height: 16),
             Card(
-              color: const Color(0xFF16110D),
+              color: const Color(0xFFFFFFFF),
               child: TvFocusable(
                 onTap: () => Navigator.push(
                   context,
@@ -338,9 +338,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 child: ListTile(
                   leading: Icon(Icons.lock, color: orange),
                   title: const Text('Controle dos Pais',
-                      style: TextStyle(color: Color(0xFFF5F1EA))),
+                      style: TextStyle(color: Color(0xFF2D1B4E))),
                   trailing:
-                      const Icon(Icons.chevron_right, color: Color(0xFF7C6E61)),
+                      const Icon(Icons.chevron_right, color: Color(0xFF8A7AAE)),
                   onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -358,13 +358,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return InputDecoration(
       labelText: label,
       hintText: hint,
-      hintStyle: const TextStyle(color: Color(0xFF7C6E61)),
-      labelStyle: const TextStyle(color: Color(0xFFB9A995)),
+      hintStyle: const TextStyle(color: Color(0xFF8A7AAE)),
+      labelStyle: const TextStyle(color: Color(0xFF5A4A7A)),
       filled: true,
-      fillColor: const Color(0xFF211A15),
+      fillColor: const Color(0xFFEDE4FA),
       border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
     );
   }
 }
+
+
 

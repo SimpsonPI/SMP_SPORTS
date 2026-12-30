@@ -54,9 +54,9 @@ class PlayerControls extends StatelessWidget {
             if (isLive && onResolutionTap != null)
               ListTile(
                 leading:
-                    const Icon(Icons.hd_outlined, color: Color(0xFFFF6D1A)),
-                title: const Text('ResoluÃ§Ã£o (FHD/HD)',
-                    style: TextStyle(color: Color(0xFFF5F1EA))),
+                    const Icon(Icons.hd_outlined, color: Color(0xFF9C6ADE)),
+                title: const Text('Resolução (FHD/HD)',
+                    style: TextStyle(color: Colors.white)),
                 onTap: () {
                   Navigator.pop(context);
                   onResolutionTap!();
@@ -66,9 +66,9 @@ class PlayerControls extends StatelessWidget {
             if (onBrightnessTap != null)
               ListTile(
                 leading:
-                    const Icon(Icons.brightness_6, color: Color(0xFFFF6D1A)),
+                    const Icon(Icons.brightness_6, color: Color(0xFF9C6ADE)),
                 title: const Text('Brilho',
-                    style: TextStyle(color: Color(0xFFF5F1EA))),
+                    style: TextStyle(color: Colors.white)),
                 onTap: () {
                   Navigator.pop(context);
                   onBrightnessTap!();
@@ -94,11 +94,11 @@ class PlayerControls extends StatelessWidget {
         top: false,
         child: Container(
           padding: const EdgeInsets.all(20),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.bottomCenter,
               end: Alignment.topCenter,
-              colors: [Colors.black87, Colors.transparent],
+              colors: [Colors.black, Colors.black.withValues(alpha: 0.75), Colors.transparent],
             ),
           ),
           child: Column(
@@ -115,8 +115,8 @@ class PlayerControls extends StatelessWidget {
                     Expanded(
                       child: SliderTheme(
                         data: SliderTheme.of(context).copyWith(
-                          activeTrackColor: const Color(0xFFFF6D1A),
-                          thumbColor: const Color(0xFFFF8A00),
+                          activeTrackColor: const Color(0xFF9C6ADE),
+                          thumbColor: const Color(0xFFB794F6),
                         ),
                         child: Slider(
                           value: currentPosition.clamp(0.0, maxMs),
@@ -159,7 +159,7 @@ class PlayerControls extends StatelessWidget {
                           isPlaying
                               ? Icons.pause_circle_filled
                               : Icons.play_circle_filled,
-                          color: const Color(0xFFFF6D1A),
+                          color: const Color(0xFF9C6ADE),
                           size: 60,
                         ),
                         onPressed: onPlayPause,
@@ -191,7 +191,7 @@ class PlayerControls extends StatelessWidget {
                           isPlaying
                               ? Icons.pause_circle_filled
                               : Icons.play_circle_filled,
-                          color: const Color(0xFFFF6D1A),
+                          color: const Color(0xFF9C6ADE),
                           size: 60,
                         ),
                         onPressed: onPlayPause,
@@ -230,7 +230,7 @@ class PlayerControls extends StatelessWidget {
                         child: IconButton(
                           icon: const Icon(Icons.hd_outlined,
                               color: Colors.white),
-                          tooltip: 'ResoluÃ§Ã£o',
+                          tooltip: 'Resolução',
                           onPressed: onResolutionTap,
                         ),
                       ),
@@ -252,4 +252,6 @@ class PlayerControls extends StatelessWidget {
     );
   }
 }
+
+
 

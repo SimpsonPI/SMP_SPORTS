@@ -60,7 +60,7 @@ class MoviesCarousel extends StatelessWidget {
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              color: Color(0xFFF5F1EA),
+                              color: Color(0xFF2D1B4E),
                               fontSize: 10,
                               fontWeight: FontWeight.w600,
                             ),
@@ -71,7 +71,7 @@ class MoviesCarousel extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              color: Color(0xFFB9A995),
+                              color: Color(0xFF5A4A7A),
                               fontSize: 9,
                             ),
                           ),
@@ -81,9 +81,9 @@ class MoviesCarousel extends StatelessWidget {
                             child: LinearProgressIndicator(
                               value: progress.clamp(0.0, 1.0).toDouble(),
                               minHeight: 2,
-                              backgroundColor: const Color(0xFF2A211C),
+                              backgroundColor: const Color(0xFFD8C7F0),
                               valueColor: const AlwaysStoppedAnimation<Color>(
-                                Color(0xFFFF6D1A),
+                                Color(0xFF9C6ADE),
                               ),
                             ),
                           ),
@@ -117,7 +117,7 @@ class MoviesCarousel extends StatelessWidget {
     if (channelLogo.isNotEmpty) {
       return Container(
         decoration: const BoxDecoration(
-          color: Color(0xFF16110D),
+          color: Color(0xFFFFFFFF),
         ),
         child: Image.network(
           channelLogo,
@@ -135,13 +135,15 @@ class MoviesCarousel extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF211A15), Color(0xFF16110D)],
+          colors: [Color(0xFFEDE4FA), Color(0xFFFFFFFF)],
         ),
       ),
       child: const Center(
-        child: Icon(Icons.movie_outlined, color: Color(0xFF7C6E61), size: 42),
+        child: Icon(Icons.movie_outlined, color: Color(0xFF8A7AAE), size: 42),
       ),
     );
   }
 }
+
+
 

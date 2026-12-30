@@ -59,9 +59,9 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
   final EpgXmlRepository _epgRepository = EpgXmlRepository();
   StreamSubscription<void>? _epgUpdateSubscription;
 
-  final Color bgColor = const Color(0xFF070503);
-  final Color panelColor = const Color(0xFF16110D);
-  final Color orangeColor = const Color(0xFFFF6D1A);
+  final Color bgColor = const Color(0xFFF3EAFB);
+  final Color panelColor = const Color(0xFFFFFFFF);
+  final Color orangeColor = const Color(0xFF9C6ADE);
 
   @override
   void initState() {
@@ -94,7 +94,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
   }
 
   Future<void> _loadCategories() async {
-    await _epgRepository.loadEpg(forceRefresh: false);
+    if (TvDetector.isTv) { await _epgRepository.loadEpg(forceRefresh: false); }
     if (!mounted) return;
 
     final res = await http.get(Uri.parse(
@@ -325,28 +325,28 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
       context: context,
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF070503),
+        backgroundColor: const Color(0xFFF3EAFB),
         title:
-            const Text('Ãrea Restrita', style: TextStyle(color: Colors.white)),
+            const Text('Ãrea Restrita', style: TextStyle(color: Color(0xFF2D1B4E))),
         content: TextField(
           controller: controller,
           keyboardType: TextInputType.number,
           obscureText: true,
           maxLength: 4,
-          style: const TextStyle(color: Colors.white),
+          style: const TextStyle(color: Color(0xFF2D1B4E)),
           decoration: const InputDecoration(
               labelText: 'Digite o PIN',
-              labelStyle: TextStyle(color: Color(0xFFB9A995))),
+              labelStyle: TextStyle(color: Color(0xFF5A4A7A))),
         ),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
               child: const Text('Cancelar',
-                  style: TextStyle(color: Color(0xFFB9A995)))),
+                  style: TextStyle(color: Color(0xFF5A4A7A)))),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.deepOrange,
-              foregroundColor: Colors.white,
+              foregroundColor: Color(0xFF2D1B4E),
             ),
             onPressed: () async {
               if (await _parental.checkPin(controller.text)) {
@@ -361,7 +361,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
             child: const Text(
               'Entrar',
               style:
-                  TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                  TextStyle(color: Color(0xFF2D1B4E), fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -520,15 +520,15 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
       return Scaffold(
         backgroundColor: bgColor,
         appBar: AppBar(
-          backgroundColor: const Color(0xFF070503),
-          iconTheme: const IconThemeData(color: Color(0xFFFF8A00)),
+          backgroundColor: const Color(0xFFF3EAFB),
+          iconTheme: const IconThemeData(color: Color(0xFFB794F6)),
           title: const Row(
             children: [
               SizedBox(width: 4),
               Text(
                 'AO VIVO',
                 style: TextStyle(
-                  color: Color(0xFFFF6D1A),
+                  color: Color(0xFF9C6ADE),
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.8,
@@ -552,15 +552,15 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
     return Scaffold(
       backgroundColor: bgColor,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF070503),
-        iconTheme: const IconThemeData(color: Color(0xFFFF8A00)),
+        backgroundColor: const Color(0xFFF3EAFB),
+        iconTheme: const IconThemeData(color: Color(0xFFB794F6)),
         title: const Row(
           children: [
             SizedBox(width: 4),
             Text(
               'AO VIVO',
               style: TextStyle(
-                color: Color(0xFFFF6D1A),
+                color: Color(0xFF9C6ADE),
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 0.8,
@@ -596,9 +596,9 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
             child: Container(
               decoration: BoxDecoration(
-                color: const Color(0xFF211A15),
+                color: const Color(0xFFEDE4FA),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFF2A211C), width: 1),
+                border: Border.all(color: const Color(0xFFD8C7F0), width: 1),
               ),
               child: const SizedBox.shrink(),
             ),
@@ -630,7 +630,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
                     padding: EdgeInsets.all(40),
                     child: Center(
                       child:
-                          CircularProgressIndicator(color: Color(0xFFFF6D1A)),
+                          CircularProgressIndicator(color: Color(0xFF9C6ADE)),
                     ),
                   ),
                 )
@@ -641,7 +641,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
                         child: Center(
                           child: Text(
                             'Nenhum canal encontrado',
-                            style: TextStyle(color: Color(0xFFB9A995)),
+                            style: TextStyle(color: Color(0xFF5A4A7A)),
                           ),
                         ),
                       ),
@@ -702,7 +702,7 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
     // Reaproveita o bottom sheet do ChannelList? Aqui faz inline simples.
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF16110D),
+      backgroundColor: const Color(0xFFFFFFFF),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -717,16 +717,16 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
                       ? Icons.radio_button_checked
                       : Icons.radio_button_off,
                   color: version['stream_id'] == group.selectedStreamId
-                      ? const Color(0xFFFF6D1A)
-                      : const Color(0xFF7C6E61),
+                      ? const Color(0xFF9C6ADE)
+                      : const Color(0xFF8A7AAE),
                 ),
                 title: Text(
                   version['name']?.toString() ?? '',
-                  style: const TextStyle(color: Color(0xFFF5F1EA)),
+                  style: const TextStyle(color: Color(0xFF2D1B4E)),
                 ),
                 selected: version['stream_id'] == group.selectedStreamId,
                 selectedTileColor:
-                    const Color(0xFFFF8A00).withValues(alpha: 0.12),
+                    const Color(0xFFB794F6).withValues(alpha: 0.12),
                 onTap: () {
                   final streamId = version['stream_id'].toString();
                   Navigator.pop(sheetContext);
@@ -739,6 +739,8 @@ class _LiveTvScreenState extends State<LiveTvScreen> {
     );
   }
 }
+
+
 
 
 

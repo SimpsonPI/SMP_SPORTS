@@ -19,8 +19,8 @@ class PlayerBackground extends StatelessWidget {
                 center: Alignment.center,
                 radius: 0.85,
                 colors: [
-                  const Color(0xFFFF8A00).withValues(alpha: 0.08),
-                  const Color(0xFFFF6D1A).withValues(alpha: 0.03),
+                  const Color(0xFFB794F6).withValues(alpha: 0.08),
+                  const Color(0xFF9C6ADE).withValues(alpha: 0.03),
                   Colors.transparent,
                 ],
                 stops: const [0.0, 0.45, 1.0],
@@ -55,7 +55,7 @@ class _TechGridPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final line = Paint()
-      ..color = Colors.white.withValues(alpha: 0.02)
+      ..color = Color(0xFF2D1B4E).withValues(alpha: 0.02)
       ..strokeWidth = 1;
     const step = 56.0;
 
@@ -70,4 +70,6 @@ class _TechGridPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
+
+
 

@@ -26,7 +26,7 @@ class SectionHeader extends StatelessWidget {
             child: Text(
               title,
               style: const TextStyle(
-                color: Colors.white,
+                color: Color(0xFF2D1B4E),
                 fontSize: 20,
                 fontWeight: FontWeight.w600,
               ),
@@ -45,4 +45,6 @@ class SectionHeader extends StatelessWidget {
     );
   }
 }
+
+
 

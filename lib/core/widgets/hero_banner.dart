@@ -24,6 +24,17 @@ class _HeroBannerState extends State<HeroBanner> {
   Timer? _timer;
   int _index = 0;
 
+  static const Map<String, Color> _leagueColors = {
+    'Premier League': Color(0xFF37003C),
+    'Champions League': Color(0xFF0A1F44),
+    'Europa League': Color(0xFF1A1A1A),
+    'La Liga': Color(0xFFFF4B44),
+    'Serie A': Color(0xFF0066CC),
+    'Bundesliga': Color(0xFFD20515),
+    'Ligue 1': Color(0xFF1A2A6C),
+    'Brasileirão Série A': Color(0xFF1A0DAB),
+  };
+
   @override
   void initState() {
     super.initState();
@@ -53,11 +64,10 @@ class _HeroBannerState extends State<HeroBanner> {
   @override
   Widget build(BuildContext context) {
     if (widget.items.isEmpty) return const SizedBox.shrink();
-
     final isMobile = MediaQuery.sizeOf(context).width < 700;
 
     return SizedBox(
-      height: isMobile ? 360 : 230,
+      height: isMobile ? 150 : 180,
       child: Stack(
         children: [
           PageView.builder(
@@ -67,10 +77,10 @@ class _HeroBannerState extends State<HeroBanner> {
               setState(() => _index = i);
               _startAutoPlay();
             },
-            itemBuilder: (_, i) => _buildSlide(widget.items[i], isMobile),
+            itemBuilder: (_, i) => _buildSlide(widget.items[i]),
           ),
           Positioned(
-            bottom: 10,
+            bottom: 8,
             left: 0,
             right: 0,
             child: Row(
@@ -95,187 +105,97 @@ class _HeroBannerState extends State<HeroBanner> {
     );
   }
 
-  Widget _buildSlide(HomeItem item, bool isMobile) {
-    final poster = item.imageUrl ?? '';
-    final rating = item.subtitle ?? '';
+  Widget _buildSlide(HomeItem item) {
+    final img = item.imageUrl ?? '';
+    final league = item.title.trim();
+    final bg = _leagueColors[league] ?? const Color(0xFFFFFFFF);
 
-    if (isMobile) {
-      // Mobile: capa em cima, info embaixo
-      return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Container(
-          decoration: BoxDecoration(
-            color: const Color(0xFF16110D),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0xFF2A211C), width: 1),
-          ),
-          child: Column(
-            children: [
-              ClipRRect(
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(14),
-                ),
-                child: poster.isNotEmpty
-                    ? Image.network(
-                        poster,
-                        height: 180,
-                        width: double.infinity,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => Container(
-                          height: 160,
-                          color: const Color(0xFF211A15),
-                          child: const Icon(Icons.movie,
-                              color: Colors.white54, size: 48),
-                        ),
-                      )
-                    : Container(
-                        height: 160,
-                        color: const Color(0xFF211A15),
-                        child: const Icon(Icons.movie,
-                            color: Colors.white54, size: 48),
-                      ),
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: _buildInfo(item, rating),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
-    // Desktop: capa Ã  esquerda, info Ã  direita
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Container(
-        decoration: BoxDecoration(
-          color: const Color(0xFF16110D),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: const Color(0xFF2A211C), width: 1),
-        ),
-        child: Row(
-          children: [
-            ClipRRect(
-              borderRadius: const BorderRadius.horizontal(
-                left: Radius.circular(14),
-              ),
-              child: poster.isNotEmpty
-                  ? Image.network(
-                      poster,
-                      width: 150,
-                      height: double.infinity,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Container(
-                        width: 150,
-                        color: const Color(0xFF211A15),
-                        child: const Icon(Icons.movie,
-                            color: Colors.white54, size: 48),
-                      ),
-                    )
-                  : Container(
-                      width: 150,
-                      color: const Color(0xFF211A15),
-                      child: const Icon(Icons.movie,
-                          color: Colors.white54, size: 48),
-                    ),
-            ),
+    return Container(
+      color: bg,
+      child: Row(
+        children: [
+          if (img.isNotEmpty)
             Expanded(
+              flex: 2,
               child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: _buildInfo(item, rating),
+                padding: const EdgeInsets.all(12),
+                child: Image.asset(
+                  img,
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, __, ___) => const Icon(
+                    Icons.emoji_events,
+                    color: Colors.white38,
+                    size: 64,
+                  ),
+                ),
               ),
             ),
-          ],
-        ),
+          Expanded(
+            flex: 3,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: Colors.white24,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: const Text(
+                      'DESTAQUE',
+                      style: TextStyle(
+                        color: Color(0xFF2D1B4E),
+                        fontSize: 9,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 0.6,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    item.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: Color(0xFF2D1B4E),
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  if ((item.subtitle ?? '').isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      item.subtitle!,
+                      style: const TextStyle(
+                          color: Color(0xFF5A4A7A), fontSize: 13),
+                    ),
+                  ],
+                  const SizedBox(height: 10),
+                  ElevatedButton.icon(
+                    onPressed: () => widget.onPlay(item),
+                    icon: const Icon(Icons.play_arrow, size: 16),
+                    label: const Text('Assistir'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Color(0xFF2D1B4E),
+                      foregroundColor: Colors.black,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 14, vertical: 8),
+                      textStyle: const TextStyle(
+                          fontSize: 12, fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
-
-  Widget _buildInfo(HomeItem item, String rating) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          decoration: BoxDecoration(
-            color: AppColors.primary,
-            borderRadius: BorderRadius.circular(4),
-          ),
-          child: const Text(
-            'DESTAQUE',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 9,
-              fontWeight: FontWeight.bold,
-              letterSpacing: 0.6,
-            ),
-          ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          item.title,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            color: Color(0xFFF5F1EA),
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 0.2,
-          ),
-        ),
-        if (rating.isNotEmpty) ...[
-          const SizedBox(height: 6),
-          Row(
-            children: [
-              const Icon(Icons.star, color: Color(0xFFFF8A00), size: 14),
-              const SizedBox(width: 4),
-              Text(
-                rating,
-                style: const TextStyle(
-                  color: Color(0xFFB9A995),
-                  fontSize: 12,
-                ),
-              ),
-            ],
-          ),
-        ],
-        const SizedBox(height: 12),
-        Row(
-          children: [
-            ElevatedButton.icon(
-              onPressed: () => widget.onPlay(item),
-              icon: const Icon(Icons.play_arrow, size: 16),
-              label: const Text('Assistir'),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                foregroundColor: Colors.white,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                textStyle:
-                    const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-              ),
-            ),
-            const SizedBox(width: 8),
-            OutlinedButton.icon(
-              onPressed: () => widget.onDetails(item),
-              icon: const Icon(Icons.info_outline, size: 16),
-              label: const Text('Detalhes'),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: const Color(0xFFF5F1EA),
-                side: const BorderSide(color: Color(0xFFB9A995)),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                textStyle: const TextStyle(fontSize: 12),
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
 }
+
 

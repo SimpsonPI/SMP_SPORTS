@@ -63,8 +63,7 @@ class FootballRepository {
     final today = DateTime.now();
 
     // Consulta hoje e os prÃ³ximos 7 dias.
-    final dates = List.generate(
-      8,
+    final dates = List.generate(1,
       (index) => DateTime(
         today.year,
         today.month,

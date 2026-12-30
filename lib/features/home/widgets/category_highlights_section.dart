@@ -31,7 +31,7 @@ class _CategoryHighlightsSectionState extends State<CategoryHighlightsSection> {
           child: Text(
             'DESTAQUES POR CATEGORIA',
             style: TextStyle(
-              color: Colors.white,
+              color: Color(0xFF2D1B4E),
               fontSize: 16,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.6,
@@ -51,10 +51,10 @@ class _CategoryHighlightsSectionState extends State<CategoryHighlightsSection> {
               return ChoiceChip(
                 label: Text(cat.label),
                 selected: isSelected,
-                selectedColor: const Color(0xFFFF6D1A),
+                selectedColor: const Color(0xFF9C6ADE),
                 backgroundColor: const Color(0xFF1E1E22),
                 labelStyle: TextStyle(
-                  color: isSelected ? Colors.black : Colors.white70,
+                  color: isSelected ? Colors.black : Color(0xFF5A4A7A),
                   fontWeight: FontWeight.w600,
                 ),
                 onSelected: (_) => setState(() => _selected = cat),
@@ -68,7 +68,7 @@ class _CategoryHighlightsSectionState extends State<CategoryHighlightsSection> {
             padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: Text(
               'Nenhum canal encontrado nesta categoria na lista atual.',
-              style: TextStyle(color: Colors.white54),
+              style: TextStyle(color: Color(0xFF8A7AAE)),
             ),
           )
         else
@@ -106,14 +106,14 @@ class _CategoryHighlightsSectionState extends State<CategoryHighlightsSection> {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
-                                  color: Colors.white,
+                                  color: Color(0xFF2D1B4E),
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ),
                             const Icon(
                               Icons.play_circle_fill,
-                              color: Color(0xFFFF6D1A),
+                              color: Color(0xFF9C6ADE),
                               size: 20,
                             ),
                           ],
@@ -135,3 +135,5 @@ class _CategoryHighlightsSectionState extends State<CategoryHighlightsSection> {
     );
   }
 }
+
+

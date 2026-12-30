@@ -41,7 +41,7 @@ class PlayerLiveEpgBar extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
           decoration: BoxDecoration(
-            color: Colors.black.withValues(alpha: 0.55),
+            color: Colors.black.withValues(alpha: 0.78),
             border: Border(
               top: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
             ),
@@ -50,7 +50,7 @@ class PlayerLiveEpgBar extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Faixa "VocÃª estÃ¡ assistindo / A seguir"
+              // Faixa "Você está assistindo / A seguir"
               Row(
                 children: [
                   Expanded(
@@ -67,7 +67,7 @@ class PlayerLiveEpgBar extends StatelessWidget {
                             'AGORA',
                             style: TextStyle(
                               color: Colors.white,
-                              fontSize: 9,
+                              fontSize: 14,
                               fontWeight: FontWeight.bold,
                               letterSpacing: 0.6,
                             ),
@@ -80,10 +80,10 @@ class PlayerLiveEpgBar extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               const Text(
-                                'VocÃª estÃ¡ assistindo',
+                                'Você está assistindo',
                                 style: TextStyle(
-                                  color: Colors.white70,
-                                  fontSize: 10,
+                                  color: Colors.white,
+                                  fontSize: 14,
                                 ),
                               ),
                               Text(
@@ -92,7 +92,7 @@ class PlayerLiveEpgBar extends StatelessWidget {
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 13,
+                                  fontSize: 14,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -117,7 +117,7 @@ class PlayerLiveEpgBar extends StatelessWidget {
                             'A SEGUIR',
                             style: TextStyle(
                               color: Colors.white,
-                              fontSize: 9,
+                              fontSize: 14,
                               fontWeight: FontWeight.bold,
                               letterSpacing: 0.6,
                             ),
@@ -131,7 +131,7 @@ class PlayerLiveEpgBar extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 12,
+                              fontSize: 14,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -142,7 +142,7 @@ class PlayerLiveEpgBar extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 8),
-              // TÃ­tulo + horÃ¡rio
+              // Título + horário
               Row(
                 children: [
                   Expanded(
@@ -152,7 +152,7 @@ class PlayerLiveEpgBar extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -162,7 +162,7 @@ class PlayerLiveEpgBar extends StatelessWidget {
                     '${fmt(current.start)} â€“ ${fmt(current.stop)}',
                     style: const TextStyle(
                       color: Colors.deepOrange,
-                      fontSize: 11,
+                      fontSize: 14,
                     ),
                   ),
                 ],
@@ -178,7 +178,7 @@ class PlayerLiveEpgBar extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 10),
-              // Lista horizontal translÃºcida
+              // Lista horizontal translúcida
               SizedBox(
                 height: 78,
                 child: ListView.builder(
@@ -224,8 +224,8 @@ class PlayerLiveEpgBar extends StatelessWidget {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    color: isNow ? accentColor : Colors.white70,
-                                    fontSize: 8,
+                                    color: isNow ? accentColor : Colors.white,
+                                    fontSize: 14,
                                     fontWeight: FontWeight.bold,
                                     letterSpacing: 0.4,
                                   ),
@@ -234,8 +234,8 @@ class PlayerLiveEpgBar extends StatelessWidget {
                               Text(
                                 fmt(p.start),
                                 style: TextStyle(
-                                  color: isNow ? accentColor : Colors.white54,
-                                  fontSize: 9,
+                                  color: isNow ? accentColor : Colors.white70,
+                                  fontSize: 14,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -248,7 +248,7 @@ class PlayerLiveEpgBar extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               color: Colors.white,
-                              fontSize: 10,
+                              fontSize: 14,
                               fontWeight:
                                   isNow ? FontWeight.w600 : FontWeight.w400,
                             ),
@@ -259,8 +259,8 @@ class PlayerLiveEpgBar extends StatelessWidget {
                               child: Text(
                                 extra,
                                 style: const TextStyle(
-                                  color: Colors.white54,
-                                  fontSize: 8,
+                                  color: Colors.white70,
+                                  fontSize: 14,
                                 ),
                               ),
                             ),
@@ -277,4 +277,6 @@ class PlayerLiveEpgBar extends StatelessWidget {
     );
   }
 }
+
+
 

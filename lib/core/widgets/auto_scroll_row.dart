@@ -84,3 +84,5 @@ class _AutoScrollRowState extends State<AutoScrollRow> {
   }
 }
 
+
+

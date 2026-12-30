@@ -16,7 +16,7 @@ class CategorySidebar extends StatelessWidget {
   });
 
   static const _palette = [
-    Color(0xFFFF6D1A),
+    Color(0xFF9C6ADE),
     Color(0xFFE91E63),
     Color(0xFF9C27B0),
     Color(0xFF3F51B5),
@@ -31,12 +31,12 @@ class CategorySidebar extends StatelessWidget {
     return Container(
       width: 240,
       decoration: const BoxDecoration(
-        color: Color(0xFF16110D),
-        border: Border(right: BorderSide(color: Color(0xFF2A211C), width: 1)),
+        color: Color(0xFFFFFFFF),
+        border: Border(right: BorderSide(color: Color(0xFFD8C7F0), width: 1)),
       ),
       child: loading
           ? const Center(
-              child: CircularProgressIndicator(color: Color(0xFFFF6D1A)),
+              child: CircularProgressIndicator(color: Color(0xFF9C6ADE)),
             )
           : ListView.builder(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
@@ -60,10 +60,10 @@ class CategorySidebar extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: isSel
                             ? color.withValues(alpha: 0.18)
-                            : const Color(0xFF211A15),
+                            : const Color(0xFFEDE4FA),
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
-                          color: isSel ? color : const Color(0xFF2A211C),
+                          color: isSel ? color : const Color(0xFFD8C7F0),
                           width: isSel ? 1.5 : 1,
                         ),
                       ),
@@ -85,8 +85,8 @@ class CategorySidebar extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 color: isSel
-                                    ? const Color(0xFFF5F1EA)
-                                    : const Color(0xFFB9A995),
+                                    ? const Color(0xFF2D1B4E)
+                                    : const Color(0xFF5A4A7A),
                                 fontSize: 13,
                                 fontWeight:
                                     isSel ? FontWeight.w600 : FontWeight.normal,
@@ -103,4 +103,6 @@ class CategorySidebar extends StatelessWidget {
     );
   }
 }
+
+
 

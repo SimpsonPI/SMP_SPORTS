@@ -28,6 +28,7 @@ dependencies:
   dpad: ^3.3.0
   audio_service: ^0.18.19
   wakelock_plus: ^1.4.0
+  google_fonts: ^8.1.0
 
 dev_dependencies:
   flutter_test:
@@ -41,6 +42,8 @@ flutter:
     - .env
     - assets/images/logo_s.png
     - assets/images/logo_smp.png
+    - assets/images/leagues/
+    - assets/images/logo_smp_sport.png
 
 flutter_launcher_icons:
   image_path: "assets/images/logo_s.png"

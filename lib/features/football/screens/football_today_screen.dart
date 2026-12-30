@@ -27,14 +27,14 @@ class _FutebolHojeScreenState extends State<FutebolHojeScreen> {
   bool _loading = true;
   String? _selectedLeague;
 
-  static const Color orange = Color(0xFFFF6D1A);
-  static const Color bg = Color(0xFF070503);
-  static const Color panel = Color(0xFF16110D);
-  static const Color elevated = Color(0xFF211A15);
-  static const Color primaryText = Color(0xFFF5F1EA);
-  static const Color secondaryText = Color(0xFFB9A995);
-  static const Color disabledText = Color(0xFF7C6E61);
-  static const Color border = Color(0xFF2A211C);
+  static const Color orange = Color(0xFF9C6ADE);
+  static const Color bg = Color(0xFFF3EAFB);
+  static const Color panel = Color(0xFFFFFFFF);
+  static const Color elevated = Color(0xFFEDE4FA);
+  static const Color primaryText = Color(0xFF2D1B4E);
+  static const Color secondaryText = Color(0xFF5A4A7A);
+  static const Color disabledText = Color(0xFF8A7AAE);
+  static const Color border = Color(0xFFD8C7F0);
 
   @override
   void initState() {
@@ -49,7 +49,7 @@ class _FutebolHojeScreenState extends State<FutebolHojeScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('Link de $channelName copiado'),
-        backgroundColor: const Color(0xFF211A15),
+        backgroundColor: const Color(0xFFEDE4FA),
       ),
     );
   }
@@ -179,7 +179,7 @@ class _FutebolHojeScreenState extends State<FutebolHojeScreen> {
                 children: [
                   Builder(
                     builder: (context) => IconButton(
-                      icon: const Icon(Icons.menu, color: Colors.white),
+                      icon: const Icon(Icons.menu, color: Color(0xFF2D1B4E)),
                       onPressed: () => Scaffold.of(context).openDrawer(),
                     ),
                   ),
@@ -689,6 +689,8 @@ class _FutebolHojeScreenState extends State<FutebolHojeScreen> {
     return days[d.weekday - 1];
   }
 }
+
+
 
 
 

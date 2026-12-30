@@ -20,13 +20,13 @@ class ChannelCard extends StatelessWidget {
     this.onShowVersions,
   });
 
-  static const _orange = Color(0xFFFF6D1A);
-  static const _orangeSoft = Color(0xFFFF8A00);
-  static const _surface = Color(0xFF211A15);
-  static const _textPrimary = Color(0xFFF5F1EA);
-  static const _textSecondary = Color(0xFFB9A995);
-  static const _textMuted = Color(0xFF7C6E61);
-  static const _border = Color(0xFF2A211C);
+  static const _orange = Color(0xFF9C6ADE);
+  static const _orangeSoft = Color(0xFFB794F6);
+  static const _surface = Color(0xFFEDE4FA);
+  static const _textPrimary = Color(0xFF2D1B4E);
+  static const _textSecondary = Color(0xFF5A4A7A);
+  static const _textMuted = Color(0xFF8A7AAE);
+  static const _border = Color(0xFFD8C7F0);
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +59,7 @@ class ChannelCard extends StatelessWidget {
               child: Container(
                 width: 96,
                 height: double.infinity,
-                color: const Color(0xFF16110D),
+                color: const Color(0xFFFFFFFF),
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
@@ -93,7 +93,7 @@ class ChannelCard extends StatelessWidget {
                           child: const Text(
                             'AO VIVO',
                             style: TextStyle(
-                              color: Colors.white,
+                              color: Color(0xFF2D1B4E),
                               fontSize: 6,
                               fontWeight: FontWeight.bold,
                             ),
@@ -179,7 +179,7 @@ class ChannelCard extends StatelessWidget {
                         child: LinearProgressIndicator(
                           value: epgProgress.clamp(0.0, 1.0).toDouble(),
                           color: _orange,
-                          backgroundColor: const Color(0xFF2A211C),
+                          backgroundColor: const Color(0xFFD8C7F0),
                           minHeight: 2,
                         ),
                       ),
@@ -199,4 +199,6 @@ class ChannelCard extends StatelessWidget {
     );
   }
 }
+
+
 

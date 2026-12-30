@@ -30,7 +30,7 @@ class MovieDetailSheet extends StatelessWidget {
       builder: (_, controller) {
         return Container(
           decoration: const BoxDecoration(
-            color: Color(0xFF16110D),
+            color: Color(0xFFFFFFFF),
             borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
           ),
           child: FutureBuilder<Map<String, dynamic>>(
@@ -63,9 +63,9 @@ class MovieDetailSheet extends StatelessWidget {
                             : Container(
                                 width: 100,
                                 height: 150,
-                                color: const Color(0xFF211A15),
+                                color: const Color(0xFFEDE4FA),
                                 child: const Icon(Icons.movie,
-                                    color: Colors.white54),
+                                    color: Color(0xFF8A7AAE)),
                               ),
                       ),
                       const SizedBox(width: 12),
@@ -75,30 +75,30 @@ class MovieDetailSheet extends StatelessWidget {
                           children: [
                             Text(name,
                                 style: const TextStyle(
-                                    color: Color(0xFFF5F1EA),
+                                    color: Color(0xFF2D1B4E),
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold)),
                             const SizedBox(height: 6),
                             if (rating.isNotEmpty)
                               Row(children: [
                                 const Icon(Icons.star,
-                                    color: Color(0xFFFF8A00), size: 16),
+                                    color: Color(0xFFB794F6), size: 16),
                                 const SizedBox(width: 4),
                                 Text(rating,
                                     style: const TextStyle(
-                                        color: Color(0xFFFF8A00),
+                                        color: Color(0xFFB794F6),
                                         fontSize: 13)),
                               ]),
                             const SizedBox(height: 6),
                             if (releaseDate.isNotEmpty)
                               Text('Ano: $releaseDate',
                                   style: const TextStyle(
-                                      color: Color(0xFFB9A995), fontSize: 12)),
+                                      color: Color(0xFF5A4A7A), fontSize: 12)),
                             if (genre.isNotEmpty) ...[
                               const SizedBox(height: 4),
                               Text('GÃªnero: $genre',
                                   style: const TextStyle(
-                                      color: Color(0xFFB9A995), fontSize: 12)),
+                                      color: Color(0xFF5A4A7A), fontSize: 12)),
                             ],
                           ],
                         ),
@@ -109,13 +109,13 @@ class MovieDetailSheet extends StatelessWidget {
                   if (plot.isNotEmpty) ...[
                     const Text('Sinopse',
                         style: TextStyle(
-                            color: Color(0xFFF5F1EA),
+                            color: Color(0xFF2D1B4E),
                             fontSize: 14,
                             fontWeight: FontWeight.w600)),
                     const SizedBox(height: 6),
                     Text(plot,
                         style: const TextStyle(
-                            color: Color(0xFFB9A995),
+                            color: Color(0xFF5A4A7A),
                             fontSize: 13,
                             height: 1.4)),
                     const SizedBox(height: 12),
@@ -123,25 +123,25 @@ class MovieDetailSheet extends StatelessWidget {
                   if (cast.isNotEmpty) ...[
                     const Text('Elenco',
                         style: TextStyle(
-                            color: Color(0xFFF5F1EA),
+                            color: Color(0xFF2D1B4E),
                             fontSize: 14,
                             fontWeight: FontWeight.w600)),
                     const SizedBox(height: 6),
                     Text(cast,
                         style: const TextStyle(
-                            color: Color(0xFFB9A995), fontSize: 13)),
+                            color: Color(0xFF5A4A7A), fontSize: 13)),
                     const SizedBox(height: 12),
                   ],
                   if (director.isNotEmpty) ...[
                     const Text('Diretor',
                         style: TextStyle(
-                            color: Color(0xFFF5F1EA),
+                            color: Color(0xFF2D1B4E),
                             fontSize: 14,
                             fontWeight: FontWeight.w600)),
                     const SizedBox(height: 6),
                     Text(director,
                         style: const TextStyle(
-                            color: Color(0xFFB9A995), fontSize: 13)),
+                            color: Color(0xFF5A4A7A), fontSize: 13)),
                     const SizedBox(height: 16),
                   ],
                   ElevatedButton.icon(
@@ -166,8 +166,8 @@ class MovieDetailSheet extends StatelessWidget {
                     icon: const Icon(Icons.play_arrow),
                     label: const Text('Assistir'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFFF6D1A),
-                      foregroundColor: Colors.white,
+                      backgroundColor: const Color(0xFF9C6ADE),
+                      foregroundColor: Color(0xFF2D1B4E),
                       minimumSize: const Size(double.infinity, 48),
                     ),
                   ),
@@ -180,4 +180,6 @@ class MovieDetailSheet extends StatelessWidget {
     );
   }
 }
+
+
 

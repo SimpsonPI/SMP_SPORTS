@@ -39,10 +39,10 @@ class PlayerStatusOverlay extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: const Color(0xFFF5F1EA), size: 40),
+            Icon(icon, color: const Color(0xFF2D1B4E), size: 40),
             Text(
               '$percent%',
-              style: const TextStyle(color: Color(0xFFF5F1EA), fontSize: 20),
+              style: const TextStyle(color: Color(0xFF2D1B4E), fontSize: 20),
             ),
           ],
         ),
@@ -50,4 +50,6 @@ class PlayerStatusOverlay extends StatelessWidget {
     );
   }
 }
+
+
 

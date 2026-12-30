@@ -63,7 +63,7 @@ class CategoryRow extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: Color(0xFF2D1B4E),
                           fontWeight: FontWeight.w600,
                           fontSize: 14,
                         ),
@@ -79,4 +79,6 @@ class CategoryRow extends StatelessWidget {
     );
   }
 }
+
+
 

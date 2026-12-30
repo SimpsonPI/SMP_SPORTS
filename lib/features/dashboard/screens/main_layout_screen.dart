@@ -63,7 +63,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
 
     return Container(
       width: 112,
-      color: const Color(0xFF16110D),
+      color: const Color(0xFFFFFFFF),
       child: SafeArea(
         child: ListView.builder(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
@@ -85,7 +85,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                   decoration: BoxDecoration(
                     border: Border.all(
                       color: isSelected
-                          ? const Color(0xFFFF6D1A)
+                          ? const Color(0xFF9C6ADE)
                           : Colors.transparent,
                     ),
                     borderRadius: BorderRadius.circular(8),
@@ -96,8 +96,8 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                       Icon(
                         item.icon,
                         color: isSelected
-                            ? const Color(0xFFFF6D1A)
-                            : const Color(0xFF7C6E61),
+                            ? const Color(0xFF9C6ADE)
+                            : const Color(0xFF8A7AAE),
                         size: 22,
                       ),
                       const SizedBox(height: 4),
@@ -105,8 +105,8 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                         item.label,
                         style: TextStyle(
                           color: isSelected
-                              ? const Color(0xFFFF6D1A)
-                              : const Color(0xFF7C6E61),
+                              ? const Color(0xFF9C6ADE)
+                              : const Color(0xFF8A7AAE),
                           fontSize: 10,
                         ),
                         textAlign: TextAlign.center,
@@ -172,7 +172,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     final content = TvDetector.isTv ? OverscanPadding(child: stack) : stack;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF070503),
+      backgroundColor: const Color(0xFFF3EAFB),
       body: TvDetector.isTv
           ? Row(
               children: [
@@ -184,30 +184,30 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
       floatingActionButton: TvDetector.isTv
           ? null
           : FloatingActionButton(
-              backgroundColor: const Color(0xFFFF6D1A),
+              backgroundColor: const Color(0xFF9C6ADE),
               onPressed: () {
                 Navigator.push(
                     context,
                     MaterialPageRoute(
                         builder: (_) => const AiAssistantScreen()));
               },
-              child: const Icon(Icons.auto_awesome, color: Colors.white),
+              child: const Icon(Icons.auto_awesome, color: Color(0xFF2D1B4E)),
             ),
       bottomNavigationBar: TvDetector.isTv
           ? null
           : Container(
               decoration: const BoxDecoration(
-                color: Color(0xFF16110D),
+                color: Color(0xFFFFFFFF),
                 border:
-                    Border(top: BorderSide(color: Color(0xFF2A211C), width: 1)),
+                    Border(top: BorderSide(color: Color(0xFFD8C7F0), width: 1)),
               ),
               child: BottomNavigationBar(
                 backgroundColor: Colors.transparent,
                 elevation: 0,
                 type: BottomNavigationBarType.fixed,
                 currentIndex: _currentIndex,
-                selectedItemColor: const Color(0xFFFF6D1A),
-                unselectedItemColor: const Color(0xFF7C6E61),
+                selectedItemColor: const Color(0xFF9C6ADE),
+                unselectedItemColor: const Color(0xFF8A7AAE),
                 selectedFontSize: 10,
                 unselectedFontSize: 10,
                 iconSize: 22,
@@ -234,6 +234,8 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     );
   }
 }
+
+
 
 
 

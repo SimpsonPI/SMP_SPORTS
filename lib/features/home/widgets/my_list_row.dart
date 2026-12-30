@@ -36,10 +36,10 @@ class MyListRow extends StatelessWidget {
                         item.imageUrl!,
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) => const Icon(Icons.favorite,
-                            color: Colors.white54, size: 48),
+                            color: Color(0xFF8A7AAE), size: 48),
                       )
                     : const Icon(Icons.favorite,
-                        color: Colors.white54, size: 48),
+                        color: Color(0xFF8A7AAE), size: 48),
               );
             },
           ),
@@ -48,4 +48,6 @@ class MyListRow extends StatelessWidget {
     );
   }
 }
+
+
 

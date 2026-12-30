@@ -35,23 +35,14 @@ class EspnMatch {
 
   bool get isLive => status == 'in';
 
-  static const Map<String, String> leagueSlugs = {
-    'League Two': 'eng.4',
-    'League One': 'eng.3',
-    'National League': 'eng.5',
-    'Liga Portugal Betclic': 'por.1',
-    'Championship': 'eng.2',
-    'Scottish Premiership': 'sco.1',
-    'BrasileirÃ£o SÃ©rie A': 'bra.1',
+    static const Map<String, String> leagueSlugs = {
     'Premier League': 'eng.1',
-    'La Liga': 'esp.1',
     'Champions League': 'uefa.champions',
-    'Ligue 1': 'fra.1',
-    'Bundesliga': 'ger.1',
+    'La Liga': 'esp.1',
     'Serie A': 'ita.1',
-    'AFC Champions League': 'afc.champions', // <-- adicione
-    'Copa Libertadores': 'conmebol.libertadores', // opcional
-    'Copa do Brasil': 'bra.copa_do_brasil', // opcional
+    'Bundesliga': 'ger.1',
+    'Ligue 1': 'fra.1',
+    'Brasileirão Série A': 'bra.1',
   };
 }
 
@@ -73,7 +64,7 @@ class EspnService {
         );
 
         final response = await http.get(url, headers: {'User-Agent': 'Mozilla/5.0'}).timeout(
-              const Duration(seconds: 15),
+              const Duration(seconds: 30),
             );
 
         if (response.statusCode != 200) {
@@ -247,6 +238,8 @@ class EspnService {
     }
   }
 }
+
+
 
 
 

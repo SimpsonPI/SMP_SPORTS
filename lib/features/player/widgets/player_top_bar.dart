@@ -38,7 +38,7 @@ class PlayerTopBar extends StatelessWidget {
                     onTap: onBack,
                     child: IconButton(
                       icon: const Icon(Icons.arrow_back,
-                          color: Color(0xFFF5F1EA)),
+                          color: Color(0xFF2D1B4E)),
                       onPressed: onBack,
                     ),
                   ),
@@ -50,7 +50,7 @@ class PlayerTopBar extends StatelessWidget {
               child: Text(
                 title,
                 style: const TextStyle(
-                  color: Color(0xFFF5F1EA),
+                  color: Color(0xFF2D1B4E),
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                 ),
@@ -64,4 +64,6 @@ class PlayerTopBar extends StatelessWidget {
     );
   }
 }
+
+
 

@@ -28,7 +28,7 @@ class ChannelList extends StatelessWidget {
   void _showVersions(BuildContext context, ChannelGroup group) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF16110D),
+      backgroundColor: const Color(0xFFFFFFFF),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -43,16 +43,16 @@ class ChannelList extends StatelessWidget {
                       ? Icons.radio_button_checked
                       : Icons.radio_button_off,
                   color: version['stream_id'] == group.selectedStreamId
-                      ? const Color(0xFFFF6D1A)
-                      : const Color(0xFF7C6E61),
+                      ? const Color(0xFF9C6ADE)
+                      : const Color(0xFF8A7AAE),
                 ),
                 title: Text(
                   version['name']?.toString() ?? '',
-                  style: const TextStyle(color: Color(0xFFF5F1EA)),
+                  style: const TextStyle(color: Color(0xFF2D1B4E)),
                 ),
                 selected: version['stream_id'] == group.selectedStreamId,
                 selectedTileColor:
-                    const Color(0xFFFF8A00).withValues(alpha: 0.12),
+                    const Color(0xFFB794F6).withValues(alpha: 0.12),
                 onTap: () {
                   final streamId = version['stream_id'].toString();
                   Navigator.pop(sheetContext);
@@ -75,18 +75,18 @@ class ChannelList extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
             child: Container(
               decoration: BoxDecoration(
-                color: const Color(0xFF211A15),
+                color: const Color(0xFFEDE4FA),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFF2A211C), width: 1),
+                border: Border.all(color: const Color(0xFFD8C7F0), width: 1),
               ),
               child: TextField(
                 controller: searchController,
                 onChanged: onFilterChanged,
-                style: const TextStyle(color: Color(0xFFF5F1EA), fontSize: 14),
+                style: const TextStyle(color: Color(0xFF2D1B4E), fontSize: 14),
                 decoration: const InputDecoration(
                   hintText: 'Pesquisar canal...',
-                  hintStyle: TextStyle(color: Color(0xFF7C6E61)),
-                  prefixIcon: Icon(Icons.search, color: Color(0xFFFF8A00)),
+                  hintStyle: TextStyle(color: Color(0xFF8A7AAE)),
+                  prefixIcon: Icon(Icons.search, color: Color(0xFFB794F6)),
                   border: InputBorder.none,
                   contentPadding: EdgeInsets.symmetric(vertical: 14),
                 ),
@@ -96,13 +96,13 @@ class ChannelList extends StatelessWidget {
           Expanded(
             child: loading
                 ? const Center(
-                    child: CircularProgressIndicator(color: Color(0xFFFF6D1A)),
+                    child: CircularProgressIndicator(color: Color(0xFF9C6ADE)),
                   )
                 : channels.isEmpty
                     ? const Center(
                         child: Text(
                           'Nenhum canal encontrado',
-                          style: TextStyle(color: Color(0xFFB9A995)),
+                          style: TextStyle(color: Color(0xFF5A4A7A)),
                         ),
                       )
                     : GridView.builder(
@@ -139,4 +139,6 @@ class ChannelList extends StatelessWidget {
     );
   }
 }
+
+
 
